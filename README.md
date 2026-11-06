@@ -1,0 +1,19 @@
+# QuantumBlocks
+
+A browser-based quantum-chemistry calculator for exploring atoms and molecules:
+
+- **Periodic table → 3D orbitals.** Pick any of the 118 elements and see its occupied orbitals as 3D shapes (s, p, d, f), with full electron, spin and isotope data.
+- **Geometric glyphs.** The same atom drawn as concentric shells and a regular polygon whose corners are the valence electrons.
+- **Molecule building blocks.** Combine atoms — including unstable combinations — and see where energy goes in, where it is released, and which electrons are left over.
+- **AI-readable exports.** JSON, glTF, Gaussian cube, SVG and machine-readable formulas, plus an MCP server, so other AI systems can load the same models.
+
+Status: **Phase 0 (specification).** No application code yet.
+
+| Document | Content |
+|---|---|
+| [docs/SPEC.md](docs/SPEC.md) | Product specification, phases, acceptance criteria |
+| [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Every library, dataset and method used, with license and citation |
+| [AGENTS.md](AGENTS.md) | Conventions for AI agents (Codex / GPT) and contributors |
+| [CLAUDE.md](CLAUDE.md) | Conventions for Claude |
+
+Usage: personal, non-commercial research. All third-party work is attributed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
