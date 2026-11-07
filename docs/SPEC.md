@@ -227,7 +227,7 @@ Mean radius (used for "physical scale"): ⟨r⟩_{n,l} = (a₀ / (2 Z_eff)) · (
 
 Isosurface: the value c such that the region |ψ|² ≥ c contains 90 % of the probability (configurable). Lobes colored by sign(ψ).
 
-Mesh generation: the field is sampled on a 3D grid and meshed with the marching cubes algorithm.
+Mesh generation: the field is sampled on a 3D grid and meshed with the marching tetrahedra algorithm (changed from marching cubes, which needs a third-party lookup table; see [ADR 0005](decisions/0005-element-viewer.md)).
 
 ### 6.2 Effective nuclear charge
 
@@ -240,7 +240,7 @@ Center c, outer radius R, N corners. Coordinates are screen / SVG coordinates (y
 - Corner k (k = 0 … N−1): v_k = c + R · (cos θ_k, sin θ_k), θ_k = −π/2 + 2πk / N
 - Probability circle radius: r_in = R · cos(π / N) for N ≥ 3 (the inscribed circle); for N = 1 and N = 2 there is no polygon, the corners lie on the circle and its radius is R
 - Inner shell i (i = 1 … n−1): circle with radius r_i = R · i / n (schematic mode) or proportional to ⟨r⟩ (physical mode)
-- Paired electrons on one corner: two markers offset by ±δ along the tangent direction.
+- Paired electrons on one corner: two markers offset by ±δ along the tangent direction. *Open question: the implementation follows §4.3 (one corner per electron) and draws a pair as two linked neighbouring corners; see [ADR 0005](decisions/0005-element-viewer.md).*
 
 ### 6.4 Machine-readable formula format
 

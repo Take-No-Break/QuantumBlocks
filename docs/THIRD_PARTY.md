@@ -29,6 +29,8 @@ Software licenses were read from each project's own license file through the Git
 | `i18next`, `react-i18next` | npm | i18next, react-i18next |
 | `vitest` | npm | Vitest |
 | `ajv` | npm | Ajv (validates `data/` against `schemas/` in tests) |
+| `three`, `@types/three` | npm | three.js (types: MIT, DefinitelyTyped) |
+| `@react-three/fiber` | npm | @react-three/fiber |
 | `@types/node` | npm | Node.js type definitions (MIT, DefinitelyTyped; used by tests that read `data/`) |
 | `license-checker` | npm | license-checker |
 | `pyscf` | PyPI | PySCF |
@@ -48,8 +50,8 @@ Notable transitive dependencies: `lightningcss` (MPL-2.0, pulled in by Vite; use
 | TypeScript | Language | Apache-2.0 | github.com/microsoft/TypeScript/blob/main/LICENSE.txt | verified |
 | Vite | Build tool / dev server | MIT | github.com/vitejs/vite/blob/main/LICENSE | verified |
 | React | UI framework | MIT | github.com/facebook/react (LICENSE) | verified |
-| three.js | 3D rendering | MIT | github.com/mrdoob/three.js/blob/dev/LICENSE | verified |
-| @react-three/fiber | React renderer for three.js | MIT | github.com/pmndrs/react-three-fiber/blob/master/LICENSE | verified |
+| three.js | 3D rendering | MIT | github.com/mrdoob/three.js/blob/dev/LICENSE | in use (0.186.1, with @types/three 0.186.0) |
+| @react-three/fiber | React renderer for three.js | MIT | github.com/pmndrs/react-three-fiber/blob/master/LICENSE | in use (9.8.2) |
 | @react-three/drei | three.js helpers | MIT | github.com/pmndrs/drei/blob/master/LICENSE | verified |
 | Zustand | State management | MIT | github.com/pmndrs/zustand/blob/main/LICENSE | verified |
 | KaTeX | Formula display | MIT | github.com/KaTeX/KaTeX/blob/main/LICENSE | verified |
@@ -129,7 +131,9 @@ tblite (GFN2-xTB) has no Windows build, so the fast semi-empirical tier needs WS
 | GFN2-xTB | C. Bannwarth, S. Ehlert, S. Grimme, J. Chem. Theory Comput. 15, 1652 (2019) | from prior knowledge; re-check when used |
 | PySCF | Q. Sun et al., J. Chem. Phys. 153, 024109 (2020) | from prior knowledge; re-check when used |
 | Eyring equation | H. Eyring, J. Chem. Phys. 3, 107 (1935) | from prior knowledge; re-check when used |
-| Marching cubes | W. E. Lorensen, H. E. Cline, Computer Graphics 21(4), 163 (1987) | from prior knowledge; re-check when used |
+| Hydrogen-like orbitals, real spherical harmonics | Standard textbook results (e.g. L. Pauling, E. B. Wilson, Introduction to Quantum Mechanics, 1935). Implemented from the formulas in SPEC §6.1, verified by normalization, node-count and closed-form tests | in use (Tier A); citation from prior knowledge |
+| Marching tetrahedra | Isosurface extraction by splitting grid cubes into tetrahedra; general technique, own implementation without published lookup tables (A. Doi, A. Koide, IEICE Trans. E74-D(1), 214 (1991)) | in use (orbital isosurfaces); citation from prior knowledge, re-check |
+| Marching cubes | W. E. Lorensen, H. E. Cline, Computer Graphics 21(4), 163 (1987) | not used (replaced by marching tetrahedra, ADR 0005) |
 
 ## 7. File formats and standards
 

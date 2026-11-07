@@ -2,22 +2,178 @@
   "app": {
     "title": "QuantumBlocks",
     "subtitle": "量子の組み合わせ電卓",
-    "phase": "フェーズ0：土台のみ。機能はまだありません。"
+    "loading": "元素データを読み込んでいます…",
+    "loadError": "元素データを読み込めませんでした：{{error}}"
   },
   "mode": {
+    "label": "モード",
     "element": "元素",
-    "builder": "組み立て"
+    "builder": "組み立て",
+    "builderLater": "フェーズ3で追加します"
   },
   "panel": {
+    "view": "表示",
     "orbitals": "軌道",
     "properties": "性質",
-    "viewport": "3D表示",
+    "viewport": "表示エリア",
     "periodicTable": "周期表"
   },
-  "placeholder": {
-    "orbitals": "軌道の表示切り替え（フェーズ2）",
-    "properties": "量子数・スピン・同位体・エネルギー（フェーズ2）",
-    "viewport": "ここに3Dの軌道や分子が表示されます（フェーズ2〜3）",
-    "periodicTable": "118元素の周期表（フェーズ2）"
+  "view": {
+    "display": "表示するもの",
+    "orbitals": "3D軌道",
+    "glyph": "図形（グリフ）",
+    "split": "両方",
+    "glyphMode": "図形の種類",
+    "size": "軌道の大きさ",
+    "schematic": "模式（殻ごとに並べる）",
+    "physical": "実寸（⟨r⟩に比例）",
+    "fraction": "等値面の内側に入る確率"
+  },
+  "glyph": {
+    "mode": {
+      "valence": "価電子の多角形",
+      "slots": "空き枠つき（定員）"
+    },
+    "summary": "{{symbol}}：角 {{corners}} 個、価電子 {{electrons}} 個、不対電子 {{unpaired}} 個、空き枠 {{slots}} 個",
+    "emptySlot": "空き枠",
+    "legendElectron": "電子（矢印はスピンの向き）",
+    "legendUnpaired": "不対電子（大きい点）",
+    "legendPair": "線：同じ軌道に入った電子対",
+    "legendSlot": "白抜き：空き枠（結合や電子が入れる場所）",
+    "legendShells": "内側の円：内殻（数字は電子の数）",
+    "noteValence": "角の数 = 価電子の数。点線の円は内接円で、電子が存在する範囲を表します。",
+    "noteSlots": "角の数 = 価電子殻の定員（{{capacity}}）。並び順は (n, l) の小さい順で、同じ軌道の2席は隣どうしです。"
+  },
+  "orbitals": {
+    "valence": "価電子のみ",
+    "all": "すべて",
+    "none": "なし",
+    "hint": "殻・副殻・軌道ごとに表示を切り替えられます。",
+    "shell": "n = {{n}} 殻",
+    "spins_one": "電子 {{count}} 個",
+    "spins_other": "電子 {{count}} 個",
+    "unpaired": "不対"
+  },
+  "viewer": {
+    "loading3d": "3D表示を読み込んでいます…",
+    "canvasLabel": "選んだ軌道の3D表示。ドラッグで回転、ホイールで拡大・縮小します。",
+    "tierNote": "Tier A 近似：水素様軌道 ＋ スレーター則の有効核電荷。角度方向の形は正確ですが、半径方向の大きさは近似です。",
+    "computing": "軌道を計算しています… {{done}} / {{total}}",
+    "failed": "軌道を計算できませんでした：{{error}}",
+    "nothingSelected": "左のパネルで、表示する軌道を選んでください。",
+    "positive": "＋の位相（ψ > 0）：オレンジ・塗りつぶし",
+    "negative": "−の位相（ψ < 0）：青・網目つき",
+    "scaleSchematic": "大きさ：模式（各軌道の ⟨r⟩ が n になるよう拡大・縮小）",
+    "scalePhysical": "大きさ：実寸（単位はボーア半径 a₀）"
+  },
+  "table": {
+    "colorBy": "色分け",
+    "legend": "凡例",
+    "weight": "原子量",
+    "noWeight": "なし",
+    "keyboardHint": "元素の一覧。矢印キーで移動し、Enter で選びます。",
+    "mode": {
+      "block": "ブロック（s/p/d/f）",
+      "category": "分類",
+      "stability": "安定同位体の有無",
+      "quality": "電子配置データの確かさ"
+    },
+    "value": {
+      "block": {
+        "s": "sブロック",
+        "p": "pブロック",
+        "d": "dブロック",
+        "f": "fブロック"
+      },
+      "category": {
+        "hydrogen": "水素",
+        "alkali-metal": "アルカリ金属",
+        "alkaline-earth-metal": "アルカリ土類金属",
+        "transition-metal": "遷移金属",
+        "lanthanoid": "ランタノイド",
+        "actinoid": "アクチノイド",
+        "p-block-element": "pブロック元素",
+        "halogen": "ハロゲン",
+        "noble-gas": "貴ガス"
+      },
+      "stability": {
+        "stable": "安定同位体あり",
+        "radioactive": "☢ 安定同位体なし"
+      },
+      "quality": {
+        "evaluated": "評価値（NIST）",
+        "theoretical": "* 理論値（NIST）",
+        "predicted": "* 予測（規則による）"
+      }
+    }
+  },
+  "category": {
+    "hydrogen": "水素",
+    "alkali-metal": "アルカリ金属",
+    "alkaline-earth-metal": "アルカリ土類金属",
+    "transition-metal": "遷移金属",
+    "lanthanoid": "ランタノイド",
+    "actinoid": "アクチノイド",
+    "p-block-element": "pブロック元素",
+    "halogen": "ハロゲン",
+    "noble-gas": "貴ガス"
+  },
+  "status": {
+    "measured": "実測値",
+    "evaluated": "評価値",
+    "semi-empirical": "半経験値",
+    "theoretical": "理論値",
+    "systematics": "系統推定値",
+    "predicted": "予測"
+  },
+  "info": {
+    "period": "第{{period}}周期",
+    "group": "{{group}}族",
+    "block": "{{block}}ブロック",
+    "warning": {
+      "theoretical": "この元素の電子配置は、実験ではなく計算による理論値です（NIST ASD）。",
+      "predicted": "この元素の電子配置は文献値ではなく、マーデルング則による予測です。実際とは異なる可能性があります。"
+    },
+    "weight": "標準原子量",
+    "noWeight": "なし（安定同位体がないため、標準原子量は定められていません）",
+    "abridged": "簡略値",
+    "configuration": "基底状態の電子配置",
+    "term": "項記号",
+    "noTerm": "なし（出典に記載がありません）",
+    "unpaired": "不対電子の数",
+    "totalSpin": "全スピン",
+    "multiplicity": "多重度",
+    "spinSource": {
+      "term": "項記号から",
+      "hund-rule": "フントの規則から"
+    },
+    "spinAdjusted": "出典の項記号に合わせるため、フントの規則による割り当てから一部の電子のスピンを反転しています。",
+    "electrons": "全電子の量子数（{{count}} 個）",
+    "electronNote": "mₗ は実数軌道の番号です（例：p では −1 = p_y、0 = p_z、+1 = p_x）。スピンの割り当てはフントの規則によるもので、観測値ではありません。",
+    "zeff": "有効核電荷 Z_eff（スレーター則）",
+    "ionization": "イオン化エネルギー",
+    "noIonization": "出典に値がありません。",
+    "firstIonization": "第1イオン化エネルギー",
+    "stages": "全 {{count}} 段階",
+    "stage": "段階",
+    "status": "種類",
+    "missingEnergies": "電子親和力・電気陰性度：利用条件を確認できる出典がまだないため、収録していません。",
+    "isotopes": "同位体・核種",
+    "sources": "出典"
+  },
+  "isotopes": {
+    "stable": "安定",
+    "unknownHalfLife": "不明",
+    "radioactive": "放射性",
+    "particle-unstable": "粒子放出により不安定",
+    "hasStable": "安定同位体があります。下の表は、天然に存在する核種と安定核種です。",
+    "noStable": "安定同位体はありません（すべて放射性）。",
+    "nuclide": "核種",
+    "abundance": "存在比 %",
+    "halfLife": "半減期",
+    "spinParity": "スピン・パリティ",
+    "decay": "崩壊様式",
+    "all": "すべての核種（{{count}} 個）",
+    "note": "# は系統推定値です。崩壊様式は NUBASE2020 の表記のままです（B- = β⁻、B+ = β⁺、A = α、IT = 核異性体転移、SF = 自発核分裂）。半減期の min は分です。"
   }
 }

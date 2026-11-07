@@ -7,7 +7,9 @@ A browser-based quantum-chemistry calculator for exploring atoms and molecules:
 - **Molecule building blocks.** Combine atoms — including unstable combinations — and see where energy goes in, where it is released, and which electrons are left over.
 - **AI-readable exports.** JSON, glTF, Gaussian cube, SVG and machine-readable formulas, plus an MCP server, so other AI systems can load the same models.
 
-Status: **Phase 1 (element data).** The 118-element dataset is in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/). The web app is still a shell (Phase 2).
+Status: **Phase 2 (element viewer).** The web app shows the periodic table, Tier A 3D orbitals, the glyph in both modes and the full element data with sources (Japanese UI). The 118-element dataset is in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/).
+
+Run it locally: `npm install`, then `npm run dev` and open http://localhost:5173.
 
 | Document | Content |
 |---|---|
