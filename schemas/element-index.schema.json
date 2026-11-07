@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumblocks.local/schemas/element-index.schema.json",
+  "title": "QuantumBlocks element index",
+  "description": "Compact list of all 118 elements for the periodic table; the full record is in `file`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "elements"],
+  "properties": {
+    "schema": { "const": "quantumblocks/element-index/1" },
+    "elements": {
+      "type": "array",
+      "minItems": 118,
+      "maxItems": 118,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["Z", "symbol", "name", "position", "category", "configuration", "configuration_status", "has_stable_isotope", "valence_electrons", "valence_capacity", "file"],
+        "properties": {
+          "Z": { "type": "integer", "minimum": 1, "maximum": 118 },
+          "symbol": { "type": "string" },
+          "name": { "$ref": "element.schema.json#/properties/name" },
+          "position": { "$ref": "element.schema.json#/properties/position" },
+          "category": { "$ref": "element.schema.json#/properties/category" },
+          "configuration": { "type": "string" },
+          "configuration_status": { "enum": ["evaluated", "theoretical", "predicted"] },
+          "abridged_atomic_weight": { "$ref": "element.schema.json#/properties/standard_atomic_weight/properties/abridged" },
+          "has_stable_isotope": { "type": "boolean" },
+          "valence_electrons": { "type": "integer", "minimum": 1 },
+          "valence_capacity": { "enum": [2, 8, 18, 32] },
+          "file": { "type": "string", "pattern": "^elements/\\d{3}-[A-Z][a-z]?\\.json$" }
+        }
+      }
+    }
+  }
+}

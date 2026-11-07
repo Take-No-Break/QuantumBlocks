@@ -69,16 +69,18 @@ function directNpmDependencies() {
 
 function directPythonDependencies() {
   const names = new Set();
-  const servicesDir = join(root, "services");
-  if (!existsSync(servicesDir)) return names;
-  for (const service of readdirSync(servicesDir)) {
-    const file = join(servicesDir, service, "pyproject.toml");
-    if (!existsSync(file)) continue;
-    const text = readFileSync(file, "utf8");
-    // Quoted requirement strings such as "pyscf==2.15.0" or "tblite==0.8.0; sys_platform != 'win32'"
-    for (const match of text.matchAll(/"([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:[=<>!~][^"]*)?"/g)) {
-      const name = match[1];
-      if (/[=<>]/.test(match[0])) names.add(name.toLowerCase());
+  for (const group of ["services", "tools"]) {
+    const dir = join(root, group);
+    if (!existsSync(dir)) continue;
+    for (const project of readdirSync(dir)) {
+      const file = join(dir, project, "pyproject.toml");
+      if (!existsSync(file)) continue;
+      const text = readFileSync(file, "utf8");
+      // Quoted requirement strings such as "pyscf==2.15.0" or "tblite==0.8.0; sys_platform != 'win32'"
+      for (const match of text.matchAll(/"([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:[=<>!~][^"]*)?"/g)) {
+        const name = match[1];
+        if (/[=<>]/.test(match[0])) names.add(name.toLowerCase());
+      }
     }
   }
   return names;
