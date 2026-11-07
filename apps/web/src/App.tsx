@@ -1,12 +1,54 @@
-import { polygonVertices, probabilityCircleRadius, schematicShellRadii } from "@quantumblocks/core";
+import type { ElementRecord } from "@quantumblocks/core";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { GlyphView } from "./components/GlyphView.js";
+import { InfoPanel } from "./components/InfoPanel.js";
+import { OrbitalPanel, type ViewSettings } from "./components/OrbitalPanel.js";
+import { PeriodicTable } from "./components/PeriodicTable.js";
+import { loadElement } from "./data.js";
+
+const DEFAULT_Z = 8;
+
+// three.js is large; load the 3D viewer as its own chunk so the table and data appear first.
+const OrbitalViewer = lazy(() => import("./components/OrbitalViewer.js").then((m) => ({ default: m.OrbitalViewer })));
 
 /**
- * Phase 0 shell: the screen layout from docs/SPEC.md §3 with placeholders.
- * The sample glyph (oxygen: shell 2, 6 valence electrons) exercises the core geometry.
+ * Orbitals shown when an element is opened: the open (partly filled) subshells, or the outermost
+ * subshell of a closed-shell atom. Large closed s shells would otherwise hide everything inside them.
  */
+function defaultLabels(element: ElementRecord): Set<string> {
+  const open = element.ground_state.subshells.filter((s) => s.occupancy < 2 * (2 * s.l + 1)).map((s) => s.label);
+  const outermost = [...element.ground_state.subshells].sort((a, b) => b.n - a.n || b.l - a.l)[0]?.label;
+  const shown = new Set(open.length > 0 ? open : outermost ? [outermost] : []);
+  return new Set(element.orbitals.filter((o) => shown.has(o.subshell)).map((o) => o.label));
+}
+
+/** Element mode (SPEC §3, §4.1–4.3): periodic table dock, orbital / glyph viewport, info panel. */
 export function App() {
   const { t } = useTranslation();
+  const [z, setZ] = useState(DEFAULT_Z);
+  const [element, setElement] = useState<ElementRecord | undefined>();
+  const [error, setError] = useState<string | undefined>();
+  const [visible, setVisible] = useState<ReadonlySet<string>>(new Set());
+  const [settings, setSettings] = useState<ViewSettings>({ view: "split", glyphMode: "valence", sizeMode: "schematic", fraction: 0.9 });
+
+  useEffect(() => {
+    let current = true;
+    setError(undefined);
+    loadElement(z).then(
+      (record) => {
+        if (!current) return;
+        setElement(record);
+        setVisible(defaultLabels(record));
+      },
+      (reason: unknown) => current && setError(String(reason)),
+    );
+    return () => {
+      current = false;
+    };
+  }, [z]);
+
+  const shownOrbitals = useMemo(() => element?.orbitals.filter((o) => visible.has(o.label)) ?? [], [element, visible]);
 
   return (
     <div className="app">
@@ -14,59 +56,39 @@ export function App() {
         <h1>
           {t("app.title")} <span className="subtitle">{t("app.subtitle")}</span>
         </h1>
-        <nav aria-label="mode">
+        <nav aria-label={t("mode.label")}>
           <button type="button" aria-pressed="true">
             {t("mode.element")}
           </button>
-          <button type="button" aria-pressed="false" disabled>
+          <button type="button" aria-pressed="false" disabled title={t("mode.builderLater")}>
             {t("mode.builder")}
           </button>
         </nav>
       </header>
 
-      <aside className="panel left" aria-label={t("panel.orbitals")}>
-        <h2>{t("panel.orbitals")}</h2>
-        <p>{t("placeholder.orbitals")}</p>
-      </aside>
+      {element ? (
+        <>
+          <OrbitalPanel element={element} settings={settings} onSettings={setSettings} visible={visible} onVisible={setVisible} />
+          <main className={`viewport view-${settings.view}`} aria-label={t("panel.viewport")}>
+            <p className="tier-note">{t("viewer.tierNote")}</p>
+            <div className="views">
+              {settings.view !== "glyph" && (
+                <Suspense fallback={<p className="note">{t("viewer.loading3d")}</p>}>
+                  <OrbitalViewer orbitals={shownOrbitals} sizeMode={settings.sizeMode} fraction={settings.fraction} />
+                </Suspense>
+              )}
+              {settings.view !== "orbitals" && <GlyphView element={element} mode={settings.glyphMode} />}
+            </div>
+          </main>
+          <InfoPanel element={element} />
+        </>
+      ) : (
+        <main className="viewport loading" aria-live="polite">
+          {error ? t("app.loadError", { error }) : t("app.loading")}
+        </main>
+      )}
 
-      <main className="viewport" aria-label={t("panel.viewport")}>
-        <SampleGlyph />
-        <p>{t("placeholder.viewport")}</p>
-        <p className="phase">{t("app.phase")}</p>
-      </main>
-
-      <aside className="panel right" aria-label={t("panel.properties")}>
-        <h2>{t("panel.properties")}</h2>
-        <p>{t("placeholder.properties")}</p>
-      </aside>
-
-      <footer className="table-dock" aria-label={t("panel.periodicTable")}>
-        <h2>{t("panel.periodicTable")}</h2>
-        <p>{t("placeholder.periodicTable")}</p>
-      </footer>
+      <PeriodicTable selectedZ={z} onSelect={setZ} />
     </div>
-  );
-}
-
-function SampleGlyph() {
-  const R = 80;
-  const valence = 6;
-  const vertices = polygonVertices(valence, R);
-  const points = vertices.map((v) => `${v.x},${v.y}`).join(" ");
-
-  return (
-    <svg viewBox="-100 -100 200 200" width="200" height="200" role="img" aria-label="O: 1s² 2s² 2p⁴">
-      {schematicShellRadii(2, R).map((r) => (
-        <circle key={r} r={r} className="glyph-shell" />
-      ))}
-      <polygon points={points} className="glyph-polygon" />
-      <circle r={probabilityCircleRadius(valence, R)} className="glyph-probability" />
-      {vertices.map((v) => (
-        <circle key={`${v.x},${v.y}`} cx={v.x} cy={v.y} r={5} className="glyph-electron" />
-      ))}
-      <text className="glyph-symbol" textAnchor="middle" dominantBaseline="central">
-        O
-      </text>
-    </svg>
   );
 }

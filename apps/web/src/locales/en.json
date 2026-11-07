@@ -1,23 +1,179 @@
 {
   "app": {
     "title": "QuantumBlocks",
-    "subtitle": "Quantum building-block calculator",
-    "phase": "Phase 0: foundation only. No features yet."
+    "subtitle": "quantum combination calculator",
+    "loading": "Loading element data…",
+    "loadError": "Could not load element data: {{error}}"
   },
   "mode": {
+    "label": "Mode",
     "element": "Element",
-    "builder": "Builder"
+    "builder": "Builder",
+    "builderLater": "Added in Phase 3"
   },
   "panel": {
+    "view": "View",
     "orbitals": "Orbitals",
     "properties": "Properties",
-    "viewport": "3D view",
+    "viewport": "Viewport",
     "periodicTable": "Periodic table"
   },
-  "placeholder": {
-    "orbitals": "Orbital visibility controls (Phase 2)",
-    "properties": "Quantum numbers, spin, isotopes, energies (Phase 2)",
-    "viewport": "3D orbitals and molecules appear here (Phases 2–3)",
-    "periodicTable": "Periodic table of 118 elements (Phase 2)"
+  "view": {
+    "display": "Show",
+    "orbitals": "3D orbitals",
+    "glyph": "Glyph",
+    "split": "Both",
+    "glyphMode": "Glyph type",
+    "size": "Orbital size",
+    "schematic": "Schematic (by shell)",
+    "physical": "Physical (proportional to ⟨r⟩)",
+    "fraction": "Probability inside the surface"
+  },
+  "glyph": {
+    "mode": {
+      "valence": "Valence polygon",
+      "slots": "With empty slots (capacity)"
+    },
+    "summary": "{{symbol}}: {{corners}} corners, {{electrons}} valence electrons, {{unpaired}} unpaired, {{slots}} empty slots",
+    "emptySlot": "empty slot",
+    "legendElectron": "Electron (arrow = spin)",
+    "legendUnpaired": "Unpaired electron (larger dot)",
+    "legendPair": "Line: electron pair in one orbital",
+    "legendSlot": "Hollow: empty slot (where a bond or an electron can attach)",
+    "legendShells": "Inner circles: inner shells (number = electrons)",
+    "noteValence": "Corners = valence electrons. The dashed inscribed circle stands for the region where the electrons are.",
+    "noteSlots": "Corners = valence capacity ({{capacity}}). Ordered by ascending (n, l); the two places of one orbital are neighbours."
+  },
+  "orbitals": {
+    "valence": "Valence only",
+    "all": "All",
+    "none": "None",
+    "hint": "Toggle by shell, subshell or orbital.",
+    "shell": "Shell n = {{n}}",
+    "spins_one": "{{count}} electron",
+    "spins_other": "{{count}} electrons",
+    "unpaired": "unpaired"
+  },
+  "viewer": {
+    "loading3d": "Loading the 3D view…",
+    "canvasLabel": "3D view of the selected orbitals. Drag to rotate, scroll to zoom.",
+    "tierNote": "Tier A approximation: hydrogen-like orbitals with Slater effective nuclear charges. The angular shape is exact; the radial size is approximate.",
+    "computing": "Computing orbitals… {{done}} / {{total}}",
+    "failed": "Could not compute orbitals: {{error}}",
+    "nothingSelected": "Select orbitals in the left panel.",
+    "positive": "+ phase (ψ > 0): orange, solid",
+    "negative": "− phase (ψ < 0): blue, with mesh lines",
+    "scaleSchematic": "Size: schematic (each orbital scaled so that ⟨r⟩ = n)",
+    "scalePhysical": "Size: physical (bohr radii a₀)"
+  },
+  "table": {
+    "colorBy": "Color by",
+    "legend": "Legend",
+    "weight": "Atomic weight",
+    "noWeight": "none",
+    "keyboardHint": "Elements. Arrow keys move, Enter selects.",
+    "mode": {
+      "block": "Block (s/p/d/f)",
+      "category": "Category",
+      "stability": "Stable isotope",
+      "quality": "Configuration data quality"
+    },
+    "value": {
+      "block": {
+        "s": "s block",
+        "p": "p block",
+        "d": "d block",
+        "f": "f block"
+      },
+      "category": {
+        "hydrogen": "Hydrogen",
+        "alkali-metal": "Alkali metal",
+        "alkaline-earth-metal": "Alkaline earth metal",
+        "transition-metal": "Transition metal",
+        "lanthanoid": "Lanthanoid",
+        "actinoid": "Actinoid",
+        "p-block-element": "p-block element",
+        "halogen": "Halogen",
+        "noble-gas": "Noble gas"
+      },
+      "stability": {
+        "stable": "Has a stable isotope",
+        "radioactive": "☢ No stable isotope"
+      },
+      "quality": {
+        "evaluated": "Evaluated (NIST)",
+        "theoretical": "* Theoretical (NIST)",
+        "predicted": "* Predicted (rule-based)"
+      }
+    }
+  },
+  "category": {
+    "hydrogen": "Hydrogen",
+    "alkali-metal": "Alkali metal",
+    "alkaline-earth-metal": "Alkaline earth metal",
+    "transition-metal": "Transition metal",
+    "lanthanoid": "Lanthanoid",
+    "actinoid": "Actinoid",
+    "p-block-element": "p-block element",
+    "halogen": "Halogen",
+    "noble-gas": "Noble gas"
+  },
+  "status": {
+    "measured": "measured",
+    "evaluated": "evaluated",
+    "semi-empirical": "semi-empirical",
+    "theoretical": "theoretical",
+    "systematics": "systematics",
+    "predicted": "predicted"
+  },
+  "info": {
+    "period": "Period {{period}}",
+    "group": "Group {{group}}",
+    "block": "{{block}} block",
+    "warning": {
+      "theoretical": "This configuration is a theoretical value from calculation, not from experiment (NIST ASD).",
+      "predicted": "This configuration is a Madelung-rule prediction, not a literature value. It may differ from reality."
+    },
+    "weight": "Standard atomic weight",
+    "noWeight": "None (no stable isotope, so no standard atomic weight is defined)",
+    "abridged": "abridged",
+    "configuration": "Ground-state configuration",
+    "term": "Term symbol",
+    "noTerm": "none (not given by the source)",
+    "unpaired": "Unpaired electrons",
+    "totalSpin": "Total spin",
+    "multiplicity": "multiplicity",
+    "spinSource": {
+      "term": "from the term symbol",
+      "hund-rule": "from Hund's rule"
+    },
+    "spinAdjusted": "Some spins were flipped from the Hund's-rule assignment to match the source term symbol.",
+    "electrons": "Quantum numbers of all electrons ({{count}})",
+    "electronNote": "mₗ labels the real orbital (e.g. p: −1 = p_y, 0 = p_z, +1 = p_x). Spins are assigned by Hund's rule, not observed.",
+    "zeff": "Effective nuclear charge Z_eff (Slater's rules)",
+    "ionization": "Ionization energies",
+    "noIonization": "No value in the source.",
+    "firstIonization": "First ionization energy",
+    "stages": "{{count}} stages",
+    "stage": "Stage",
+    "status": "Kind",
+    "missingEnergies": "Electron affinity and electronegativity: not included until a source with verified terms is found.",
+    "isotopes": "Isotopes and nuclides",
+    "sources": "Sources"
+  },
+  "isotopes": {
+    "stable": "stable",
+    "unknownHalfLife": "unknown",
+    "radioactive": "radioactive",
+    "particle-unstable": "particle-unstable",
+    "hasStable": "Has stable isotopes. The table lists the naturally occurring and stable nuclides.",
+    "noStable": "No stable isotope (all radioactive).",
+    "nuclide": "Nuclide",
+    "abundance": "Abundance %",
+    "halfLife": "Half-life",
+    "spinParity": "Spin, parity",
+    "decay": "Decay modes",
+    "all": "All nuclides ({{count}})",
+    "note": "# marks values from systematics. Decay modes use NUBASE2020 notation (B- = β⁻, B+ = β⁺, A = α, IT = isomeric transition, SF = spontaneous fission). min = minutes."
   }
 }
