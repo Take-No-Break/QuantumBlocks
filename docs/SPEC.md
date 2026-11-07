@@ -235,10 +235,10 @@ Z_eff = Z − S, with S from Clementi–Raimondi (1963, 1967) computed values wh
 
 ### 6.3 Glyph geometry
 
-Center c, outer radius R, N corners, rotation so that the first corner is at the top:
+Center c, outer radius R, N corners. Coordinates are screen / SVG coordinates (y axis pointing down), so the first corner is at the top and corners proceed clockwise:
 
 - Corner k (k = 0 … N−1): v_k = c + R · (cos θ_k, sin θ_k), θ_k = −π/2 + 2πk / N
-- Inscribed circle radius: r_in = R · cos(π / N)
+- Probability circle radius: r_in = R · cos(π / N) for N ≥ 3 (the inscribed circle); for N = 1 and N = 2 there is no polygon, the corners lie on the circle and its radius is R
 - Inner shell i (i = 1 … n−1): circle with radius r_i = R · i / n (schematic mode) or proportional to ⟨r⟩ (physical mode)
 - Paired electrons on one corner: two markers offset by ±δ along the tangent direction.
 
@@ -316,7 +316,7 @@ QuantumBlocks/
 |---|---|---|
 | Web app | TypeScript, Vite, React, three.js with react-three-fiber, Zustand, KaTeX, i18next | Standard, well-maintained, permissive licenses |
 | Orbital meshing | Marching cubes in a Web Worker (own implementation) | Keeps UI responsive; no heavy dependency |
-| Compute service | Python 3.12, FastAPI, PySCF, tblite (GFN2-xTB), geomeTRIC, RDKit, NumPy, SciPy | De-facto open-source quantum-chemistry stack |
+| Compute service | Python ≥ 3.12, FastAPI, PySCF, tblite (GFN2-xTB), pyberny, RDKit, NumPy, SciPy | De-facto open-source quantum-chemistry stack; licenses in THIRD_PARTY.md |
 | AI interface | MCP server (official MCP SDK) + CLI | Works with Claude and GPT / Codex |
 | Tests | Vitest, Playwright (web); pytest (compute) | |
 
@@ -325,12 +325,14 @@ QuantumBlocks/
 | Item | Status |
 |---|---|
 | Node.js | v26.2.0 installed |
-| Python | 3.14.5 installed — **too new for the quantum-chemistry packages**; the compute service will pin Python 3.12 in its own environment |
+| Python | 3.14.5 installed |
 | Git / GitHub CLI | 2.54.0 / 2.101.0, signed in |
 | WSL2 | **Not installed** |
 | Docker | **Not installed** |
 
-PySCF does not officially support native Windows. The compute service therefore needs **WSL2 (Ubuntu)**. Installing WSL2 changes system settings and must be done by the owner (`wsl --install` in an administrator terminal, then restart). Phases 1–3 run in the browser only and do not need it.
+Correction (2026-11-07): the first draft said PySCF needs WSL2. That was wrong. PySCF 2.15.0 ships a native Windows wheel, and it was tested on this PC (Python 3.14.5): H₂O RHF/cc-pVDZ and an Fe UHF/def2-SVP quintet both converged. The **PySCF tier runs natively on Windows**.
+
+**tblite (GFN2-xTB) has no Windows build**, so only the fast semi-empirical tier (B') needs WSL2 (Ubuntu) or a Linux machine. Installing WSL2 changes system settings and must be done by the owner (`wsl --install` in an administrator terminal, then restart). It is needed from Phase 4. See `docs/decisions/0002-compute-runtime.md`.
 
 ---
 
@@ -352,7 +354,7 @@ PySCF does not officially support native Windows. The compute service therefore 
 | **1 Element data** | 118-element dataset + JSON Schemas + data pipeline | Configurations match NIST for all elements NIST covers; every value has provenance; schema validation passes |
 | **2 Element viewer** | Periodic table dock, Tier A 3D orbitals, glyph (both modes), info panel, Japanese UI | All 118 elements render; orbital normalization ∫\|ψ\|² dV = 1 ± 1 %; radial node count = n−l−1 and angular node count = l for every orbital; glyph corner count tests pass |
 | **3 Builder (browser)** | Blocks, bonds, electron accounting, lone pairs / radicals / slots, VSEPR geometry, table-based energy estimate (labeled approximate) | CO₂ linear (180°), H₂O bent, CH₄ tetrahedral; electron accounting correct for a fixed test set incl. radicals and ions |
-| **4 Compute service** | PySCF + xtb service in WSL2, Tier B atomic orbitals, molecular orbitals, geometry optimization, energy ledger, stability report | Reference molecules within stated tolerance of NIST CCCBDB values; ledger closure check passes; unstable test structures produce a report instead of an error |
+| **4 Compute service** | PySCF service (native Windows) + xTB (WSL2), Tier B atomic orbitals, molecular orbitals, geometry optimization, energy ledger, stability report | Reference molecules within stated tolerance of NIST CCCBDB values; ledger closure check passes; unstable test structures produce a report instead of an error |
 | **5 AI interface** | Export bundles, `formulas.json`, MCP server, CLI, agent documentation | Claude and GPT, given only an exported bundle, answer the fixed question set correctly; formula test vectors reproduce in both TS and Python |
 | **6 Advanced** | Barrier search + Eyring lifetime class, Tier C relativistic, English UI, collaborator onboarding | Defined at the start of the phase |
 
@@ -401,7 +403,8 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 | 1 | Final product name (working title: QuantumBlocks) | Owner |
 | 2 | License for the project's own code (recommendation: MIT, keeping data under each source's terms) | Owner |
 | 3 | GitHub repository visibility (recommendation: private until §12 review is done) | Owner |
-| 4 | When to install WSL2 (needed from Phase 4) | Owner |
+| 4 | When to install WSL2 (needed from Phase 4, for xTB only) | Owner |
+| 8 | geomeTRIC carries a "Non-AI" license clause; pyberny is used instead unless the owner decides otherwise (see THIRD_PARTY.md §4) | Owner |
 | 5 | T-san's GitHub account and role | Owner |
 | 6 | Open source of bond-energy reference values for the Phase 3 approximate ledger (main handbooks are copyrighted compilations); fallback is computed values from Phase 4 | Claude, Phase 0 |
 | 7 | Basis-set and method coverage for Z > 86 (Tier C) | Claude, Phase 4 |
@@ -410,7 +413,7 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 
 | Risk | Mitigation |
 |---|---|
-| Quantum-chemistry stack does not run on native Windows | WSL2; browser-only phases 1–3 deliver value first |
+| xTB (tblite) does not run on native Windows | PySCF runs natively; xTB in WSL2 or on Linux; browser-only phases 1–3 deliver value first |
 | Heavy elements and exotic molecules make calculations slow or fail to converge | Job queue with time limits, xtb first, report failure as a result rather than crashing |
 | Users read approximate values as exact | Tier and method label on every value; uncertainty ranges |
 | A data source's license turns out to be restrictive | Phase 0 verification before use; alternative sources listed in the register |

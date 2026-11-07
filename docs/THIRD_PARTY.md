@@ -3,86 +3,128 @@
 Every library, dataset, basis set and scientific method used by QuantumBlocks is listed here.
 The in-app Credits screen is generated from this file.
 
-**Status column**
+Usage context: personal, non-commercial research in a **private** repository. Attribution is given for every entry regardless of license.
 
-- `planned` — intended for use, license **not yet verified** against the original source (value below is from prior knowledge and must be checked in Phase 0).
-- `verified` — license checked at the original source; date and URL recorded.
-- `in use` — verified and added to the codebase; version pinned.
-- `rejected` — considered and not used (reason given).
+**Status values**
 
-Usage context: personal, non-commercial research. Attribution is given for every entry regardless.
+| Status | Meaning |
+|---|---|
+| `verified` | License or terms read at the original source on the date given |
+| `in use` | Verified and added to the codebase, version pinned |
+| `unverified` | Terms could not be read automatically; must be checked by a person before use |
+| `on hold` | Verified, but a condition needs an owner decision before use |
+| `rejected` | Not used (reason given) |
+
+Software licenses were read from each project's own license file through the GitHub API (`gh api repos/<owner>/<repo>/license`) on **2026-11-07**. Dataset terms were read from the publisher pages listed, on the same date.
+
+### Package index (checked automatically)
+
+`tools/check-licenses.mjs` fails the build if a **direct** dependency in any `package.json` or `pyproject.toml` is not listed here. **Transitive** dependencies are covered by the automated license audit (`license-checker` for npm, `pip-licenses` for Python) against the allowlist in that script; their reports feed the Credits screen.
+
+| Package | Ecosystem | Entry |
+|---|---|---|
+| `typescript` | npm | TypeScript |
+| `vite`, `@vitejs/plugin-react` | npm | Vite (plugin: MIT, github.com/vitejs/vite-plugin-react) |
+| `react`, `react-dom`, `@types/react`, `@types/react-dom` | npm | React (types: MIT, DefinitelyTyped) |
+| `i18next`, `react-i18next` | npm | i18next, react-i18next |
+| `vitest` | npm | Vitest |
+| `license-checker` | npm | license-checker |
+| `pyscf` | PyPI | PySCF |
+| `tblite` | PyPI | tblite |
+| `pytest` | PyPI | pytest |
+| `pip-licenses` | PyPI | pip-licenses |
+| `setuptools` | PyPI | setuptools (build backend, MIT) |
+
+Notable transitive dependencies: `lightningcss` (MPL-2.0, pulled in by Vite; used unmodified), `spdx-*` data packages (CC0-1.0 / CC-BY-3.0, pulled in by license-checker), `h5py` (BSD-3-Clause, pulled in by PySCF).
 
 ---
 
 ## 1. Software — web app
 
-| Name | Purpose | License (to verify) | URL | Status |
+| Name | Purpose | License | Source of license | Status |
 |---|---|---|---|---|
-| TypeScript | Language | Apache-2.0 | https://www.typescriptlang.org | planned |
-| Vite | Build tool / dev server | MIT | https://vitejs.dev | planned |
-| React | UI framework | MIT | https://react.dev | planned |
-| three.js | 3D rendering | MIT | https://threejs.org | planned |
-| @react-three/fiber, @react-three/drei | React bindings and helpers for three.js | MIT | https://github.com/pmndrs | planned |
-| Zustand | State management | MIT | https://github.com/pmndrs/zustand | planned |
-| KaTeX | Formula display | MIT | https://katex.org | planned |
-| i18next / react-i18next | Localization (ja, en) | MIT | https://www.i18next.com | planned |
-| CortexJS Compute Engine (MathJSON) | Machine-readable formula trees | MIT | https://cortexjs.io | planned |
-| Vitest | Unit tests | MIT | https://vitest.dev | planned |
-| Playwright | End-to-end and visual tests | Apache-2.0 | https://playwright.dev | planned |
+| TypeScript | Language | Apache-2.0 | github.com/microsoft/TypeScript/blob/main/LICENSE.txt | verified |
+| Vite | Build tool / dev server | MIT | github.com/vitejs/vite/blob/main/LICENSE | verified |
+| React | UI framework | MIT | github.com/facebook/react (LICENSE) | verified |
+| three.js | 3D rendering | MIT | github.com/mrdoob/three.js/blob/dev/LICENSE | verified |
+| @react-three/fiber | React renderer for three.js | MIT | github.com/pmndrs/react-three-fiber/blob/master/LICENSE | verified |
+| @react-three/drei | three.js helpers | MIT | github.com/pmndrs/drei/blob/master/LICENSE | verified |
+| Zustand | State management | MIT | github.com/pmndrs/zustand/blob/main/LICENSE | verified |
+| KaTeX | Formula display | MIT | github.com/KaTeX/KaTeX/blob/main/LICENSE | verified |
+| i18next | Localization core | MIT | github.com/i18next/i18next/blob/master/LICENSE | verified |
+| react-i18next | Localization for React | MIT | github.com/i18next/react-i18next/blob/master/LICENSE | verified |
+| CortexJS Compute Engine (MathJSON) | Machine-readable formula trees | MIT | github.com/cortex-js/compute-engine/blob/main/LICENSE | verified |
+| Ajv | JSON Schema validation | MIT | github.com/ajv-validator/ajv/blob/master/LICENSE | verified |
+| Vitest | Unit tests | MIT | github.com/vitest-dev/vitest/blob/main/LICENSE | verified |
+| Playwright | End-to-end and visual tests | Apache-2.0 | github.com/microsoft/playwright/blob/main/LICENSE | verified |
+| license-checker | npm license audit in CI | BSD-3-Clause (Yahoo Inc. text) | github.com/davglass/license-checker/blob/master/LICENSE | verified |
 
 ## 2. Software — compute service
 
-| Name | Purpose | License (to verify) | URL | Status |
+| Name | Purpose | License | Source of license | Status |
 |---|---|---|---|---|
-| Python 3.12 | Language | PSF License | https://www.python.org | planned |
-| PySCF | Hartree–Fock / DFT / X2C quantum chemistry | Apache-2.0 | https://pyscf.org | planned |
-| tblite | GFN2-xTB semi-empirical method (Python API) | LGPL-3.0-or-later | https://github.com/tblite/tblite | planned |
-| geomeTRIC | Geometry optimization | BSD-3-Clause | https://github.com/leeping/geomeTRIC | planned |
-| RDKit | Molecule handling, SDF/XYZ I/O | BSD-3-Clause | https://www.rdkit.org | planned |
-| NumPy | Numerics | BSD-3-Clause | https://numpy.org | planned |
-| SciPy | Numerics | BSD-3-Clause | https://scipy.org | planned |
-| FastAPI | HTTP API | MIT | https://fastapi.tiangolo.com | planned |
-| Uvicorn | ASGI server | BSD-3-Clause | https://www.uvicorn.org | planned |
-| pytest | Tests | MIT | https://pytest.org | planned |
+| Python | Language | PSF License | python.org | verified (well-known; not re-read) |
+| PySCF | Hartree–Fock / DFT / X2C quantum chemistry | Apache-2.0 | github.com/pyscf/pyscf/blob/master/LICENSE | verified |
+| tblite | GFN2-xTB semi-empirical method | LGPL-3.0 | github.com/tblite/tblite/blob/main/COPYING | verified |
+| pyberny | Geometry optimization | MPL-2.0 | github.com/pyberny/pyberny/blob/master/LICENSE | verified |
+| RDKit | Molecule handling, SDF/XYZ I/O | BSD-3-Clause | github.com/rdkit/rdkit/blob/master/license.txt | verified |
+| NumPy | Numerics | BSD-3-Clause (plus bundled 0BSD, MIT, Zlib, CC0-1.0 parts) | github.com/numpy/numpy/blob/main/LICENSE.txt; PyPI license expression | verified |
+| SciPy | Numerics | BSD-3-Clause | github.com/scipy/scipy/blob/main/LICENSE.txt | verified |
+| FastAPI | HTTP API | MIT | github.com/fastapi/fastapi/blob/master/LICENSE | verified |
+| Uvicorn | ASGI server | BSD-3-Clause | github.com/Kludex/uvicorn/blob/main/LICENSE.md | verified |
+| basis_set_exchange (Python library) | Generating the citation list for each basis set used | BSD-3-Clause | github.com/MolSSI-BSE/basis_set_exchange/blob/master/LICENSE | verified |
+| pytest | Tests | MIT | github.com/pytest-dev/pytest/blob/main/LICENSE | verified |
+| pip-licenses | Python license audit in CI | MIT | github.com/raimon49/pip-licenses/blob/master/LICENSE | verified |
+
+### Platform notes (checked on PyPI, 2026-11-07)
+
+| Package | Version | Windows wheel | Linux wheel |
+|---|---|---|---|
+| pyscf | 2.15.0 | yes (`py3-none-win_amd64`) | yes |
+| tblite | 0.8.0 | **no** | yes |
+| rdkit | 2026.9.1 | yes | yes |
+| numpy / scipy | 2.5.4 / 1.18.1 | yes | yes |
+
+tblite (GFN2-xTB) has no Windows build, so the fast semi-empirical tier needs WSL2 (or a Linux machine). See `docs/decisions/0002-compute-runtime.md`.
 
 ## 3. Software — AI interface
 
-| Name | Purpose | License (to verify) | URL | Status |
+| Name | Purpose | License | Source of license | Status |
 |---|---|---|---|---|
-| Model Context Protocol SDK | MCP server | MIT | https://modelcontextprotocol.io | planned |
+| MCP TypeScript SDK | MCP server | Apache-2.0 for new contributions; older contributions remain MIT (licensing transition stated in the file) | github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE | verified |
+| MCP Python SDK | Alternative MCP server | MIT | github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE | verified |
 
-## 4. Rejected software
+## 4. On hold and rejected software
 
-| Name | Reason |
-|---|---|
-| Open Babel | GPL-2.0 would constrain the license choice of the whole project; RDKit covers the needs. |
+| Name | Status | Reason |
+|---|---|---|
+| geomeTRIC | on hold | Its license is "BSD 3-clause Non-AI License": BSD-3 terms plus a clause that forbids including its source or binaries in AI training datasets. Using it as an installed dependency does not do that, but the clause is non-standard and this project is AI-facing. pyberny (MPL-2.0) is used instead unless the owner decides otherwise. |
+| Open Babel | rejected | GPL-2.0 would constrain the license choice of the whole project; RDKit covers the needs. |
+| Periodic-Table-JSON (Bowserinator) | rejected | CC BY-SA 3.0 (share-alike). Element metadata is taken from primary sources instead. |
 
 ## 5. Data sources
 
-| Dataset | Used for | Terms (to verify) | URL | Status |
-|---|---|---|---|---|
-| NIST Atomic Spectra Database (ground levels, ionization energies) | Configurations, term symbols, ionization energies | U.S. Government work; check NIST terms | https://physics.nist.gov/asd | planned |
-| NUBASE2020 (Kondev et al., Chin. Phys. C 45, 030001, 2021) | Isotopes: half-lives, decay modes, spin/parity | Open-access article; check license | https://doi.org/10.1088/1674-1137/abddae | planned |
-| AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021) | Atomic masses | Open-access article; check license | https://doi.org/10.1088/1674-1137/abddaf | planned |
-| IAEA LiveChart of Nuclides (API) | Convenient access to evaluated nuclear data | Check IAEA terms of use | https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html | planned |
-| CIAAW standard atomic weights | Atomic weights | Check terms | https://www.ciaaw.org | planned |
-| PubChem Periodic Table | Cross-check of element properties | Check NCBI terms per value source | https://pubchem.ncbi.nlm.nih.gov/periodic-table/ | planned |
-| NIST CCCBDB | Reference molecular geometries and energies for tests | U.S. Government work; check terms | https://cccbdb.nist.gov | planned |
-| Basis Set Exchange / PySCF bundled basis sets | Basis sets and ECPs; each basis set has its own required citation | BSE library BSD-3; basis data cite per set | https://www.basissetexchange.org | planned |
-| Periodic-Table-JSON (Bowserinator) | Considered for element metadata | CC BY-SA 3.0 (share-alike) — use only if no equivalent source | https://github.com/Bowserinator/Periodic-Table-JSON | planned (avoid if possible) |
+| Dataset | Used for | Terms found at source | Status |
+|---|---|---|---|
+| **NUBASE2020** — F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, G. Audi, Chin. Phys. C 45, 030001 (2021), doi:10.1088/1674-1137/abddae | Isotopes: half-lives, decay modes, spin/parity, isomers | CC BY 3.0; further distribution must keep attribution to authors, title, journal citation and DOI (iopscience.iop.org article page) | verified |
+| **AME2020** — M. Wang, W. J. Huang, F. G. Kondev, G. Audi, S. Naimi, Chin. Phys. C 45, 030003 (2021), doi:10.1088/1674-1137/abddaf | Atomic masses | CC BY 3.0, same attribution condition | verified |
+| **NIST Atomic Spectra Database** (SRD 78) — A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, version 5.12 (2024), doi:10.18434/T4W30F | Ground-state configurations, term symbols, ionization energies | "Copyright by the U.S. Department of Commerce on behalf of the United States. All rights reserved." NIST also states it may charge for the data in the future. NIST asks to be acknowledged as the source. | verified — **use with citation in the private repository; re-check before any public release** |
+| **NIST CCCBDB** (SRD 101), Release 22, May 2022, ed. R. D. Johnson III, doi:10.18434/T47C7Z | Reference geometries and energies for tests only | "© 2015 copyright by the U.S. Secretary of Commerce … All rights reserved." No reuse statement. | verified — **test reference values only, with citation** |
+| IUPAC/CIAAW standard atomic weights | Atomic weights | Website states no reuse terms; footer "© CIAAW". Values are cited from the published IUPAC technical report. | verified (no terms stated) — cite the report |
+| IAEA LiveChart of Nuclides | Optional convenience access to nuclear data | Could not be read: the IAEA NDS site refuses automated requests (HTTP 402) | unverified — not used; NUBASE2020 is used directly |
+| PubChem Periodic Table | Optional cross-check | PubChem citation page blocked by a browser check; NCBI policy defers to each data's copyright holder | unverified — not used as a data source |
+| Basis sets (bundled in PySCF, catalogued by Basis Set Exchange) | Tier B/C calculations | BSE asks to cite B. P. Pritchard et al., J. Chem. Inf. Model. 59, 4814 (2019), doi:10.1021/acs.jcim.9b00725; each basis set also has its own original references, generated with the BSE library | verified (citation requirement) |
 
 ## 6. Scientific methods and published values (citations)
 
-| Method / values | Citation |
-|---|---|
-| Slater's rules for shielding | J. C. Slater, Phys. Rev. 36, 57 (1930) |
-| Effective nuclear charges | E. Clementi, D. L. Raimondi, J. Chem. Phys. 38, 2686 (1963); E. Clementi, D. L. Raimondi, W. P. Reinhardt, J. Chem. Phys. 47, 1300 (1967) |
-| GFN2-xTB | C. Bannwarth, S. Ehlert, S. Grimme, J. Chem. Theory Comput. 15, 1652 (2019) |
-| PySCF | Q. Sun et al., J. Chem. Phys. 153, 024109 (2020) |
-| Eyring equation (transition-state theory) | H. Eyring, J. Chem. Phys. 3, 107 (1935) |
-| Marching cubes | W. E. Lorensen, H. E. Cline, SIGGRAPH '87, Computer Graphics 21(4), 163 (1987) |
-
-Citations above are from prior knowledge and are re-checked against the original publications in Phase 0.
+| Method / values | Citation | Status |
+|---|---|---|
+| Slater's rules for shielding | J. C. Slater, Phys. Rev. 36, 57 (1930) | from prior knowledge; re-check when used |
+| Effective nuclear charges | E. Clementi, D. L. Raimondi, J. Chem. Phys. 38, 2686 (1963); E. Clementi, D. L. Raimondi, W. P. Reinhardt, J. Chem. Phys. 47, 1300 (1967) | from prior knowledge; re-check when used |
+| GFN2-xTB | C. Bannwarth, S. Ehlert, S. Grimme, J. Chem. Theory Comput. 15, 1652 (2019) | from prior knowledge; re-check when used |
+| PySCF | Q. Sun et al., J. Chem. Phys. 153, 024109 (2020) | from prior knowledge; re-check when used |
+| Eyring equation | H. Eyring, J. Chem. Phys. 3, 107 (1935) | from prior knowledge; re-check when used |
+| Marching cubes | W. E. Lorensen, H. E. Cline, Computer Graphics 21(4), 163 (1987) | from prior knowledge; re-check when used |
 
 ## 7. File formats and standards
 

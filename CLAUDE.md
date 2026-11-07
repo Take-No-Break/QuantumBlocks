@@ -6,4 +6,4 @@ Additional notes for Claude:
 
 - The owner speaks Japanese; reply to the owner in Japanese. Everything written into the repository is in English.
 - GPT review (`gpt-review` skill) is the planned independent review at phase ends. When GPT is unavailable, say so and record that the review is pending.
-- The compute service needs WSL2, which the owner installs; do not attempt system configuration changes.
+- PySCF runs natively on Windows. Only xTB (tblite) needs WSL2, which the owner installs; do not attempt system configuration changes.

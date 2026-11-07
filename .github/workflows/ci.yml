@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web (typecheck, test, build, licenses)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run licenses
+
+  compute:
+    name: Compute (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.12"
+            extras: dev,xtb
+          - os: windows-latest
+            python: "3.14"
+            extras: dev
+    defaults:
+      run:
+        working-directory: services/compute
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[${{ matrix.extras }}]"
+      - run: python -m quantumblocks_compute.environment
+      - run: python -m pytest -v
+      - name: Python license audit
+        run: python -m piplicenses --from=mixed --partial-match --fail-on="GNU General Public License;GNU Affero General Public License;AGPL"
