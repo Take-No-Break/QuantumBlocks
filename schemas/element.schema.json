@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumblocks.local/schemas/element.schema.json",
+  "title": "QuantumBlocks element",
+  "description": "One chemical element with its ground state, orbitals, energies and nuclides. Every value names its source dataset or method; see data/manifest.json for citations, status values and conventions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "Z", "symbol", "name", "name_sources", "position", "category", "standard_atomic_weight", "ground_state", "orbitals", "effective_nuclear_charge", "energies", "isotopes", "glyph", "provenance"],
+  "properties": {
+    "schema": { "const": "quantumblocks/element/1" },
+    "Z": { "type": "integer", "minimum": 1, "maximum": 118, "description": "Atomic number" },
+    "symbol": { "type": "string", "pattern": "^[A-Z][a-z]?$" },
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "ja"],
+      "properties": { "en": { "type": "string" }, "ja": { "type": "string" } }
+    },
+    "name_sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "ja"],
+      "properties": { "en": { "$ref": "#/$defs/sourceId" }, "ja": { "$ref": "#/$defs/sourceId" } }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["period", "block"],
+      "properties": {
+        "period": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "group": { "type": "integer", "minimum": 1, "maximum": 18, "description": "Absent for the f-block rows" },
+        "block": { "enum": ["s", "p", "d", "f"] },
+        "f_row_index": { "type": "integer", "minimum": 0, "maximum": 13, "description": "Column within the lanthanoid / actinoid row" }
+      }
+    },
+    "category": { "enum": ["hydrogen", "alkali-metal", "alkaline-earth-metal", "transition-metal", "lanthanoid", "actinoid", "p-block-element", "halogen", "noble-gas"] },
+    "standard_atomic_weight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text", "source"],
+      "properties": {
+        "kind": { "enum": ["value", "interval", "none"], "description": "none: no standard atomic weight (no stable or characteristic isotopic composition)" },
+        "value": { "type": "number" },
+        "uncertainty": { "type": "number", "minimum": 0 },
+        "lower": { "type": "number" },
+        "upper": { "type": "number" },
+        "text": { "type": "string", "description": "Value exactly as tabulated by the source" },
+        "notes": { "type": "array", "items": { "enum": ["g", "m", "r"] } },
+        "abridged": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "text"],
+          "properties": { "value": { "type": "number" }, "uncertainty": { "type": "number", "minimum": 0 }, "text": { "type": "string" } }
+        },
+        "source": { "$ref": "#/$defs/sourceId" }
+      }
+    },
+    "ground_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["configuration", "subshells", "status", "source", "unpaired_electrons", "total_spin_S", "multiplicity", "spin_source", "electron_assignment", "electrons"],
+      "properties": {
+        "configuration": { "type": "string", "description": "Noble-gas notation, subshells in (n, l) order, e.g. \"[Ar] 3d6 4s2\"" },
+        "subshells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["n", "l", "label", "occupancy"],
+            "properties": {
+              "n": { "type": "integer", "minimum": 1 },
+              "l": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "label": { "type": "string", "pattern": "^[1-9][spdf]$" },
+              "occupancy": { "type": "integer", "minimum": 1, "maximum": 14 }
+            }
+          }
+        },
+        "status": { "enum": ["evaluated", "theoretical", "predicted"] },
+        "source": { "$ref": "#/$defs/sourceId" },
+        "source_text": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Strings exactly as given by NIST ASD",
+          "properties": { "ground_shells": { "type": "string" }, "ground_configuration": { "type": "string" }, "ground_level": { "type": "string" } }
+        },
+        "term": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["raw", "coupling"],
+          "properties": {
+            "symbol": { "type": "string", "description": "Plain text, e.g. \"5D4\"; ° marks odd parity" },
+            "raw": { "type": "string" },
+            "coupling": { "enum": ["LS", "jj", "J-only"] },
+            "multiplicity": { "type": "integer", "minimum": 1 },
+            "L": { "type": "integer", "minimum": 0 },
+            "S": { "type": "number", "minimum": 0 },
+            "J": { "type": "string", "pattern": "^\\d+(/2)?$" },
+            "parity": { "enum": ["even", "odd"] }
+          }
+        },
+        "unpaired_electrons": { "type": "integer", "minimum": 0, "description": "Singly occupied spatial orbitals (Hund's first rule within each subshell)" },
+        "total_spin_S": { "type": "number", "minimum": 0 },
+        "multiplicity": { "type": "integer", "minimum": 1 },
+        "spin_source": { "enum": ["term", "hund-rule"] },
+        "electron_assignment": { "enum": ["hund", "hund-adjusted-to-term"] },
+        "electrons": { "type": "array", "items": { "$ref": "#/$defs/electron" } }
+      }
+    },
+    "orbitals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "subshell", "n", "l", "ml", "occupancy", "spins", "zeff", "formula_ref", "tiers_available"],
+        "properties": {
+          "label": { "type": "string", "description": "Real orbital, e.g. \"2p_z\" or \"3d_x2-y2\"" },
+          "subshell": { "type": "string" },
+          "n": { "type": "integer", "minimum": 1 },
+          "l": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "ml": { "type": "integer", "minimum": -3, "maximum": 3, "description": "Index of the real orbital (manifest convention real-orbital-ml)" },
+          "occupancy": { "enum": [1, 2] },
+          "spins": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "enum": [0.5, -0.5] } },
+          "zeff": { "$ref": "#/$defs/zeff" },
+          "formula_ref": { "type": "string" },
+          "tiers_available": { "type": "array", "items": { "enum": ["A", "B", "B'", "C"] } }
+        }
+      }
+    },
+    "effective_nuclear_charge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subshell", "n", "l", "value", "method"],
+        "properties": {
+          "subshell": { "type": "string" },
+          "n": { "type": "integer" },
+          "l": { "type": "integer" },
+          "value": { "type": "number" },
+          "method": { "$ref": "#/$defs/sourceId" }
+        }
+      }
+    },
+    "energies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ionization_eV"],
+      "properties": {
+        "ionization_eV": {
+          "type": "array",
+          "description": "Successive ionization energies; stage k removes an electron from the ion with charge k-1",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stage", "ion_charge", "value", "status"],
+            "properties": {
+              "stage": { "type": "integer", "minimum": 1 },
+              "ion_charge": { "type": "integer", "minimum": 0 },
+              "value": { "type": "number", "exclusiveMinimum": 0 },
+              "uncertainty": { "type": "number", "minimum": 0 },
+              "status": { "enum": ["measured", "semi-empirical", "theoretical"] },
+              "nist_references": { "type": "string", "description": "NIST ASD bibliography codes" }
+            }
+          }
+        },
+        "ionization_source": { "$ref": "#/$defs/sourceId" }
+      }
+    },
+    "isotopes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "mass_source", "has_stable_isotope", "nuclides"],
+      "properties": {
+        "source": { "$ref": "#/$defs/sourceId" },
+        "mass_source": { "$ref": "#/$defs/sourceId" },
+        "has_stable_isotope": { "type": "boolean" },
+        "nuclides": { "type": "array", "items": { "$ref": "#/$defs/nuclide" } }
+      }
+    },
+    "glyph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valence_electrons", "valence_capacity", "valence_subshells", "inner_shells", "outer_shell_n", "outer_shell_electrons", "formula_ref", "convention"],
+      "properties": {
+        "valence_electrons": { "type": "integer", "minimum": 1 },
+        "valence_capacity": { "enum": [2, 8, 18, 32] },
+        "valence_subshells": { "type": "array", "items": { "type": "string" } },
+        "inner_shells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["n", "electrons"],
+            "properties": { "n": { "type": "integer", "minimum": 1 }, "electrons": { "type": "integer", "minimum": 1 } }
+          }
+        },
+        "outer_shell_n": { "type": "integer", "minimum": 1 },
+        "outer_shell_electrons": { "type": "integer", "minimum": 1 },
+        "formula_ref": { "type": "string" },
+        "convention": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_by", "sources"],
+      "properties": {
+        "generated_by": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceId" } }
+      }
+    }
+  },
+  "$defs": {
+    "sourceId": {
+      "description": "Key of data/manifest.json `datasets` or `methods`",
+      "enum": ["nist-asd", "nubase2020", "ame2020", "ciaaw", "element-names-ja", "slater-1930", "madelung-rule", "hund-rule"]
+    },
+    "electron": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "l", "ml", "ms"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "l": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "ml": { "type": "integer", "minimum": -3, "maximum": 3 },
+        "ms": { "enum": [0.5, -0.5] }
+      }
+    },
+    "zeff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "method"],
+      "properties": { "value": { "type": "number" }, "method": { "$ref": "#/$defs/sourceId" } }
+    },
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status"],
+      "properties": {
+        "value": { "type": "number" },
+        "uncertainty": { "type": "number", "minimum": 0 },
+        "status": { "enum": ["measured", "systematics"] }
+      }
+    },
+    "abundance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": { "value": { "type": "number", "minimum": 0, "maximum": 100 }, "uncertainty": { "type": "number", "minimum": 0 } }
+    },
+    "halfLife": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["stable", "radioactive", "particle-unstable", "unknown"] },
+        "value": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["ys", "zs", "as", "fs", "ps", "ns", "us", "ms", "s", "m", "h", "d", "y", "ky", "My", "Gy", "Ty", "Py", "Ey", "Zy", "Yy"] },
+        "relation": { "enum": ["<", ">", "~"], "description": "Absent means the value is given as equal" },
+        "uncertainty": { "type": "number", "minimum": 0 },
+        "uncertainty_text": { "type": "string", "description": "Uncertainty as written by the source when it is not a single number (e.g. asymmetric)" },
+        "status": { "enum": ["measured", "systematics"] },
+        "seconds": { "type": "number", "minimum": 0, "description": "Computed; manifest convention half-life-seconds" }
+      }
+    },
+    "decayMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw"],
+      "properties": {
+        "mode": { "type": "string", "description": "NUBASE notation: B- beta minus, B+ beta plus, EC electron capture, A alpha, IT isomeric transition, SF spontaneous fission, p / n proton / neutron emission, ..." },
+        "relation": { "enum": ["=", "~", "<", ">"] },
+        "intensity_percent": { "type": "number" },
+        "uncertainty_percent": { "type": "number", "minimum": 0 },
+        "questionable": { "const": true },
+        "systematics": { "const": true },
+        "note": { "type": "string" },
+        "raw": { "type": "string", "description": "Text exactly as given by NUBASE2020" }
+      }
+    },
+    "nuclide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A", "N", "half_life"],
+      "properties": {
+        "A": { "type": "integer", "minimum": 1 },
+        "N": { "type": "integer", "minimum": 0 },
+        "mass_excess_keV": { "$ref": "#/$defs/measured" },
+        "atomic_mass_u": { "$ref": "#/$defs/measured" },
+        "half_life": { "$ref": "#/$defs/halfLife" },
+        "spin_parity": { "type": "string", "description": "As written by NUBASE2020: * measured, # systematics, ( ) uncertain" },
+        "decay_modes": { "type": "array", "items": { "$ref": "#/$defs/decayMode" } },
+        "natural_abundance_percent": { "$ref": "#/$defs/abundance" },
+        "discovery_year": { "type": "integer" },
+        "excited_states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "kind", "half_life"],
+            "properties": {
+              "label": { "type": "string", "pattern": "^[a-z]$" },
+              "kind": { "enum": ["isomer", "level", "resonance", "isobaric-analog-state"] },
+              "excitation_energy_keV": { "$ref": "#/$defs/measured" },
+              "half_life": { "$ref": "#/$defs/halfLife" },
+              "spin_parity": { "type": "string" },
+              "decay_modes": { "type": "array", "items": { "$ref": "#/$defs/decayMode" } },
+              "natural_abundance_percent": { "$ref": "#/$defs/abundance" },
+              "ordering_uncertain": { "const": true },
+              "discovery_year": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

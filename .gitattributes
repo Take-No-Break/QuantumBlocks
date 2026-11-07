@@ -1,3 +1,8 @@
 * text=auto eol=lf
 *.png binary
 *.glb binary
+# Pinned source files are hashed (tools/data-pipeline/sources/sources.json); never convert line endings.
+tools/data-pipeline/sources/*.csv -text
+tools/data-pipeline/sources/*.txt -text
+tools/data-pipeline/sources/*.html -text
+tools/data-pipeline/sources/*.tsv -text

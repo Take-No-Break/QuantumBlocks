@@ -24,6 +24,21 @@ jobs:
       - run: npm run build
       - run: npm run licenses
 
+  data:
+    name: Data (pipeline tests, data/ up to date)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/data-pipeline
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -v
+      - run: python -m quantumblocks_data check
+
   compute:
     name: Compute (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}

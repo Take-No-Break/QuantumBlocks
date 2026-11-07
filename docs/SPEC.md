@@ -268,7 +268,7 @@ Full JSON Schemas live in `schemas/`. Outline of `element.json`:
   "ground_state": {
     "configuration": "[He] 2s2 2p4",
     "term_symbol": "3P2",
-    "status": "measured",            // measured | evaluated | predicted
+    "status": "evaluated",           // evaluated | theoretical | predicted (see data/manifest.json)
     "source": "NIST ASD",
     "electrons": [ { "n": 1, "l": 0, "ml": 0, "ms": 0.5 }, ... ],
     "unpaired": 2, "total_spin_S": 1, "multiplicity": 3
@@ -293,6 +293,17 @@ Full JSON Schemas live in `schemas/`. Outline of `element.json`:
 ```
 
 (Values above illustrate the structure only; real values come from the data pipeline and are verified by tests.)
+
+As built in Phase 1, the full definitions are `schemas/element.schema.json` and `schemas/element-index.schema.json`. Status values used across the data:
+
+- `measured` — experimental values.
+- `evaluated` — NIST ground states.
+- `semi-empirical` — NIST `[ ]`.
+- `theoretical` — NIST `( )`, and ground states for Z ≥ 104.
+- `systematics` — values marked `#` in NUBASE / AME.
+- `predicted` — Madelung configurations for Z = 109–118.
+
+Conventions are in [ADR 0004](decisions/0004-element-data-conventions.md). Output files carry no timestamp, so that the build is reproducible; the source retrieval dates and hashes are in `data/manifest.json`.
 
 `molecule.json` holds atoms, coordinates, bonds, charge, multiplicity, method, energy ledger, stability report, MO list and provenance.
 
@@ -401,10 +412,10 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 | # | Question | Owner |
 |---|---|---|
 | 1 | Final product name (working title: QuantumBlocks) | Owner |
-| 2 | License for the project's own code (recommendation: MIT, keeping data under each source's terms) | Owner |
+| 2 | ~~License for the project's own code~~ — **decided: MIT**, data under each source's terms ([ADR 0003](decisions/0003-license-and-geometry-optimizer.md)) | Owner |
 | 3 | GitHub repository visibility (recommendation: private until §12 review is done) | Owner |
 | 4 | When to install WSL2 (needed from Phase 4, for xTB only) | Owner |
-| 8 | geomeTRIC carries a "Non-AI" license clause; pyberny is used instead unless the owner decides otherwise (see THIRD_PARTY.md §4) | Owner |
+| 8 | ~~geomeTRIC vs pyberny~~ — **decided: pyberny** ([ADR 0003](decisions/0003-license-and-geometry-optimizer.md)) | Owner |
 | 5 | T-san's GitHub account and role | Owner |
 | 6 | Open source of bond-energy reference values for the Phase 3 approximate ledger (main handbooks are copyrighted compilations); fallback is computed values from Phase 4 | Claude, Phase 0 |
 | 7 | Basis-set and method coverage for Z > 86 (Tier C) | Claude, Phase 4 |

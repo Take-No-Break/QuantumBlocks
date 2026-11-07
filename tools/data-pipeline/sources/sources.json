@@ -1,0 +1,59 @@
+{
+  "comment": "Pinned source files. `python -m quantumblocks_data fetch --check` downloads each URL and compares it with the stored file; `build` refuses to run when a stored file does not match its sha256. Terms of use: docs/THIRD_PARTY.md section 5.",
+  "files": [
+    {
+      "id": "nist-asd-ie",
+      "dataset": "nist-asd",
+      "file": "nist_asd_ionization_energies.csv",
+      "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-Og&submit=Retrieve+Data&units=1&format=2&order=0&at_num_out=on&sp_name_out=on&ion_charge_out=on&el_name_out=on&seq_out=on&shells_out=on&conf_out=on&level_out=on&ion_conf_out=on&e_out=0&unc_out=on&biblio=on",
+      "retrieved": "2026-11-07",
+      "sha256": "3b2448eaa2fedb20b48674049658443d96a3a986eef55c6e05ccca28e6c110e5",
+      "note": "NIST ASD ionization-energy query, all elements and all ion stages, eV, CSV. NIST ASD has data for Z = 1-108 only."
+    },
+    {
+      "id": "nubase2020",
+      "dataset": "nubase2020",
+      "file": "nubase_4.mas20.txt",
+      "url": "https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt",
+      "retrieved": "2026-11-07",
+      "sha256": "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859",
+      "note": "NUBASE2020 table, AMDC distribution file."
+    },
+    {
+      "id": "ame2020-mass",
+      "dataset": "ame2020",
+      "file": "mass_1.mas20.txt",
+      "url": "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
+      "retrieved": "2026-11-07",
+      "sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
+      "note": "AME2020 atomic mass table (unrounded), AMDC distribution file."
+    },
+    {
+      "id": "ciaaw-standard",
+      "dataset": "ciaaw",
+      "file": "ciaaw_standard_atomic_weights.html",
+      "url": "https://www.ciaaw.org/atomic-weights.htm",
+      "retrieved": "2026-11-07",
+      "sha256": "b48282594b1fb01eee3cbc9d469ce5e3483b628157ea1b09ede33e3476895cf2",
+      "note": "CIAAW table of standard atomic weights (Atomic Weights 2021 report with the 2024 revisions for Gd, Lu and Zr)."
+    },
+    {
+      "id": "ciaaw-abridged",
+      "dataset": "ciaaw",
+      "file": "ciaaw_abridged_atomic_weights.html",
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+      "retrieved": "2026-11-07",
+      "sha256": "f9e9554471749c55a624aec55151922470a7f4104c62811eb194fed9731b907d",
+      "note": "CIAAW abridged standard atomic weights (five significant digits)."
+    },
+    {
+      "id": "element-names-ja",
+      "dataset": "element-names-ja",
+      "file": "element_names_ja.tsv",
+      "url": null,
+      "retrieved": "2026-11-07",
+      "sha256": null,
+      "note": "Japanese element names, entered by the maintainers. Not yet checked against the Chemical Society of Japan list. Hash is computed at build time and recorded in data/manifest.json."
+    }
+  ]
+}

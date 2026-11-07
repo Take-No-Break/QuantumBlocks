@@ -7,7 +7,7 @@ A browser-based quantum-chemistry calculator for exploring atoms and molecules:
 - **Molecule building blocks.** Combine atoms — including unstable combinations — and see where energy goes in, where it is released, and which electrons are left over.
 - **AI-readable exports.** JSON, glTF, Gaussian cube, SVG and machine-readable formulas, plus an MCP server, so other AI systems can load the same models.
 
-Status: **Phase 0 (specification).** No application code yet.
+Status: **Phase 1 (element data).** The 118-element dataset is in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/). The web app is still a shell (Phase 2).
 
 | Document | Content |
 |---|---|
@@ -16,4 +16,4 @@ Status: **Phase 0 (specification).** No application code yet.
 | [AGENTS.md](AGENTS.md) | Conventions for AI agents (Codex / GPT) and contributors |
 | [CLAUDE.md](CLAUDE.md) | Conventions for Claude |
 
-Usage: personal, non-commercial research. All third-party work is attributed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+Usage: personal, non-commercial research. Code license: MIT ([LICENSE](LICENSE)); third-party data keeps its own terms. All third-party work is attributed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).

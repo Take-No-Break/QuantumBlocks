@@ -28,6 +28,8 @@ Software licenses were read from each project's own license file through the Git
 | `react`, `react-dom`, `@types/react`, `@types/react-dom` | npm | React (types: MIT, DefinitelyTyped) |
 | `i18next`, `react-i18next` | npm | i18next, react-i18next |
 | `vitest` | npm | Vitest |
+| `ajv` | npm | Ajv (validates `data/` against `schemas/` in tests) |
+| `@types/node` | npm | Node.js type definitions (MIT, DefinitelyTyped; used by tests that read `data/`) |
 | `license-checker` | npm | license-checker |
 | `pyscf` | PyPI | PySCF |
 | `tblite` | PyPI | tblite |
@@ -54,7 +56,7 @@ Notable transitive dependencies: `lightningcss` (MPL-2.0, pulled in by Vite; use
 | i18next | Localization core | MIT | github.com/i18next/i18next/blob/master/LICENSE | verified |
 | react-i18next | Localization for React | MIT | github.com/i18next/react-i18next/blob/master/LICENSE | verified |
 | CortexJS Compute Engine (MathJSON) | Machine-readable formula trees | MIT | github.com/cortex-js/compute-engine/blob/main/LICENSE | verified |
-| Ajv | JSON Schema validation | MIT | github.com/ajv-validator/ajv/blob/master/LICENSE | verified |
+| Ajv | JSON Schema validation | MIT | github.com/ajv-validator/ajv/blob/master/LICENSE | in use (8.20.0, tests) |
 | Vitest | Unit tests | MIT | github.com/vitest-dev/vitest/blob/main/LICENSE | verified |
 | Playwright | End-to-end and visual tests | Apache-2.0 | github.com/microsoft/playwright/blob/main/LICENSE | verified |
 | license-checker | npm license audit in CI | BSD-3-Clause (Yahoo Inc. text) | github.com/davglass/license-checker/blob/master/LICENSE | verified |
@@ -106,11 +108,12 @@ tblite (GFN2-xTB) has no Windows build, so the fast semi-empirical tier needs WS
 
 | Dataset | Used for | Terms found at source | Status |
 |---|---|---|---|
-| **NUBASE2020** — F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, G. Audi, Chin. Phys. C 45, 030001 (2021), doi:10.1088/1674-1137/abddae | Isotopes: half-lives, decay modes, spin/parity, isomers | CC BY 3.0; further distribution must keep attribution to authors, title, journal citation and DOI (iopscience.iop.org article page) | verified |
-| **AME2020** — M. Wang, W. J. Huang, F. G. Kondev, G. Audi, S. Naimi, Chin. Phys. C 45, 030003 (2021), doi:10.1088/1674-1137/abddaf | Atomic masses | CC BY 3.0, same attribution condition | verified |
-| **NIST Atomic Spectra Database** (SRD 78) — A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, version 5.12 (2024), doi:10.18434/T4W30F | Ground-state configurations, term symbols, ionization energies | "Copyright by the U.S. Department of Commerce on behalf of the United States. All rights reserved." NIST also states it may charge for the data in the future. NIST asks to be acknowledged as the source. | verified — **use with citation in the private repository; re-check before any public release** |
+| **NUBASE2020** — F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, G. Audi, Chin. Phys. C 45, 030001 (2021), doi:10.1088/1674-1137/abddae | Isotopes: half-lives, decay modes, spin/parity, isomers, natural abundances | CC BY 3.0; further distribution must keep attribution to authors, title, journal citation and DOI (iopscience.iop.org article page) | in use — `nubase_4.mas20.txt` from the AMDC distribution (www-nds.iaea.org/amdc), retrieved 2026-11-07, pinned by sha256 |
+| **AME2020** — W. J. Huang et al., Chin. Phys. C 45, 030002 (2021); M. Wang, W. J. Huang, F. G. Kondev, G. Audi, S. Naimi, Chin. Phys. C 45, 030003 (2021), doi:10.1088/1674-1137/abddaf | Atomic masses | CC BY 3.0, same attribution condition | in use — `mass_1.mas20.txt` (AMDC), retrieved 2026-11-07, pinned by sha256 |
+| **NIST Atomic Spectra Database** (SRD 78) — A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, version 5.12 (2024), doi:10.18434/T4W30F | Ground-state configurations, term symbols, ionization energies | "Copyright by the U.S. Department of Commerce on behalf of the United States. All rights reserved." NIST also states it may charge for the data in the future. NIST asks to be acknowledged as the source. | in use — ionization-energy query for all elements and ion stages (CSV), retrieved 2026-11-07, pinned by sha256. NIST ASD has ground states for Z = 1–108 only. **Use with citation in the private repository; re-check before any public release, including the stored copy in `tools/data-pipeline/sources/`** |
 | **NIST CCCBDB** (SRD 101), Release 22, May 2022, ed. R. D. Johnson III, doi:10.18434/T47C7Z | Reference geometries and energies for tests only | "© 2015 copyright by the U.S. Secretary of Commerce … All rights reserved." No reuse statement. | verified — **test reference values only, with citation** |
-| IUPAC/CIAAW standard atomic weights | Atomic weights | Website states no reuse terms; footer "© CIAAW". Values are cited from the published IUPAC technical report. | verified (no terms stated) — cite the report |
+| IUPAC/CIAAW standard atomic weights — T. Prohaska et al., Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94, 573 (2022), doi:10.1515/pac-2019-0603, with the CIAAW 2024 revisions for Gd, Lu and Zr | Standard and abridged atomic weights; IUPAC element names and symbols | Website states no reuse terms; footer "© CIAAW". Values are cited from the published IUPAC technical report. | in use — tables from www.ciaaw.org, retrieved 2026-11-07, pinned by sha256. Report citation details are from prior knowledge; re-check |
+| Japanese element names | `name.ja` in the element data | Names are facts; entered by the maintainers (`tools/data-pipeline/sources/element_names_ja.tsv`) | in use — **not yet checked against the Chemical Society of Japan list** |
 | IAEA LiveChart of Nuclides | Optional convenience access to nuclear data | Could not be read: the IAEA NDS site refuses automated requests (HTTP 402) | unverified — not used; NUBASE2020 is used directly |
 | PubChem Periodic Table | Optional cross-check | PubChem citation page blocked by a browser check; NCBI policy defers to each data's copyright holder | unverified — not used as a data source |
 | Basis sets (bundled in PySCF, catalogued by Basis Set Exchange) | Tier B/C calculations | BSE asks to cite B. P. Pritchard et al., J. Chem. Inf. Model. 59, 4814 (2019), doi:10.1021/acs.jcim.9b00725; each basis set also has its own original references, generated with the BSE library | verified (citation requirement) |
@@ -119,7 +122,9 @@ tblite (GFN2-xTB) has no Windows build, so the fast semi-empirical tier needs WS
 
 | Method / values | Citation | Status |
 |---|---|---|
-| Slater's rules for shielding | J. C. Slater, Phys. Rev. 36, 57 (1930) | from prior knowledge; re-check when used |
+| Slater's rules for shielding | J. C. Slater, Phys. Rev. 36, 57 (1930), doi:10.1103/PhysRev.36.57 | in use (Z_eff for all elements); citation from prior knowledge, textbook values reproduced in tests |
+| Madelung (n + l) rule | Rule-based filling order; used only for Z = 109–118, which NIST ASD does not cover | in use; labeled `predicted` |
+| Hund's first rule | Electron spin assignment within each subshell | in use; labeled as a method in the data |
 | Effective nuclear charges | E. Clementi, D. L. Raimondi, J. Chem. Phys. 38, 2686 (1963); E. Clementi, D. L. Raimondi, W. P. Reinhardt, J. Chem. Phys. 47, 1300 (1967) | from prior knowledge; re-check when used |
 | GFN2-xTB | C. Bannwarth, S. Ehlert, S. Grimme, J. Chem. Theory Comput. 15, 1652 (2019) | from prior knowledge; re-check when used |
 | PySCF | Q. Sun et al., J. Chem. Phys. 153, 024109 (2020) | from prior knowledge; re-check when used |

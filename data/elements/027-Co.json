@@ -1,0 +1,1056 @@
+{
+  "schema": "quantumblocks/element/1",
+  "Z": 27,
+  "symbol": "Co",
+  "name": {"en": "Cobalt", "ja": "コバルト"},
+  "name_sources": {"en": "ciaaw", "ja": "element-names-ja"},
+  "position": {"period": 4, "group": 9, "block": "d"},
+  "category": "transition-metal",
+  "standard_atomic_weight": {
+    "kind": "value",
+    "value": 58.933194,
+    "uncertainty": 3e-06,
+    "text": "58.933 194(3)",
+    "notes": [],
+    "abridged": {"value": 58.933, "uncertainty": 0.001, "text": "58.933 ± 0.001"},
+    "source": "ciaaw"
+  },
+  "ground_state": {
+    "configuration": "[Ar] 3d7 4s2",
+    "subshells": [
+      {"n": 1, "l": 0, "label": "1s", "occupancy": 2},
+      {"n": 2, "l": 0, "label": "2s", "occupancy": 2},
+      {"n": 2, "l": 1, "label": "2p", "occupancy": 6},
+      {"n": 3, "l": 0, "label": "3s", "occupancy": 2},
+      {"n": 3, "l": 1, "label": "3p", "occupancy": 6},
+      {"n": 3, "l": 2, "label": "3d", "occupancy": 7},
+      {"n": 4, "l": 0, "label": "4s", "occupancy": 2}
+    ],
+    "status": "evaluated",
+    "source": "nist-asd",
+    "source_text": {"ground_shells": "[Ar].3d7.4s2", "ground_configuration": "3p6.3d7.4s2", "ground_level": "4F<9/2>"},
+    "term": {"symbol": "4F9/2", "raw": "4F<9/2>", "coupling": "LS", "multiplicity": 4, "L": 3, "S": 1.5, "J": "9/2", "parity": "even"},
+    "unpaired_electrons": 3,
+    "total_spin_S": 1.5,
+    "multiplicity": 4,
+    "spin_source": "term",
+    "electron_assignment": "hund",
+    "electrons": [
+      {"n": 1, "l": 0, "ml": 0, "ms": 0.5},
+      {"n": 1, "l": 0, "ml": 0, "ms": -0.5},
+      {"n": 2, "l": 0, "ml": 0, "ms": 0.5},
+      {"n": 2, "l": 0, "ml": 0, "ms": -0.5},
+      {"n": 2, "l": 1, "ml": 1, "ms": 0.5},
+      {"n": 2, "l": 1, "ml": 0, "ms": 0.5},
+      {"n": 2, "l": 1, "ml": -1, "ms": 0.5},
+      {"n": 2, "l": 1, "ml": 1, "ms": -0.5},
+      {"n": 2, "l": 1, "ml": 0, "ms": -0.5},
+      {"n": 2, "l": 1, "ml": -1, "ms": -0.5},
+      {"n": 3, "l": 0, "ml": 0, "ms": 0.5},
+      {"n": 3, "l": 0, "ml": 0, "ms": -0.5},
+      {"n": 3, "l": 1, "ml": 1, "ms": 0.5},
+      {"n": 3, "l": 1, "ml": 0, "ms": 0.5},
+      {"n": 3, "l": 1, "ml": -1, "ms": 0.5},
+      {"n": 3, "l": 1, "ml": 1, "ms": -0.5},
+      {"n": 3, "l": 1, "ml": 0, "ms": -0.5},
+      {"n": 3, "l": 1, "ml": -1, "ms": -0.5},
+      {"n": 3, "l": 2, "ml": 2, "ms": 0.5},
+      {"n": 3, "l": 2, "ml": 1, "ms": 0.5},
+      {"n": 3, "l": 2, "ml": 0, "ms": 0.5},
+      {"n": 3, "l": 2, "ml": -1, "ms": 0.5},
+      {"n": 3, "l": 2, "ml": -2, "ms": 0.5},
+      {"n": 3, "l": 2, "ml": 2, "ms": -0.5},
+      {"n": 3, "l": 2, "ml": 1, "ms": -0.5},
+      {"n": 4, "l": 0, "ml": 0, "ms": 0.5},
+      {"n": 4, "l": 0, "ml": 0, "ms": -0.5}
+    ]
+  },
+  "orbitals": [
+    {
+      "label": "1s",
+      "subshell": "1s",
+      "n": 1,
+      "l": 0,
+      "ml": 0,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 26.7, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "2s",
+      "subshell": "2s",
+      "n": 2,
+      "l": 0,
+      "ml": 0,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 22.85, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "2p_x",
+      "subshell": "2p",
+      "n": 2,
+      "l": 1,
+      "ml": 1,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 22.85, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "2p_z",
+      "subshell": "2p",
+      "n": 2,
+      "l": 1,
+      "ml": 0,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 22.85, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "2p_y",
+      "subshell": "2p",
+      "n": 2,
+      "l": 1,
+      "ml": -1,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 22.85, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3s",
+      "subshell": "3s",
+      "n": 3,
+      "l": 0,
+      "ml": 0,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 15.75, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3p_x",
+      "subshell": "3p",
+      "n": 3,
+      "l": 1,
+      "ml": 1,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 15.75, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3p_z",
+      "subshell": "3p",
+      "n": 3,
+      "l": 1,
+      "ml": 0,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 15.75, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3p_y",
+      "subshell": "3p",
+      "n": 3,
+      "l": 1,
+      "ml": -1,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 15.75, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3d_x2-y2",
+      "subshell": "3d",
+      "n": 3,
+      "l": 2,
+      "ml": 2,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 6.9, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3d_xz",
+      "subshell": "3d",
+      "n": 3,
+      "l": 2,
+      "ml": 1,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 6.9, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3d_z2",
+      "subshell": "3d",
+      "n": 3,
+      "l": 2,
+      "ml": 0,
+      "occupancy": 1,
+      "spins": [0.5],
+      "zeff": {"value": 6.9, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3d_yz",
+      "subshell": "3d",
+      "n": 3,
+      "l": 2,
+      "ml": -1,
+      "occupancy": 1,
+      "spins": [0.5],
+      "zeff": {"value": 6.9, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "3d_xy",
+      "subshell": "3d",
+      "n": 3,
+      "l": 2,
+      "ml": -2,
+      "occupancy": 1,
+      "spins": [0.5],
+      "zeff": {"value": 6.9, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    },
+    {
+      "label": "4s",
+      "subshell": "4s",
+      "n": 4,
+      "l": 0,
+      "ml": 0,
+      "occupancy": 2,
+      "spins": [0.5, -0.5],
+      "zeff": {"value": 3.9, "method": "slater-1930"},
+      "formula_ref": "orbital.hydrogenic",
+      "tiers_available": ["A"]
+    }
+  ],
+  "effective_nuclear_charge": [
+    {"subshell": "1s", "n": 1, "l": 0, "value": 26.7, "method": "slater-1930"},
+    {"subshell": "2s", "n": 2, "l": 0, "value": 22.85, "method": "slater-1930"},
+    {"subshell": "2p", "n": 2, "l": 1, "value": 22.85, "method": "slater-1930"},
+    {"subshell": "3s", "n": 3, "l": 0, "value": 15.75, "method": "slater-1930"},
+    {"subshell": "3p", "n": 3, "l": 1, "value": 15.75, "method": "slater-1930"},
+    {"subshell": "3d", "n": 3, "l": 2, "value": 6.9, "method": "slater-1930"},
+    {"subshell": "4s", "n": 4, "l": 0, "value": 3.9, "method": "slater-1930"}
+  ],
+  "energies": {
+    "ionization_eV": [
+      {"stage": 1, "ion_charge": 0, "value": 7.88101, "uncertainty": 0.00012, "status": "measured", "nist_references": "L10545"},
+      {"stage": 2, "ion_charge": 1, "value": 17.0844, "uncertainty": 0.0012, "status": "measured", "nist_references": "L7185,L2115"},
+      {"stage": 3, "ion_charge": 2, "value": 33.5, "uncertainty": 0.06, "status": "semi-empirical", "nist_references": "L7185,L17500"},
+      {"stage": 4, "ion_charge": 3, "value": 51.27, "uncertainty": 0.1, "status": "semi-empirical", "nist_references": "L7185,L241"},
+      {"stage": 5, "ion_charge": 4, "value": 79.5, "uncertainty": 0.2, "status": "semi-empirical", "nist_references": "L7185,L241"},
+      {"stage": 6, "ion_charge": 5, "value": 102.0, "uncertainty": 0.2, "status": "semi-empirical", "nist_references": "L7185,L241"},
+      {"stage": 7, "ion_charge": 6, "value": 128.9, "uncertainty": 0.5, "status": "semi-empirical", "nist_references": "L7185,L241c99"},
+      {"stage": 8, "ion_charge": 7, "value": 157.8, "uncertainty": 0.6, "status": "semi-empirical", "nist_references": "L7185"},
+      {"stage": 9, "ion_charge": 8, "value": 186.14, "uncertainty": 0.25, "status": "measured", "nist_references": "L7185"},
+      {"stage": 10, "ion_charge": 9, "value": 275.4, "uncertainty": 0.4, "status": "semi-empirical", "nist_references": "L7185"},
+      {"stage": 11, "ion_charge": 10, "value": 305.32, "uncertainty": 0.23, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 12, "ion_charge": 11, "value": 336.1, "uncertainty": 0.4, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 13, "ion_charge": 12, "value": 378.5, "uncertainty": 0.7, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 14, "ion_charge": 13, "value": 410.0, "uncertainty": 1.0, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 15, "ion_charge": 14, "value": 441.1, "uncertainty": 1.4, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 16, "ion_charge": 15, "value": 511.96, "uncertainty": 0.06, "status": "semi-empirical", "nist_references": "L7185"},
+      {"stage": 17, "ion_charge": 16, "value": 546.588, "uncertainty": 0.015, "status": "semi-empirical", "nist_references": "L11770c98"},
+      {"stage": 18, "ion_charge": 17, "value": 1397.2, "uncertainty": 0.5, "status": "measured", "nist_references": "L7185"},
+      {"stage": 19, "ion_charge": 18, "value": 1504.5, "uncertainty": 1.2, "status": "measured", "nist_references": "L7185"},
+      {"stage": 20, "ion_charge": 19, "value": 1606.0, "uncertainty": 4.0, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 21, "ion_charge": 20, "value": 1724.0, "uncertainty": 3.0, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 22, "ion_charge": 21, "value": 1844.0, "uncertainty": 1.1, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 23, "ion_charge": 22, "value": 1960.8, "uncertainty": 0.8, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 24, "ion_charge": 23, "value": 2119.4, "uncertainty": 1.9, "status": "semi-empirical", "nist_references": "L11770"},
+      {"stage": 25, "ion_charge": 24, "value": 2218.876, "uncertainty": 0.007, "status": "theoretical", "nist_references": "L16264c99"},
+      {"stage": 26, "ion_charge": 25, "value": 9544.1817, "uncertainty": 0.001, "status": "theoretical", "nist_references": "L21139"},
+      {"stage": 27, "ion_charge": 26, "value": 10012.1297, "uncertainty": 0.0004, "status": "theoretical", "nist_references": "L19200"}
+    ],
+    "ionization_source": "nist-asd"
+  },
+  "isotopes": {
+    "source": "nubase2020",
+    "mass_source": "ame2020",
+    "has_stable_isotope": true,
+    "nuclides": [
+      {
+        "A": 47,
+        "N": 20,
+        "mass_excess_keV": {"value": 10620.0, "uncertainty": 600.0, "status": "systematics"},
+        "half_life": {"kind": "unknown"},
+        "spin_parity": "7/2-#",
+        "decay_modes": [
+          {"mode": "p", "questionable": true, "raw": "p ?"}
+        ],
+        "excited_states": []
+      },
+      {
+        "A": 48,
+        "N": 21,
+        "mass_excess_keV": {"value": 1730.0, "uncertainty": 500.0, "status": "systematics"},
+        "half_life": {"kind": "unknown"},
+        "spin_parity": "6+#",
+        "decay_modes": [
+          {"mode": "p", "questionable": true, "raw": "p ?"}
+        ],
+        "excited_states": []
+      },
+      {
+        "A": 49,
+        "N": 22,
+        "mass_excess_keV": {"value": -9780.0, "uncertainty": 500.0, "status": "systematics"},
+        "half_life": {"kind": "unknown"},
+        "spin_parity": "7/2-#",
+        "decay_modes": [
+          {"mode": "p", "questionable": true, "raw": "p ?"}
+        ],
+        "excited_states": []
+      },
+      {
+        "A": 50,
+        "N": 23,
+        "mass_excess_keV": {"value": -17590.0, "uncertainty": 130.0, "status": "measured"},
+        "atomic_mass_u": {"value": 49.981117, "uncertainty": 0.000135, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 38.8, "unit": "ms", "uncertainty": 0.2, "status": "measured", "seconds": 0.0388},
+        "spin_parity": "(6+)",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"},
+          {"mode": "B+p", "relation": "=", "intensity_percent": 70.5, "uncertainty_percent": 0.7, "raw": "B+p=70.5 7"},
+          {"mode": "B+2p", "questionable": true, "raw": "B+2p ?"}
+        ],
+        "discovery_year": 1987,
+        "excited_states": [
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 4840.0, "uncertainty": 130.0, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "(0)+    T=3",
+            "decay_modes": [
+              {"mode": "p", "relation": "=", "intensity_percent": 100.0, "raw": "p=100"}
+            ]
+          }
+        ]
+      },
+      {
+        "A": 51,
+        "N": 24,
+        "mass_excess_keV": {"value": -27340.0, "uncertainty": 50.0, "status": "measured"},
+        "atomic_mass_u": {"value": 50.970647, "uncertainty": 5.2e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 68.8, "unit": "ms", "uncertainty": 1.9, "status": "measured", "seconds": 0.0688},
+        "spin_parity": "7/2-",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"},
+          {"mode": "B+p", "relation": "<", "intensity_percent": 3.8, "raw": "B+p<3.8"}
+        ],
+        "discovery_year": 1987,
+        "excited_states": [
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 6670.0, "uncertainty": 50.0, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "7/2-#   T=5/2",
+            "decay_modes": [
+              {"mode": "p", "relation": "=", "intensity_percent": 100.0, "raw": "p=100"}
+            ]
+          }
+        ]
+      },
+      {
+        "A": 52,
+        "N": 25,
+        "mass_excess_keV": {"value": -34344.0, "uncertainty": 5.0, "status": "measured"},
+        "atomic_mass_u": {"value": 51.963130224, "uncertainty": 5.669e-06, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 111.7, "unit": "ms", "uncertainty": 2.1, "status": "measured", "seconds": 0.1117},
+        "spin_parity": "6+",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"},
+          {"mode": "B+p", "questionable": true, "raw": "B+p ?"}
+        ],
+        "discovery_year": 1987,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 376.0, "uncertainty": 9.0, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 102.0, "unit": "ms", "uncertainty": 5.0, "status": "measured", "seconds": 0.102},
+            "spin_parity": "2+",
+            "decay_modes": [
+              {"mode": "B+", "relation": "~", "intensity_percent": 100.0, "raw": "B+~100"},
+              {"mode": "IT", "questionable": true, "raw": "IT ?"},
+              {"mode": "B+p", "questionable": true, "raw": "B+p ?"}
+            ],
+            "discovery_year": 2016
+          },
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 2924.0, "uncertainty": 9.0, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "0+      T=2",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 75.0, "uncertainty_percent": 23.0, "raw": "IT=75 23"},
+              {"mode": "p", "relation": "=", "questionable": true, "raw": "p=?"}
+            ],
+            "discovery_year": 2016
+          }
+        ]
+      },
+      {
+        "A": 53,
+        "N": 26,
+        "mass_excess_keV": {"value": -42659.4, "uncertainty": 1.7, "status": "measured"},
+        "atomic_mass_u": {"value": 52.954203278, "uncertainty": 1.854e-06, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 244.6, "unit": "ms", "uncertainty": 2.8, "status": "measured", "seconds": 0.2446},
+        "spin_parity": "7/2-#",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"}
+        ],
+        "discovery_year": 1970,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 3174.3, "uncertainty": 0.9, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 250.0, "unit": "ms", "uncertainty": 10.0, "status": "measured", "seconds": 0.25},
+            "spin_parity": "(19/2-)",
+            "decay_modes": [
+              {"mode": "B+", "relation": "=", "questionable": true, "raw": "B+=?"},
+              {"mode": "p", "relation": "~", "intensity_percent": 1.5, "raw": "p~1.5"}
+            ],
+            "discovery_year": 1970
+          },
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 4325.0, "uncertainty": 2.0, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "(7/2-)  T=3/2",
+            "decay_modes": [
+              {"mode": "IT", "relation": "~", "intensity_percent": 100.0, "raw": "IT~100"},
+              {"mode": "p", "relation": "<", "intensity_percent": 0.9, "uncertainty_percent": 0.3, "raw": "p<0.9 3"}
+            ],
+            "discovery_year": 1976
+          }
+        ]
+      },
+      {
+        "A": 54,
+        "N": 27,
+        "mass_excess_keV": {"value": -48010.1, "uncertainty": 0.4, "status": "measured"},
+        "atomic_mass_u": {"value": 53.948459075, "uncertainty": 3.8e-07, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 193.27, "unit": "ms", "uncertainty": 0.06, "status": "measured", "seconds": 0.19327},
+        "spin_parity": "0+      T=1",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"}
+        ],
+        "discovery_year": 1952,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 197.57, "uncertainty": 0.1, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 1.48, "unit": "m", "uncertainty": 0.02, "status": "measured", "seconds": 88.8},
+            "spin_parity": "7+      T=0",
+            "decay_modes": [
+              {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"}
+            ],
+            "discovery_year": 1962
+          }
+        ]
+      },
+      {
+        "A": 55,
+        "N": 28,
+        "mass_excess_keV": {"value": -54030.0, "uncertainty": 0.4, "status": "measured"},
+        "atomic_mass_u": {"value": 54.941996416, "uncertainty": 4.34e-07, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 17.53, "unit": "h", "uncertainty": 0.03, "status": "measured", "seconds": 63108.0},
+        "spin_parity": "7/2-*",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"}
+        ],
+        "discovery_year": 1938,
+        "excited_states": [
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 4721.44, "uncertainty": 0.1, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "3/2- frgT=3/2",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 100.0, "raw": "IT=100"}
+            ],
+            "discovery_year": 1981
+          }
+        ]
+      },
+      {
+        "A": 56,
+        "N": 29,
+        "mass_excess_keV": {"value": -56040.5, "uncertainty": 0.5, "status": "measured"},
+        "atomic_mass_u": {"value": 55.939838032, "uncertainty": 5.1e-07, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 77.236, "unit": "d", "uncertainty": 0.026, "status": "measured", "seconds": 6673190.0},
+        "spin_parity": "4+*",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"}
+        ],
+        "discovery_year": 1941,
+        "excited_states": [
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 3593.0, "uncertainty": 9.0, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "(0+) frgT=2",
+            "decay_modes": []
+          }
+        ]
+      },
+      {
+        "A": 57,
+        "N": 30,
+        "mass_excess_keV": {"value": -59345.7, "uncertainty": 0.5, "status": "measured"},
+        "atomic_mass_u": {"value": 56.936289819, "uncertainty": 5.53e-07, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 271.811, "unit": "d", "uncertainty": 0.032, "status": "measured", "seconds": 23484500.0},
+        "spin_parity": "7/2-*",
+        "decay_modes": [
+          {"mode": "EC", "relation": "=", "intensity_percent": 100.0, "raw": "EC=100"}
+        ],
+        "discovery_year": 1941,
+        "excited_states": [
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 7253.3, "uncertainty": 0.6, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "1/2-    T=5/2",
+            "decay_modes": []
+          }
+        ]
+      },
+      {
+        "A": 58,
+        "N": 31,
+        "mass_excess_keV": {"value": -59847.3, "uncertainty": 1.2, "status": "measured"},
+        "atomic_mass_u": {"value": 57.935751292, "uncertainty": 1.237e-06, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 70.844, "unit": "d", "uncertainty": 0.02, "status": "measured", "seconds": 6120920.0},
+        "spin_parity": "2+*",
+        "decay_modes": [
+          {"mode": "B+", "relation": "=", "intensity_percent": 100.0, "raw": "B+=100"},
+          {"mode": "e+", "relation": "=", "intensity_percent": 14.79, "uncertainty_percent": 0.24, "raw": "e+=14.79 24"},
+          {"mode": "EC", "relation": "=", "intensity_percent": 85.21, "uncertainty_percent": 0.24, "raw": "EC=85.21 24"}
+        ],
+        "discovery_year": 1941,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 24.95, "uncertainty": 0.06, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 8.853, "unit": "h", "uncertainty": 0.023, "status": "measured", "seconds": 31870.8},
+            "spin_parity": "5+",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 99.9988, "uncertainty_percent": 5e-05, "raw": "IT=99.99880 5"},
+              {"mode": "EC", "relation": "=", "intensity_percent": 0.0012, "uncertainty_percent": 5e-05, "raw": "EC=0.00120 5"}
+            ],
+            "discovery_year": 1950
+          },
+          {
+            "label": "n",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 53.15, "uncertainty": 0.07, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 10.5, "unit": "us", "uncertainty": 0.3, "status": "measured", "seconds": 1.05e-05},
+            "spin_parity": "4+",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 100.0, "raw": "IT=100"}
+            ],
+            "discovery_year": 1964
+          },
+          {
+            "label": "i",
+            "kind": "isobaric-analog-state",
+            "excitation_energy_keV": {"value": 5752.0, "uncertainty": 8.0, "status": "measured"},
+            "half_life": {"kind": "unknown"},
+            "spin_parity": "0+  frg T=3",
+            "decay_modes": []
+          }
+        ]
+      },
+      {
+        "A": 59,
+        "N": 32,
+        "mass_excess_keV": {"value": -62229.8, "uncertainty": 0.4, "status": "measured"},
+        "atomic_mass_u": {"value": 58.933193524, "uncertainty": 4.26e-07, "status": "measured"},
+        "half_life": {"kind": "stable"},
+        "spin_parity": "7/2-*",
+        "decay_modes": [],
+        "natural_abundance_percent": {"value": 100.0},
+        "discovery_year": 1923,
+        "excited_states": []
+      },
+      {
+        "A": 60,
+        "N": 33,
+        "mass_excess_keV": {"value": -61650.4, "uncertainty": 0.4, "status": "measured"},
+        "atomic_mass_u": {"value": 59.933815536, "uncertainty": 4.33e-07, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 5.2714, "unit": "y", "uncertainty": 0.0006, "status": "measured", "seconds": 166349000.0},
+        "spin_parity": "5+*",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+        ],
+        "discovery_year": 1941,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 58.59, "uncertainty": 0.01, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 10.467, "unit": "m", "uncertainty": 0.006, "status": "measured", "seconds": 628.02},
+            "spin_parity": "2+*",
+            "decay_modes": [
+              {"mode": "IT", "relation": "~", "intensity_percent": 100.0, "raw": "IT~100"},
+              {"mode": "B-", "relation": "=", "intensity_percent": 0.25, "uncertainty_percent": 0.03, "raw": "B-=0.25 3"}
+            ],
+            "discovery_year": 1963
+          }
+        ]
+      },
+      {
+        "A": 61,
+        "N": 34,
+        "mass_excess_keV": {"value": -62898.2, "uncertainty": 0.8, "status": "measured"},
+        "atomic_mass_u": {"value": 60.932476031, "uncertainty": 9.01e-07, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 1.649, "unit": "h", "uncertainty": 0.005, "status": "measured", "seconds": 5936.4},
+        "spin_parity": "7/2-",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+        ],
+        "discovery_year": 1947,
+        "excited_states": []
+      },
+      {
+        "A": 62,
+        "N": 35,
+        "mass_excess_keV": {"value": -61424.0, "uncertainty": 19.0, "status": "measured"},
+        "atomic_mass_u": {"value": 61.934058198, "uncertainty": 1.994e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 1.54, "unit": "m", "uncertainty": 0.1, "status": "measured", "seconds": 92.4},
+        "spin_parity": "(2)+",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+        ],
+        "discovery_year": 1949,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 22.0, "uncertainty": 5.0, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 13.86, "unit": "m", "uncertainty": 0.09, "status": "measured", "seconds": 831.6},
+            "spin_parity": "(5)+",
+            "decay_modes": [
+              {"mode": "B-", "relation": "~", "intensity_percent": 100.0, "raw": "B-~100"},
+              {"mode": "IT", "relation": "<", "intensity_percent": 0.5, "raw": "IT<0.5"}
+            ],
+            "discovery_year": 1957
+          }
+        ]
+      },
+      {
+        "A": 63,
+        "N": 36,
+        "mass_excess_keV": {"value": -61852.0, "uncertainty": 19.0, "status": "measured"},
+        "atomic_mass_u": {"value": 62.93359963, "uncertainty": 1.9941e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 26.9, "unit": "s", "uncertainty": 0.4, "status": "measured", "seconds": 26.9},
+        "spin_parity": "7/2-",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+        ],
+        "discovery_year": 1960,
+        "excited_states": []
+      },
+      {
+        "A": 64,
+        "N": 37,
+        "mass_excess_keV": {"value": -59792.0, "uncertainty": 20.0, "status": "measured"},
+        "atomic_mass_u": {"value": 63.935810176, "uncertainty": 2.1476e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 300.0, "unit": "ms", "uncertainty": 30.0, "status": "measured", "seconds": 0.3},
+        "spin_parity": "1+",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+        ],
+        "discovery_year": 1969,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 107.0, "uncertainty": 20.0, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 300.0, "unit": "ms", "status": "systematics", "seconds": 0.3},
+            "spin_parity": "5+#",
+            "decay_modes": [
+              {"mode": "B-", "questionable": true, "raw": "B- ?"},
+              {"mode": "IT", "questionable": true, "raw": "IT ?"}
+            ],
+            "discovery_year": 2008
+          }
+        ]
+      },
+      {
+        "A": 65,
+        "N": 38,
+        "mass_excess_keV": {"value": -59185.2, "uncertainty": 2.1, "status": "measured"},
+        "atomic_mass_u": {"value": 64.936462071, "uncertainty": 2.235e-06, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 1.16, "unit": "s", "uncertainty": 0.03, "status": "measured", "seconds": 1.16},
+        "spin_parity": "(7/2)-",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+        ],
+        "discovery_year": 1978,
+        "excited_states": []
+      },
+      {
+        "A": 66,
+        "N": 39,
+        "mass_excess_keV": {"value": -56409.0, "uncertainty": 14.0, "status": "measured"},
+        "atomic_mass_u": {"value": 65.939442943, "uncertainty": 1.5e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 194.0, "unit": "ms", "uncertainty": 17.0, "status": "measured", "seconds": 0.194},
+        "spin_parity": "(1+)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"}
+        ],
+        "discovery_year": 1985,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 175.1, "uncertainty": 0.3, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 824.0, "unit": "ns", "uncertainty": 22.0, "status": "measured", "seconds": 8.24e-07},
+            "spin_parity": "(3+)",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 100.0, "raw": "IT=100"}
+            ],
+            "discovery_year": 1998
+          },
+          {
+            "label": "n",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 642.0, "uncertainty": 5.0, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 100.0, "unit": "us", "relation": ">", "status": "measured", "seconds": 0.0001},
+            "spin_parity": "(8-)",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 100.0, "raw": "IT=100"}
+            ],
+            "discovery_year": 1998
+          }
+        ]
+      },
+      {
+        "A": 67,
+        "N": 40,
+        "mass_excess_keV": {"value": -55322.0, "uncertainty": 6.0, "status": "measured"},
+        "atomic_mass_u": {"value": 66.940609625, "uncertainty": 6.917e-06, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 329.0, "unit": "ms", "uncertainty": 28.0, "status": "measured", "seconds": 0.329},
+        "spin_parity": "(7/2-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"}
+        ],
+        "discovery_year": 1985,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 491.55, "uncertainty": 0.11, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 496.0, "unit": "ms", "uncertainty": 33.0, "status": "measured", "seconds": 0.496},
+            "spin_parity": "(1/2-)",
+            "decay_modes": [
+              {"mode": "IT", "relation": ">", "intensity_percent": 80.0, "raw": "IT>80"},
+              {"mode": "B-", "questionable": true, "raw": "B- ?"}
+            ],
+            "discovery_year": 2008
+          }
+        ]
+      },
+      {
+        "A": 68,
+        "N": 41,
+        "mass_excess_keV": {"value": -51643.0, "uncertainty": 4.0, "status": "measured"},
+        "atomic_mass_u": {"value": 67.944559401, "uncertainty": 4.142e-06, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 200.0, "unit": "ms", "uncertainty": 20.0, "status": "measured", "seconds": 0.2},
+        "spin_parity": "(7-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"}
+        ],
+        "discovery_year": 1985,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 150.0, "uncertainty": 150.0, "status": "systematics"},
+            "half_life": {"kind": "radioactive", "value": 1.6, "unit": "s", "uncertainty": 0.3, "status": "measured", "seconds": 1.6},
+            "spin_parity": "(2-)",
+            "decay_modes": [
+              {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+              {"mode": "B-n", "relation": ">", "intensity_percent": 2.6, "raw": "B-n>2.6"}
+            ],
+            "ordering_uncertain": true,
+            "discovery_year": 1998
+          },
+          {
+            "label": "n",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 195.0, "uncertainty": 150.0, "status": "systematics"},
+            "half_life": {"kind": "radioactive", "value": 101.0, "unit": "ns", "uncertainty": 10.0, "status": "measured", "seconds": 1.01e-07},
+            "spin_parity": "(1)",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 100.0, "raw": "IT=100"}
+            ],
+            "discovery_year": 2010
+          }
+        ]
+      },
+      {
+        "A": 69,
+        "N": 42,
+        "mass_excess_keV": {"value": -50390.0, "uncertainty": 90.0, "status": "measured"},
+        "atomic_mass_u": {"value": 68.945909, "uncertainty": 9.2e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 180.0, "unit": "ms", "uncertainty": 20.0, "status": "measured", "seconds": 0.18},
+        "spin_parity": "(7/2-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"}
+        ],
+        "discovery_year": 1985,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 170.0, "uncertainty": 90.0, "status": "measured"},
+            "half_life": {"kind": "radioactive", "value": 750.0, "unit": "ms", "uncertainty": 250.0, "status": "measured", "seconds": 0.75},
+            "spin_parity": "1/2-#",
+            "decay_modes": [
+              {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+            ],
+            "ordering_uncertain": true,
+            "discovery_year": 2015
+          }
+        ]
+      },
+      {
+        "A": 70,
+        "N": 43,
+        "mass_excess_keV": {"value": -46525.0, "uncertainty": 11.0, "status": "measured"},
+        "atomic_mass_u": {"value": 69.9500534, "uncertainty": 1.18e-05, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 508.0, "unit": "ms", "uncertainty": 7.0, "status": "measured", "seconds": 0.508},
+        "spin_parity": "(1+)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+        ],
+        "discovery_year": 1998,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 200.0, "uncertainty": 200.0, "status": "systematics"},
+            "half_life": {"kind": "radioactive", "value": 112.0, "unit": "ms", "uncertainty": 7.0, "status": "measured", "seconds": 0.112},
+            "spin_parity": "(7-)",
+            "decay_modes": [
+              {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+              {"mode": "IT", "questionable": true, "raw": "IT ?"},
+              {"mode": "B-n", "questionable": true, "raw": "B-n ?"},
+              {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+            ],
+            "ordering_uncertain": true,
+            "discovery_year": 1985
+          }
+        ]
+      },
+      {
+        "A": 71,
+        "N": 44,
+        "mass_excess_keV": {"value": -44370.0, "uncertainty": 470.0, "status": "measured"},
+        "atomic_mass_u": {"value": 70.952366923, "uncertainty": 0.00049923, "status": "measured"},
+        "half_life": {"kind": "radioactive", "value": 80.0, "unit": "ms", "uncertainty": 3.0, "status": "measured", "seconds": 0.08},
+        "spin_parity": "(7/2-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "relation": "=", "intensity_percent": 3.0, "uncertainty_percent": 1.0, "raw": "B-n=3 1"}
+        ],
+        "discovery_year": 1992,
+        "excited_states": []
+      },
+      {
+        "A": 72,
+        "N": 45,
+        "mass_excess_keV": {"value": -40300.0, "uncertainty": 300.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 51.5, "unit": "ms", "uncertainty": 0.3, "status": "measured", "seconds": 0.0515},
+        "spin_parity": "(6-,7-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "relation": ">", "intensity_percent": 4.0, "raw": "B-n>4"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+        ],
+        "discovery_year": 1992,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 200.0, "uncertainty": 200.0, "status": "systematics"},
+            "half_life": {"kind": "radioactive", "value": 47.8, "unit": "ms", "uncertainty": 0.5, "status": "measured", "seconds": 0.0478},
+            "spin_parity": "(0+,1+)",
+            "decay_modes": [
+              {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+            ],
+            "ordering_uncertain": true,
+            "discovery_year": 2016
+          }
+        ]
+      },
+      {
+        "A": 73,
+        "N": 46,
+        "mass_excess_keV": {"value": -37970.0, "uncertainty": 300.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 42.0, "unit": "ms", "uncertainty": 0.8, "status": "measured", "seconds": 0.042},
+        "spin_parity": "(7/2-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "relation": "=", "intensity_percent": 6.0, "uncertainty_percent": 3.0, "raw": "B-n=6 3"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+        ],
+        "discovery_year": 1995,
+        "excited_states": []
+      },
+      {
+        "A": 74,
+        "N": 47,
+        "mass_excess_keV": {"value": -33540.0, "uncertainty": 400.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 31.3, "unit": "ms", "uncertainty": 1.3, "status": "measured", "seconds": 0.0313},
+        "spin_parity": "7-#",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "relation": "=", "intensity_percent": 18.0, "uncertainty_percent": 15.0, "raw": "B-n=18 15"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+        ],
+        "discovery_year": 1995,
+        "excited_states": []
+      },
+      {
+        "A": 75,
+        "N": 48,
+        "mass_excess_keV": {"value": -30560.0, "uncertainty": 400.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 26.5, "unit": "ms", "uncertainty": 1.2, "status": "measured", "seconds": 0.0265},
+        "spin_parity": "7/2-#",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "relation": "<", "intensity_percent": 16.0, "raw": "B-n<16"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+        ],
+        "discovery_year": 1995,
+        "excited_states": []
+      },
+      {
+        "A": 76,
+        "N": 49,
+        "mass_excess_keV": {"value": -25660.0, "uncertainty": 500.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 23.0, "unit": "ms", "uncertainty": 6.0, "status": "measured", "seconds": 0.023},
+        "spin_parity": "(8-)",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"}
+        ],
+        "discovery_year": 2010,
+        "excited_states": [
+          {
+            "label": "m",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 100.0, "uncertainty": 100.0, "status": "systematics"},
+            "half_life": {"kind": "radioactive", "value": 16.0, "unit": "ms", "uncertainty": 4.0, "status": "measured", "seconds": 0.016},
+            "spin_parity": "(1-)",
+            "decay_modes": [
+              {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"}
+            ],
+            "ordering_uncertain": true,
+            "discovery_year": 2015
+          },
+          {
+            "label": "n",
+            "kind": "isomer",
+            "excitation_energy_keV": {"value": 740.0, "uncertainty": 100.0, "status": "systematics"},
+            "half_life": {"kind": "radioactive", "value": 2.99, "unit": "us", "uncertainty": 0.27, "status": "measured", "seconds": 2.99e-06},
+            "spin_parity": "(3+)",
+            "decay_modes": [
+              {"mode": "IT", "relation": "=", "intensity_percent": 100.0, "raw": "IT=100"}
+            ],
+            "discovery_year": 2015
+          }
+        ]
+      },
+      {
+        "A": 77,
+        "N": 50,
+        "mass_excess_keV": {"value": -21910.0, "uncertainty": 600.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 15.0, "unit": "ms", "uncertainty": 6.0, "status": "measured", "seconds": 0.015},
+        "spin_parity": "7/2-#",
+        "decay_modes": [
+          {"mode": "B-", "relation": "=", "intensity_percent": 100.0, "raw": "B-=100"},
+          {"mode": "B-n", "questionable": true, "raw": "B-n ?"},
+          {"mode": "B-2n", "questionable": true, "raw": "B-2n ?"},
+          {"mode": "B-3n", "questionable": true, "raw": "B-3n ?"}
+        ],
+        "discovery_year": 2014,
+        "excited_states": []
+      },
+      {
+        "A": 78,
+        "N": 51,
+        "mass_excess_keV": {"value": -15320.0, "uncertainty": 700.0, "status": "systematics"},
+        "half_life": {"kind": "radioactive", "value": 11.0, "unit": "ms", "uncertainty_text": ">410ns", "status": "systematics", "seconds": 0.011},
+        "decay_modes": [
+          {"mode": "B-", "questionable": true, "raw": "B- ?"}
+        ],
+        "discovery_year": 2017,
+        "excited_states": []
+      }
+    ]
+  },
+  "glyph": {
+    "valence_electrons": 9,
+    "valence_capacity": 18,
+    "valence_subshells": ["3d", "4s"],
+    "inner_shells": [
+      {"n": 1, "electrons": 2},
+      {"n": 2, "electrons": 8},
+      {"n": 3, "electrons": 8}
+    ],
+    "outer_shell_n": 4,
+    "outer_shell_electrons": 2,
+    "formula_ref": "glyph.polygon",
+    "convention": "valence-by-block"
+  },
+  "provenance": {
+    "generated_by": "quantumblocks-data 0.1.0",
+    "sources": ["ciaaw", "element-names-ja", "nist-asd", "nubase2020", "ame2020", "nist-asd"]
+  }
+}
