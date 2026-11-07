@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantumblocks-compute"
+version = "0.0.0"
+description = "Quantum-chemistry compute service for QuantumBlocks"
+requires-python = ">=3.12"
+license = "LicenseRef-Proprietary"
+dependencies = [
+  "pyscf==2.15.0",
+]
+
+[project.optional-dependencies]
+# GFN2-xTB. tblite publishes Linux and macOS wheels only, so on Windows this needs WSL2.
+xtb = ["tblite==0.8.0; sys_platform != 'win32'"]
+dev = [
+  "pytest==9.2.0",
+  "pip-licenses==5.5.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

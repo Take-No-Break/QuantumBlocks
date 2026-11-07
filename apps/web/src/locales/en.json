@@ -1,0 +1,23 @@
+{
+  "app": {
+    "title": "QuantumBlocks",
+    "subtitle": "Quantum building-block calculator",
+    "phase": "Phase 0: foundation only. No features yet."
+  },
+  "mode": {
+    "element": "Element",
+    "builder": "Builder"
+  },
+  "panel": {
+    "orbitals": "Orbitals",
+    "properties": "Properties",
+    "viewport": "3D view",
+    "periodicTable": "Periodic table"
+  },
+  "placeholder": {
+    "orbitals": "Orbital visibility controls (Phase 2)",
+    "properties": "Quantum numbers, spin, isotopes, energies (Phase 2)",
+    "viewport": "3D orbitals and molecules appear here (Phases 2–3)",
+    "periodicTable": "Periodic table of 118 elements (Phase 2)"
+  }
+}

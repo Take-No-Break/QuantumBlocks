@@ -1,0 +1,23 @@
+{
+  "app": {
+    "title": "QuantumBlocks",
+    "subtitle": "量子の組み合わせ電卓",
+    "phase": "フェーズ0：土台のみ。機能はまだありません。"
+  },
+  "mode": {
+    "element": "元素",
+    "builder": "組み立て"
+  },
+  "panel": {
+    "orbitals": "軌道",
+    "properties": "性質",
+    "viewport": "3D表示",
+    "periodicTable": "周期表"
+  },
+  "placeholder": {
+    "orbitals": "軌道の表示切り替え（フェーズ2）",
+    "properties": "量子数・スピン・同位体・エネルギー（フェーズ2）",
+    "viewport": "ここに3Dの軌道や分子が表示されます（フェーズ2〜3）",
+    "periodicTable": "118元素の周期表（フェーズ2）"
+  }
+}

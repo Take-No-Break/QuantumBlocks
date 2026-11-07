@@ -32,7 +32,7 @@ QuantumBlocks — browser-based quantum-chemistry calculator. The source of trut
 ```
 apps/web/            browser app
 packages/core/       shared TypeScript (schemas, Tier A physics, glyphs)
-services/compute/    Python compute service (PySCF, tblite) — runs in WSL2
+services/compute/    Python compute service (PySCF native on Windows; tblite/xTB needs Linux or WSL2)
 services/mcp/        MCP server
 tools/data-pipeline/ dataset generation
 data/                generated datasets
