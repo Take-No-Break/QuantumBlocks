@@ -3,6 +3,7 @@
 Output (all deterministic: the same sources always give byte-identical files):
 - data/elements/NNN-Sym.json  one file per element (schema quantumblocks/element/1)
 - data/elements.json          compact index for the periodic table (schema quantumblocks/element-index/1)
+- data/thermochemistry.json   0 K energies from NASA Glenn data (schema quantumblocks/thermochemistry/1)
 - data/manifest.json          sources, hashes, conventions and known gaps
 """
 
@@ -14,7 +15,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from . import __version__, ame, ciaaw, nist, nubase, slater
+from . import __version__, ame, ciaaw, nasa_glenn, nist, nubase, pyykko, slater, thermochemistry
 from .configuration import (
     L_LETTERS,
     REAL_ORBITAL_LABELS,
@@ -31,6 +32,7 @@ from .terms import parse_level
 
 ELEMENT_SCHEMA = "quantumblocks/element/1"
 INDEX_SCHEMA = "quantumblocks/element-index/1"
+THERMOCHEMISTRY_SCHEMA = "quantumblocks/thermochemistry/1"
 MANIFEST_SCHEMA = "quantumblocks/manifest/1"
 
 # NIST ASD lists configurations for Z <= 108. Its configurations for Z >= 104 come from calculations
@@ -165,10 +167,14 @@ def _term_dict(term) -> dict[str, Any] | None:
     }
 
 
-def build_elements(sources_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def build_elements(
+    sources_dir: Path, electron_affinities: dict[str, float] | None = None
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    electron_affinities = electron_affinities or {}
     ie_rows, cores = nist.parse(_read(sources_dir, "nist_asd_ionization_energies.csv"))
     states = nubase.parse(_read(sources_dir, "nubase_4.mas20.txt"))
     masses = ame.parse(_read(sources_dir, "mass_1.mas20.txt"))
+    radii = pyykko.parse(sources_dir / "mendeleev_elements.db")
     weights = ciaaw.parse(_read(sources_dir, "ciaaw_standard_atomic_weights.html"))
     abridged = ciaaw.parse(_read(sources_dir, "ciaaw_abridged_atomic_weights.html"))
     names_ja: dict[int, tuple[str, str]] = {}
@@ -255,8 +261,14 @@ def build_elements(sources_dir: Path) -> tuple[list[dict[str, Any]], dict[str, A
         glyph = glyph_counts(z, pos, subshells)
 
         sources_used = ["ciaaw", "element-names-ja", config_source, "nubase2020", "ame2020"]
-        if row is not None or ionization:
+        if ionization and "nist-asd" not in sources_used:
             sources_used.append("nist-asd")
+        if symbol in electron_affinities:
+            sources_used.append("nasa-glenn-thermo")
+        sources_used.append("pyykko-radii")
+        radius = radii[z]
+        if radius.symbol != symbol or radius.single is None:
+            raise ValueError(f"Z={z}: no Pyykko single-bond radius for {symbol}")
         element = {
             "schema": ELEMENT_SCHEMA,
             "Z": z,
@@ -302,6 +314,15 @@ def build_elements(sources_dir: Path) -> tuple[list[dict[str, Any]], dict[str, A
             "energies": {
                 "ionization_eV": ionization,
                 "ionization_source": "nist-asd" if ionization else None,
+                "electron_affinity_eV": None
+                if symbol not in electron_affinities
+                else {"value": electron_affinities[symbol], "status": "derived", "method": "nasa-glenn-thermo"},
+            },
+            "covalent_radius_pm": {
+                "single": radius.single,
+                "double": radius.double,
+                "triple": radius.triple,
+                "source": "pyykko-radii",
             },
             "isotopes": {
                 "source": "nubase2020",
@@ -360,12 +381,56 @@ def _dump(data: Any) -> str:
     return _encode(data, 0) + "\n"
 
 
+THERMOCHEMISTRY_CONVENTION = (
+    "Energies at 0 K in kJ/mol, derived by this pipeline from the NASA Glenn enthalpies of formation at "
+    "298.15 K and enthalpy increments H(298.15 K) - H(0 K): DfH(0 K) = DfH(298.15 K) - [H298-H0](species) "
+    "+ sum over elements of nu_el [H298-H0](reference state of el). In element-balanced differences "
+    "(atomization energies, electron affinities) the reference-state terms of the real elements cancel; the "
+    "electron is treated in the thermal-electron convention, whose reference state is the electron gas "
+    "itself, so a species with nu_E extra electrons carries nu_E [H298-H0](e-) explicitly. Atomization "
+    "energy D0 = sum of DfH(0 K) of the gas atoms minus DfH(0 K) of the molecule. Bond energies are AVERAGE "
+    "values: each molecule's D0 is shared among the bonds of its Lewis structure, using the bond values "
+    "listed before it (as rounded here); they can differ from a specific bond by tens of kJ/mol. Electron "
+    "affinity EA = DfH(0 K)(X) - DfH(0 K)(X-), converted with 1 eV = 96.485332123310 kJ/mol (e N_A, exact "
+    "in the 2019 SI). Bond notation: '-' single, '=' double, '#' triple."
+)
+
+
+def build_thermochemistry(sources_dir: Path, symbol_to_z: dict[str, int]):
+    """Return (thermochemistry.json content, derivation result, excluded NASA records)."""
+    species = nasa_glenn.parse(_read(sources_dir, "nasa_glenn_thermo.inp"))
+    result = thermochemistry.derive(nasa_glenn.gas_products(species), symbol_to_z)
+    document = _clean(
+        {
+            "schema": THERMOCHEMISTRY_SCHEMA,
+            "convention": THERMOCHEMISTRY_CONVENTION,
+            "ev_in_kJ_per_mol": thermochemistry.EV_IN_KJ_PER_MOL,
+            "species": result.atoms,
+            "molecules": result.molecules,
+            "bond_energies": result.bond_energies,
+            "electron_affinities": result.electron_affinities,
+            "skipped": result.skipped,
+            "provenance": {
+                "generated_by": f"quantumblocks-data {__version__}",
+                "sources": ["nasa-glenn-thermo", "average-bond-energies"],
+            },
+        }
+    )
+    excluded = [f"{s.name} ({s.reference_code})" for s in species if s.excluded]
+    return document, result, excluded
+
+
 def render(sources_dir: Path) -> dict[str, str]:
     """Return {relative path: file content} for everything under data/."""
     lock = load_lock(sources_dir)
-    elements, stats = build_elements(sources_dir)
+    weights = ciaaw.parse(_read(sources_dir, "ciaaw_standard_atomic_weights.html"))
+    thermo, thermo_result, excluded = build_thermochemistry(sources_dir, {w.symbol: z for z, w in weights.items()})
+    affinities = {a["symbol"]: a["value_eV"] for a in thermo_result.electron_affinities}
+    elements, stats = build_elements(sources_dir, affinities)
     files = {f"elements/{e['Z']:03d}-{e['symbol']}.json": _dump(e) for e in elements}
     files["elements.json"] = _dump({"schema": INDEX_SCHEMA, "elements": [index_entry(e) for e in elements]})
+    files["thermochemistry.json"] = _dump(thermo)
+    skipped_bonds = [x for x in thermo_result.skipped if "bond" in x]
     manifest = {
         "schema": MANIFEST_SCHEMA,
         "generated_by": f"quantumblocks-data {__version__}",
@@ -383,6 +448,7 @@ def render(sources_dir: Path) -> dict[str, str]:
             "theoretical": "From calculation (NIST ASD value in parentheses; NIST ground states for Z >= 104).",
             "systematics": "Estimated from systematic trends (marked # in NUBASE2020 / AME2020).",
             "predicted": "Rule-based prediction by this pipeline where no source value exists.",
+            "derived": "Computed by this pipeline from source values, e.g. differences of enthalpies of formation.",
         },
         "conventions": {
             "periodic-table-layout": "18 columns; Lu and Lr in group 3; f-block rows La-Yb and Ac-No.",
@@ -401,9 +467,23 @@ def render(sources_dir: Path) -> dict[str, str]:
             "year), rounded to 6 significant digits. NUBASE2020 section 2.3 is reported to use the tropical "
             "year; the exact constant has not yet been read from the paper.",
             "non-existent-isomers": "States that NUBASE2020 marks as non-existent are left out.",
+            "thermochemistry": THERMOCHEMISTRY_CONVENTION,
+            "excluded-compilations": "NASA Glenn records whose reference code names the TRC Thermodynamic "
+            "Tables (code n) or Barin, Thermochemical Data of Pure Substances (code bar) are parsed but never "
+            "used (list in statistics.nasa_glenn_excluded_records). Records with other codes are used even when "
+            "their comment cites TRC, including C2H4, C2H2, CH3OH and CF4, whose enthalpy of formation cites TRC "
+            "(owner decision 2026-11-10: keep them; the file is Apache-2.0 as a whole). The comment is kept as "
+            "nasa_comment in data/thermochemistry.json.",
+            "covalent-radii": "Pyykko covalent radii in pm, rounded to 0.1 pm. Double- and triple-bond radii "
+            "are absent where the source gives none.",
         },
         "known_gaps": [
-            "Electron affinities and electronegativities: no source with verified terms yet.",
+            f"Electron affinities are derived only for the {len(affinities)} elements whose gas atom and "
+            "singly charged anion are both in the NASA Glenn data. Some NASA anion records predate current "
+            "photodetachment measurements.",
+            "Electronegativities: no source with verified terms yet. The Pauling values in BODR mix sources, "
+            "including WebElements, whose terms forbid database reuse.",
+            *[f"No {x['bond']} bond energy: {x['reason']} ({x['molecule']})." for x in skipped_bonds],
             "Clementi-Raimondi effective nuclear charges: not yet added; Slater's rules are used for all elements.",
             "Japanese element names have not yet been checked against the Chemical Society of Japan list.",
             "NIST ASD has no ground states for Z = 109-118; their configurations are Madelung-rule predictions.",
@@ -414,6 +494,13 @@ def render(sources_dir: Path) -> dict[str, str]:
             "spin_adjusted_to_term": stats["spin_adjusted_to_term"],
             "nuclides": stats["nuclides"],
             "excited_states": stats["excited_states"],
+            "thermochemistry": {
+                "molecules": len(thermo["molecules"]),
+                "bond_energies": len(thermo["bond_energies"]),
+                "electron_affinities": len(thermo["electron_affinities"]),
+                "skipped": len(thermo["skipped"]),
+            },
+            "nasa_glenn_excluded_records": excluded,
         },
     }
     files["manifest.json"] = _dump(manifest)

@@ -47,6 +47,31 @@ DATASETS = {
         "terms": "Names are facts; not yet checked against the Chemical Society of Japan list.",
         "used_for": "Japanese element names.",
     },
+    "nasa-glenn-thermo": {
+        "name": "NASA Glenn thermodynamic database (thermo.inp of NASA CEA v3.3.4)",
+        "citation": "B. J. McBride, M. J. Zehe and S. Gordon, NASA Glenn Coefficients for Calculating "
+        "Thermodynamic Properties of Individual Species, NASA/TP-2002-211556 (2002). File data/thermo.inp of "
+        "github.com/nasa/cea at commit 4c5c612efa2002a94e3a5a1f33b1674d55c65340 (tag v3.3.4).",
+        "doi": None,
+        "terms": "Apache-2.0 (Copyright 2025, United States Government as represented by the Administrator of "
+        "NASA). LICENSE.txt and NOTICE.txt from the same commit are stored next to the file and must accompany "
+        "every copy. Records from the TRC (code n) and Barin (code bar) compilations are not used.",
+        "used_for": "Enthalpies of formation and H298-H0 of gas-phase atoms, ions and molecules: atomization "
+        "energies, average bond energies and electron affinities at 0 K (data/thermochemistry.json).",
+    },
+    "pyykko-radii": {
+        "name": "Pyykko covalent radii (single, double and triple bonds), from the mendeleev package database",
+        "citation": "P. Pyykko and M. Atsumi, Chem. Eur. J. 15, 186 (2009), doi:10.1002/chem.200800987 "
+        "(single bonds); P. Pyykko and M. Atsumi, Chem. Eur. J. 15, 12770 (2009), doi:10.1002/chem.200901472 "
+        "(double bonds); P. Pyykko, S. Riedel and M. Patzschke, Chem. Eur. J. 11, 3511 (2005), "
+        "doi:10.1002/chem.200401299 (triple bonds). Values read from mendeleev/elements.db of "
+        "github.com/lmmentel/mendeleev at commit bd4716bff94c7acf22210d6ffb75dbd1fcc4f9bc (tag v1.3.0).",
+        "doi": "10.1002/chem.200800987",
+        "terms": "mendeleev: MIT License (Copyright 2015 Lukasz Mentel; stored next to the database). Only the "
+        "columns covalent_radius_pyykko, covalent_radius_pyykko_double and covalent_radius_pyykko_triple are "
+        "read; no other column of the database is used.",
+        "used_for": "Covalent radii (pm) for single, double and triple bonds.",
+    },
 }
 
 METHODS = {
@@ -64,6 +89,13 @@ METHODS = {
     "hund-rule": {
         "name": "Hund's first rule within each subshell",
         "citation": "Assignment of (n, l, ml, ms) to electrons, made by this pipeline from the configuration.",
+        "doi": None,
+    },
+    "average-bond-energies": {
+        "name": "Average bond energies derived by this pipeline",
+        "citation": "Each reference molecule's atomization energy at 0 K (from nasa-glenn-thermo) is shared "
+        "among the bonds of its Lewis structure, using bond values derived from simpler molecules first. "
+        "A textbook procedure applied by this pipeline; not a literature compilation.",
         "doi": None,
     },
 }

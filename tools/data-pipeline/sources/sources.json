@@ -54,6 +54,51 @@
       "retrieved": "2026-11-07",
       "sha256": null,
       "note": "Japanese element names, entered by the maintainers. Not yet checked against the Chemical Society of Japan list. Hash is computed at build time and recorded in data/manifest.json."
+    },
+    {
+      "id": "nasa-glenn-thermo",
+      "dataset": "nasa-glenn-thermo",
+      "file": "nasa_glenn_thermo.inp",
+      "url": "https://raw.githubusercontent.com/nasa/cea/4c5c612efa2002a94e3a5a1f33b1674d55c65340/data/thermo.inp",
+      "retrieved": "2026-11-07",
+      "sha256": "fa7746572952d74e249e818a82a35c113829742fb421a308e167185528884363",
+      "note": "data/thermo.inp of NASA CEA, commit 4c5c612efa2002a94e3a5a1f33b1674d55c65340 (tag v3.3.4), stored unmodified (CRLF line endings) under a new name. Apache-2.0: keep nasa_cea_LICENSE.txt and nasa_cea_NOTICE.txt with it."
+    },
+    {
+      "id": "nasa-cea-license",
+      "dataset": "nasa-glenn-thermo",
+      "file": "nasa_cea_LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/nasa/cea/4c5c612efa2002a94e3a5a1f33b1674d55c65340/LICENSE.txt",
+      "retrieved": "2026-11-07",
+      "sha256": "a60026be9384468d074c19425e552f1bb4a6f507f805e55a96fad586716168ed",
+      "note": "Apache License 2.0 text of NASA CEA at the pinned commit."
+    },
+    {
+      "id": "nasa-cea-notice",
+      "dataset": "nasa-glenn-thermo",
+      "file": "nasa_cea_NOTICE.txt",
+      "url": "https://raw.githubusercontent.com/nasa/cea/4c5c612efa2002a94e3a5a1f33b1674d55c65340/NOTICE.txt",
+      "retrieved": "2026-11-07",
+      "sha256": "03b64364559d540d97615c31675a69e8eb1965e30de8859a2f8c5c9a38ecb55e",
+      "note": "NOTICE file of NASA CEA at the pinned commit; lists data/thermo.inp and NASA/TP-2002-211556."
+    },
+    {
+      "id": "mendeleev-db",
+      "dataset": "pyykko-radii",
+      "file": "mendeleev_elements.db",
+      "url": "https://raw.githubusercontent.com/lmmentel/mendeleev/bd4716bff94c7acf22210d6ffb75dbd1fcc4f9bc/mendeleev/elements.db",
+      "retrieved": "2026-11-07",
+      "sha256": "8a6312b57603e22c58ab28005bb8cacfbff721bc859eea8ddc2b784c17ffd717",
+      "note": "mendeleev/elements.db (SQLite) at commit bd4716bff94c7acf22210d6ffb75dbd1fcc4f9bc (tag v1.3.0). Only the three Pyykko covalent-radius columns are read; the file also contains columns from other sources (several CRC-derived) that are never read."
+    },
+    {
+      "id": "mendeleev-license",
+      "dataset": "pyykko-radii",
+      "file": "mendeleev_LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/lmmentel/mendeleev/bd4716bff94c7acf22210d6ffb75dbd1fcc4f9bc/LICENSE",
+      "retrieved": "2026-11-07",
+      "sha256": "6034bfd938e7371a3767b4a942f0d4a4b661b660c406ee2572a352a5803dfc15",
+      "note": "MIT License of the mendeleev package at the pinned commit."
     }
   ]
 }

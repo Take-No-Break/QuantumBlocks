@@ -5,7 +5,7 @@
   "description": "One chemical element with its ground state, orbitals, energies and nuclides. Every value names its source dataset or method; see data/manifest.json for citations, status values and conventions.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "Z", "symbol", "name", "name_sources", "position", "category", "standard_atomic_weight", "ground_state", "orbitals", "effective_nuclear_charge", "energies", "isotopes", "glyph", "provenance"],
+  "required": ["schema", "Z", "symbol", "name", "name_sources", "position", "category", "standard_atomic_weight", "ground_state", "orbitals", "effective_nuclear_charge", "energies", "covalent_radius_pm", "isotopes", "glyph", "provenance"],
   "properties": {
     "schema": { "const": "quantumblocks/element/1" },
     "Z": { "type": "integer", "minimum": 1, "maximum": 118, "description": "Atomic number" },
@@ -163,7 +163,30 @@
             }
           }
         },
-        "ionization_source": { "$ref": "#/$defs/sourceId" }
+        "ionization_source": { "$ref": "#/$defs/sourceId" },
+        "electron_affinity_eV": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Energy released when the gas atom takes one electron, at 0 K (data/thermochemistry.json). Negative: the anion is unbound. Absent when no source value exists.",
+          "required": ["value", "status", "method"],
+          "properties": {
+            "value": { "type": "number" },
+            "status": { "const": "derived" },
+            "method": { "$ref": "#/$defs/sourceId" }
+          }
+        }
+      }
+    },
+    "covalent_radius_pm": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Covalent radii in pm (manifest convention covalent-radii); double and triple are absent where the source gives none",
+      "required": ["single", "source"],
+      "properties": {
+        "single": { "type": "number", "exclusiveMinimum": 0 },
+        "double": { "type": "number", "exclusiveMinimum": 0 },
+        "triple": { "type": "number", "exclusiveMinimum": 0 },
+        "source": { "$ref": "#/$defs/sourceId" }
       }
     },
     "isotopes": {
@@ -213,7 +236,7 @@
   "$defs": {
     "sourceId": {
       "description": "Key of data/manifest.json `datasets` or `methods`",
-      "enum": ["nist-asd", "nubase2020", "ame2020", "ciaaw", "element-names-ja", "slater-1930", "madelung-rule", "hund-rule"]
+      "enum": ["nist-asd", "nubase2020", "ame2020", "ciaaw", "element-names-ja", "nasa-glenn-thermo", "pyykko-radii", "slater-1930", "madelung-rule", "hund-rule", "average-bond-energies"]
     },
     "electron": {
       "type": "object",

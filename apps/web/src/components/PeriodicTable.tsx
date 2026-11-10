@@ -55,7 +55,7 @@ const DIRECTIONS: Record<string, readonly [number, number]> = {
   ArrowDown: [1, 0],
 };
 
-export function PeriodicTable(props: { selectedZ: number; onSelect: (z: number) => void }) {
+export function PeriodicTable(props: { selectedZ: number; mode: "element" | "builder"; onSelect: (z: number) => void }) {
   const { t, i18n } = useTranslation();
   const [mode, setMode] = useState<TableColorMode>("block");
   const [hovered, setHovered] = useState<ElementIndexEntry | undefined>();
@@ -133,11 +133,12 @@ export function PeriodicTable(props: { selectedZ: number; onSelect: (z: number) 
         </p>
       </div>
 
-      <div className="periodic-grid" role="group" aria-label={t("table.keyboardHint")}>
+      <p className="note dock-hint">{t(props.mode === "builder" ? "table.builderHint" : "table.elementHint")}</p>
+      <div className="periodic-grid" role="group" aria-label={t(props.mode === "builder" ? "table.builderHint" : "table.keyboardHint")}>
         {cells.map((cell) => {
           const { element } = cell;
           const { key, marker } = classify(element, mode);
-          const selected = element.Z === props.selectedZ;
+          const selected = props.mode === "element" && element.Z === props.selectedZ;
           return (
             <button
               key={element.Z}
@@ -151,6 +152,11 @@ export function PeriodicTable(props: { selectedZ: number; onSelect: (z: number) 
               aria-pressed={selected}
               aria-label={`${element.Z} ${element.symbol} ${name(element)}, ${t(`table.value.${mode}.${key}`)}`}
               tabIndex={element.Z === focusZ ? 0 : -1}
+              draggable={props.mode === "builder"}
+              onDragStart={(event) => {
+                event.dataTransfer.setData("application/x-quantumblocks-z", String(element.Z));
+                event.dataTransfer.effectAllowed = "copy";
+              }}
               onClick={() => {
                 setFocusZ(element.Z);
                 props.onSelect(element.Z);

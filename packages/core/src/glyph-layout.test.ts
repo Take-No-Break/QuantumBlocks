@@ -86,5 +86,5 @@ describe("orbital meshes, every occupied orbital of every element", () => {
     }
     // 1s–7s (7), 2p–7p (6 × 3), 3d–6d (4 × 5), 4f–5f (2 × 7)
     expect(seen.size).toBe(7 + 18 + 20 + 14);
-  });
+  }, 60_000); // meshes all 59 orbital shapes; about 4 s here, slower on loaded CI machines
 });

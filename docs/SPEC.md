@@ -417,7 +417,7 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 | 4 | When to install WSL2 (needed from Phase 4, for xTB only) | Owner |
 | 8 | ~~geomeTRIC vs pyberny~~ — **decided: pyberny** ([ADR 0003](decisions/0003-license-and-geometry-optimizer.md)) | Owner |
 | 5 | T-san's GitHub account and role | Owner |
-| 6 | Open source of bond-energy reference values for the Phase 3 approximate ledger (main handbooks are copyrighted compilations); fallback is computed values from Phase 4 | Claude, Phase 0 |
+| 6 | ~~Open source of bond-energy reference values for the Phase 3 approximate ledger~~ — **decided: average bond energies derived from the NASA Glenn thermodynamic database (Apache-2.0)**; records citing TRC or Barin excluded; four records whose enthalpy of formation cites TRC (C₂H₄, C₂H₂, CH₃OH, CF₄) are kept by owner decision of 2026-11-10 ([ADR 0006](decisions/0006-molecule-builder.md), THIRD_PARTY.md §5) | Owner |
 | 7 | Basis-set and method coverage for Z > 86 (Tier C) | Claude, Phase 4 |
 
 ## 15. Risks

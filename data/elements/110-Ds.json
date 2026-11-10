@@ -921,6 +921,7 @@
     ],
     "ionization_source": "nist-asd"
   },
+  "covalent_radius_pm": {"single": 128.0, "double": 116.0, "triple": 118.0, "source": "pyykko-radii"},
   "isotopes": {
     "source": "nubase2020",
     "mass_source": "ame2020",
@@ -1224,6 +1225,6 @@
   },
   "provenance": {
     "generated_by": "quantumblocks-data 0.1.0",
-    "sources": ["ciaaw", "element-names-ja", "madelung-rule", "nubase2020", "ame2020", "nist-asd"]
+    "sources": ["ciaaw", "element-names-ja", "madelung-rule", "nubase2020", "ame2020", "nist-asd", "pyykko-radii"]
   }
 }
