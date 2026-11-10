@@ -84,7 +84,7 @@ Phase 1 builds the 118-element dataset (SPEC §7, §10). Several choices are con
 - NASA Glenn thermodynamic database (`data/thermo.inp` of NASA CEA v3.3.4, Apache-2.0), with its LICENSE and NOTICE pinned next to it.
 - Pyykkö covalent radii from the mendeleev database (v1.3.0, MIT). Only the three Pyykkö columns are read. Radii are rounded to 0.1 pm to remove floating-point artefacts.
 
-**Excluded records.** NASA Glenn records whose reference code names the TRC (`n`) or Barin (`bar`) compilations are never used. Records with other codes are used even when their comment cites TRC for a single value. This is an open point for the owner (THIRD_PARTY.md §5).
+**Excluded records.** NASA Glenn records whose reference code names the TRC (`n`) or Barin (`bar`) compilations are never used. Records with other codes are used even when their comment cites TRC. This includes C₂H₄, C₂H₂, CH₃OH and CF₄, whose enthalpy of formation comes from TRC. The owner decided on 2026-11-10 to keep them (THIRD_PARTY.md §5).
 
 **0 K energies.**
 - DfH(0 K) = DfH(298.15 K) − [H298−H0](species) + Σ nu_el [H298−H0](reference state of el). In element-balanced differences the real-element terms cancel. The electron follows the thermal-electron convention: its reference state is the electron gas, so ions carry nu_E · [H298−H0](e⁻) explicitly. Check: IE(Na) and IE(K) reproduce NIST ASD within 0.2 kJ/mol.

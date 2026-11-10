@@ -471,8 +471,9 @@ def render(sources_dir: Path) -> dict[str, str]:
             "excluded-compilations": "NASA Glenn records whose reference code names the TRC Thermodynamic "
             "Tables (code n) or Barin, Thermochemical Data of Pure Substances (code bar) are parsed but never "
             "used (list in statistics.nasa_glenn_excluded_records). Records with other codes are used even when "
-            "their comment cites TRC for a single value; the comment is kept as nasa_comment in "
-            "data/thermochemistry.json.",
+            "their comment cites TRC, including C2H4, C2H2, CH3OH and CF4, whose enthalpy of formation cites TRC "
+            "(owner decision 2026-11-10: keep them; the file is Apache-2.0 as a whole). The comment is kept as "
+            "nasa_comment in data/thermochemistry.json.",
             "covalent-radii": "Pyykko covalent radii in pm, rounded to 0.1 pm. Double- and triple-bond radii "
             "are absent where the source gives none.",
         },

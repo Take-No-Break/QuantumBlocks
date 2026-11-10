@@ -115,7 +115,7 @@ A research workflow read the terms at the original sources, and independent revi
 **Accepted.**
 - NASA CEA `thermo.inp`: Apache-2.0, with LICENSE and NOTICE kept next to the pinned copy.
   - Records with the TRC or Barin reference codes (`n`, `bar`) are excluded.
-  - Four records with other codes still cite TRC for their enthalpy of formation in their comments: C₂H₄, C₂H₂, CH₃OH and CF₄. They are used, with their comments kept. This is an open point for the owner (THIRD_PARTY.md §5, ADR 0004).
+  - Four records with other codes still cite TRC for their enthalpy of formation in their comments: C₂H₄, C₂H₂, CH₃OH and CF₄. They are used, with their comments kept; the owner decided on 2026-11-10 to keep them (THIRD_PARTY.md §5, ADR 0004).
   - Derived bond energies are 0 K averages, so some are 5–10 % below the 298 K mean bond enthalpies found in textbooks (C–O about 36 kJ/mol lower). The UI says so.
 - Pyykkö covalent radii, taken from the mendeleev database: MIT. Only the three radius columns are read.
 
