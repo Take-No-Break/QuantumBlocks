@@ -89,6 +89,11 @@ def test_every_value_has_provenance(elements):
         for ie in e["energies"]["ionization_eV"]:
             assert ie["status"] in manifest["status_values"]
         assert e["isotopes"]["source"] in known and e["isotopes"]["mass_source"] in known
+        assert e["covalent_radius_pm"]["source"] in known
+        if "electron_affinity_eV" in e["energies"]:
+            assert e["energies"]["electron_affinity_eV"]["method"] in known
+            assert e["energies"]["electron_affinity_eV"]["status"] in manifest["status_values"]
+        assert len(e["provenance"]["sources"]) == len(set(e["provenance"]["sources"]))
 
 
 def test_stable_isotopes_exist_exactly_for_z_1_to_82_except_tc_and_pm(elements):

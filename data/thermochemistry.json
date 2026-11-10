@@ -1,0 +1,1175 @@
+{
+  "schema": "quantumblocks/thermochemistry/1",
+  "convention": "Energies at 0 K in kJ/mol, derived by this pipeline from the NASA Glenn enthalpies of formation at 298.15 K and enthalpy increments H(298.15 K) - H(0 K): DfH(0 K) = DfH(298.15 K) - [H298-H0](species) + sum over elements of nu_el [H298-H0](reference state of el). In element-balanced differences (atomization energies, electron affinities) the reference-state terms of the real elements cancel; the electron is treated in the thermal-electron convention, whose reference state is the electron gas itself, so a species with nu_E extra electrons carries nu_E [H298-H0](e-) explicitly. Atomization energy D0 = sum of DfH(0 K) of the gas atoms minus DfH(0 K) of the molecule. Bond energies are AVERAGE values: each molecule's D0 is shared among the bonds of its Lewis structure, using the bond values listed before it (as rounded here); they can differ from a specific bond by tens of kJ/mol. Electron affinity EA = DfH(0 K)(X) - DfH(0 K)(X-), converted with 1 eV = 96.485332123310 kJ/mol (e N_A, exact in the 2019 SI). Bond notation: '-' single, '=' double, '#' triple.",
+  "ev_in_kJ_per_mol": 96.48533212331,
+  "species": [
+    {"nasa_name": "e-", "charge": -1, "dfH298_kJ": 0.0, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g12/98", "nasa_comment": "Ref-Species. Chase,1998 3/82."},
+    {"nasa_name": "H", "symbol": "H", "Z": 1, "charge": 0, "dfH298_kJ": 217.998828, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 6/97", "nasa_comment": "D0(H2):Herzberg,1970. Moore,1972. Gordon,1999."},
+    {"nasa_name": "H-", "symbol": "H", "Z": 1, "charge": -1, "dfH298_kJ": 139.031328, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 9/96", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Li", "symbol": "Li", "Z": 3, "charge": 0, "dfH298_kJ": 159.3, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Gordon,1999."},
+    {"nasa_name": "Li-", "symbol": "Li", "Z": 3, "charge": -1, "dfH298_kJ": 93.474728, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 1/98", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Be", "symbol": "Be", "Z": 4, "charge": 0, "dfH298_kJ": 324.0, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g11/97", "nasa_comment": "Hf:Cox,1989. Kramida,1997. Gordon,1999."},
+    {"nasa_name": "B", "symbol": "B", "Z": 5, "charge": 0, "dfH298_kJ": 575.59876, "h298_minus_h0_kJ": 6.31606, "nasa_reference_code": "g 9/98", "nasa_comment": "Martin,J.M.L.,1998. Odintzova,1979. Gordon,1999."},
+    {"nasa_name": "B-", "symbol": "B", "Z": 5, "charge": -1, "dfH298_kJ": 542.631498, "h298_minus_h0_kJ": 6.272598, "nasa_reference_code": "g 9/98", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "C", "symbol": "C", "Z": 6, "charge": 0, "dfH298_kJ": 716.68, "h298_minus_h0_kJ": 6.535895, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Douglas,1955. Moore,1970b. Gordon,1999."},
+    {"nasa_name": "C-", "symbol": "C", "Z": 6, "charge": -1, "dfH298_kJ": 588.314236, "h298_minus_h0_kJ": 6.218836, "nasa_reference_code": "g 3/98", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "N", "symbol": "N", "Z": 7, "charge": 0, "dfH298_kJ": 472.68, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 5/97", "nasa_comment": "Hf:Cox,1989. Moore,1975. Gordon,1999."},
+    {"nasa_name": "N-", "symbol": "N", "Z": 7, "charge": -1, "dfH298_kJ": 473.537545, "h298_minus_h0_kJ": 6.498345, "nasa_reference_code": "j12/82", "nasa_comment": "Hotop,1985. Chase,1998 p1602. Gordon,1999."},
+    {"nasa_name": "O", "symbol": "O", "Z": 8, "charge": 0, "dfH298_kJ": 249.175003, "h298_minus_h0_kJ": 6.725403, "nasa_reference_code": "g 5/97", "nasa_comment": "D0(O2):Brix,1954. Moore,1976. Gordon,1999."},
+    {"nasa_name": "O-", "symbol": "O", "Z": 8, "charge": -1, "dfH298_kJ": 101.846192, "h298_minus_h0_kJ": 6.570792, "nasa_reference_code": "g 1/97", "nasa_comment": "Gurvich,1989 pt1 p93. Hotop,1985. Gordon,1999."},
+    {"nasa_name": "F", "symbol": "F", "Z": 9, "charge": 0, "dfH298_kJ": 79.38, "h298_minus_h0_kJ": 6.51846, "nasa_reference_code": "g 5/97", "nasa_comment": "Hf:Cox,1989.  Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "F-", "symbol": "F", "Z": 9, "charge": -1, "dfH298_kJ": -255.092072, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 1/98", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Na", "symbol": "Na", "Z": 11, "charge": 0, "dfH298_kJ": 107.5, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 8/97", "nasa_comment": "Hf:Cox,1989. Martin,W.C.,1981. Gordon,1999."},
+    {"nasa_name": "Na-", "symbol": "Na", "Z": 11, "charge": -1, "dfH298_kJ": 48.453428, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 4/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Mg", "symbol": "Mg", "Z": 12, "charge": 0, "dfH298_kJ": 147.1, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 6/97", "nasa_comment": "Hf:Cox,1989. Kaufman,1991a. Gordon,1999."},
+    {"nasa_name": "AL", "symbol": "Al", "Z": 13, "charge": 0, "dfH298_kJ": 330.0, "h298_minus_h0_kJ": 6.918671, "nasa_reference_code": "g12/97", "nasa_comment": "Hf:Cox,1989. Kaufman,1991b. Gordon,1999."},
+    {"nasa_name": "AL-", "symbol": "Al", "Z": 13, "charge": -1, "dfH298_kJ": 281.090113, "h298_minus_h0_kJ": 6.756213, "nasa_reference_code": "g 3/97", "nasa_comment": "Chase,1998 p65 6/83. EA:Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Si", "symbol": "Si", "Z": 14, "charge": 0, "dfH298_kJ": 450.0, "h298_minus_h0_kJ": 7.550258, "nasa_reference_code": "g 8/97", "nasa_comment": "Hf:Cox,1989. NIST data version1.1 [Online]1997. Gordon,1999."},
+    {"nasa_name": "Si-", "symbol": "Si", "Z": 14, "charge": -1, "dfH298_kJ": 308.817528, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 4/97", "nasa_comment": "Chase,1998 p1887 3/83. EA:Hotop,1985. Gordon,1999."},
+    {"nasa_name": "P", "symbol": "P", "Z": 15, "charge": 0, "dfH298_kJ": 316.5, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 5/97", "nasa_comment": "Hf:Cox,1989. Martin,W.C.,1985. Gordon,1999."},
+    {"nasa_name": "P-", "symbol": "P", "Z": 15, "charge": -1, "dfH298_kJ": 238.826765, "h298_minus_h0_kJ": 6.747865, "nasa_reference_code": "g 4/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "S", "symbol": "S", "Z": 16, "charge": 0, "dfH298_kJ": 277.17, "h298_minus_h0_kJ": 6.657425, "nasa_reference_code": "g 5/97", "nasa_comment": "Hf: Cox,1989 p22. Martin,W.C.,1990. Gordon,1999."},
+    {"nasa_name": "S-", "symbol": "S", "Z": 16, "charge": -1, "dfH298_kJ": 70.368505, "h298_minus_h0_kJ": 6.464905, "nasa_reference_code": "g 4/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "CL", "symbol": "Cl", "Z": 17, "charge": 0, "dfH298_kJ": 121.301, "h298_minus_h0_kJ": 6.271588, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "CL-", "symbol": "Cl", "Z": 17, "charge": -1, "dfH298_kJ": -233.957972, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 4/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "K", "symbol": "K", "Z": 19, "charge": 0, "dfH298_kJ": 89.0, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Cox,1989. Sugar,1985. Gordon 1999."},
+    {"nasa_name": "K-", "symbol": "K", "Z": 19, "charge": -1, "dfH298_kJ": 34.418128, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon 1999."},
+    {"nasa_name": "Sc", "symbol": "Sc", "Z": 21, "charge": 0, "dfH298_kJ": 377.700259, "h298_minus_h0_kJ": 7.002259, "nasa_reference_code": "g 1/99", "nasa_comment": "Hf:Gurvich,1982. Sugar,1985. Gordon,1999."},
+    {"nasa_name": "Sc-", "symbol": "Sc", "Z": 21, "charge": -1, "dfH298_kJ": 352.558828, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Used J from isoelectronic Ti. Gordon,1999."},
+    {"nasa_name": "Ti", "symbol": "Ti", "Z": 22, "charge": 0, "dfH298_kJ": 473.0, "h298_minus_h0_kJ": 7.539141, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Cox,1989. Sugar,1985. Gordon,1999."},
+    {"nasa_name": "Ti-", "symbol": "Ti", "Z": 22, "charge": -1, "dfH298_kJ": 459.203814, "h298_minus_h0_kJ": 7.562614, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "V", "symbol": "V", "Z": 23, "charge": 0, "dfH298_kJ": 517.267064, "h298_minus_h0_kJ": 7.907064, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Gurvich,1982 p59. Sugar,1985. Gordon,1999."},
+    {"nasa_name": "V-", "symbol": "V", "Z": 23, "charge": -1, "dfH298_kJ": 460.386063, "h298_minus_h0_kJ": 7.878263, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Cr", "symbol": "Cr", "Z": 24, "charge": 0, "dfH298_kJ": 397.48, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Chase,1998 p963 6/79. Sugar,1985. Gordon,1999."},
+    {"nasa_name": "Cr-", "symbol": "Cr", "Z": 24, "charge": -1, "dfH298_kJ": 327.023428, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Fe", "symbol": "Fe", "Z": 26, "charge": 0, "dfH298_kJ": 415.471, "h298_minus_h0_kJ": 6.850327, "nasa_reference_code": "g 5/97", "nasa_comment": "Hf:Hultgren,1973. Sugar,1985. Gordon,1999."},
+    {"nasa_name": "Fe-", "symbol": "Fe", "Z": 26, "charge": -1, "dfH298_kJ": 393.338036, "h298_minus_h0_kJ": 6.641836, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Co", "symbol": "Co", "Z": 27, "charge": 0, "dfH298_kJ": 428.4416, "h298_minus_h0_kJ": 6.359768, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Hultgren,1973. Sugar,1985. Gordon,1999."},
+    {"nasa_name": "Co-", "symbol": "Co", "Z": 27, "charge": -1, "dfH298_kJ": 358.414372, "h298_minus_h0_kJ": 6.306772, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Ni", "symbol": "Ni", "Z": 28, "charge": 0, "dfH298_kJ": 430.116605, "h298_minus_h0_kJ": 6.825013, "nasa_reference_code": "g 8/97", "nasa_comment": "Hf:Hultgren,1973. Litzen,1993. Gordon,1999."},
+    {"nasa_name": "Ni-", "symbol": "Ni", "Z": 28, "charge": -1, "dfH298_kJ": 311.764357, "h298_minus_h0_kJ": 6.207157, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Cu", "symbol": "Cu", "Z": 29, "charge": 0, "dfH298_kJ": 337.4, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g12/97", "nasa_comment": "Hf:Cox,1989. Sugar,1990. Gordon,1999."},
+    {"nasa_name": "Cu-", "symbol": "Cu", "Z": 29, "charge": -1, "dfH298_kJ": 212.718628, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Ge", "symbol": "Ge", "Z": 32, "charge": 0, "dfH298_kJ": 367.8, "h298_minus_h0_kJ": 7.398584, "nasa_reference_code": "g 3/99", "nasa_comment": "Hf:Gurvich,1991 pt1 p311. Sugar,1993. Gordon,1999."},
+    {"nasa_name": "Ge-", "symbol": "Ge", "Z": 32, "charge": -1, "dfH298_kJ": 245.40254, "h298_minus_h0_kJ": 6.98094, "nasa_reference_code": "g 3/99", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Br", "symbol": "Br", "Z": 35, "charge": 0, "dfH298_kJ": 111.87, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 3/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "Br-", "symbol": "Br", "Z": 35, "charge": -1, "dfH298_kJ": -219.000472, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Rb", "symbol": "Rb", "Z": 37, "charge": 0, "dfH298_kJ": 80.9, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 1/98", "nasa_comment": "Hf:Cox,1989. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "Rb-", "symbol": "Rb", "Z": 37, "charge": -1, "dfH298_kJ": 27.818528, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Zr", "symbol": "Zr", "Z": 40, "charge": 0, "dfH298_kJ": 599.318611, "h298_minus_h0_kJ": 6.815611, "nasa_reference_code": "g 1/98", "nasa_comment": "Hf:Gurvich,1982. Moore,1971. Hackett,1986. Gordon,1999."},
+    {"nasa_name": "Zr-", "symbol": "Zr", "Z": 40, "charge": -1, "dfH298_kJ": 552.952398, "h298_minus_h0_kJ": 7.749498, "nasa_reference_code": "g 2/98", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Nb", "symbol": "Nb", "Z": 41, "charge": 0, "dfH298_kJ": 723.113099, "h298_minus_h0_kJ": 8.354099, "nasa_reference_code": "g 3/98", "nasa_comment": "Hf:Gurvich,1982. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "Nb-", "symbol": "Nb", "Z": 41, "charge": -1, "dfH298_kJ": 631.054008, "h298_minus_h0_kJ": 8.653808, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Mo", "symbol": "Mo", "Z": 42, "charge": 0, "dfH298_kJ": 658.5, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Desai,1987. Sugar,1988. Gordon,1999."},
+    {"nasa_name": "Mo-", "symbol": "Mo", "Z": 42, "charge": -1, "dfH298_kJ": 580.324628, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Ag", "symbol": "Ag", "Z": 47, "charge": 0, "dfH298_kJ": 284.9, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Gordon,1999."},
+    {"nasa_name": "Ag-", "symbol": "Ag", "Z": 47, "charge": -1, "dfH298_kJ": 153.078728, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Sn", "symbol": "Sn", "Z": 50, "charge": 0, "dfH298_kJ": 301.2, "h298_minus_h0_kJ": 6.214713, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Gordon,1999."},
+    {"nasa_name": "Sn-", "symbol": "Sn", "Z": 50, "charge": -1, "dfH298_kJ": 179.495949, "h298_minus_h0_kJ": 6.490449, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "I", "symbol": "I", "Z": 53, "charge": 0, "dfH298_kJ": 106.76, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 3/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "I-", "symbol": "I", "Z": 53, "charge": -1, "dfH298_kJ": -194.595572, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Cs", "symbol": "Cs", "Z": 55, "charge": 0, "dfH298_kJ": 76.5, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Cox,1989. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "Cs-", "symbol": "Cs", "Z": 55, "charge": -1, "dfH298_kJ": 24.797228, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g10/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Ta", "symbol": "Ta", "Z": 73, "charge": 0, "dfH298_kJ": 782.518638, "h298_minus_h0_kJ": 6.199638, "nasa_reference_code": "g 7/97", "nasa_comment": "Hf:Gurvich,1982 p85. Moore,1971. Gordon,1999."},
+    {"nasa_name": "Ta-", "symbol": "Ta", "Z": 73, "charge": -1, "dfH298_kJ": 745.469429, "h298_minus_h0_kJ": 6.416129, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "W", "symbol": "W", "Z": 74, "charge": 0, "dfH298_kJ": 851.243526, "h298_minus_h0_kJ": 6.216526, "nasa_reference_code": "g 4/98", "nasa_comment": "Hf:Gurvich,1982 p42. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "W-", "symbol": "W", "Z": 74, "charge": -1, "dfH298_kJ": 766.391528, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 1/99", "nasa_comment": "Hotop,1985. Gordon,1999."},
+    {"nasa_name": "Pb", "symbol": "Pb", "Z": 82, "charge": 0, "dfH298_kJ": 195.2, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 8/97", "nasa_comment": "Hf:Gurvich,1991. Moore,1971. Moore,1970a. Gordon,1999."},
+    {"nasa_name": "Pb-", "symbol": "Pb", "Z": 82, "charge": -1, "dfH298_kJ": 153.881928, "h298_minus_h0_kJ": 6.197428, "nasa_reference_code": "g 9/97", "nasa_comment": "Hotop,1985. Gordon,1999."}
+  ],
+  "molecules": [
+    {
+      "id": "H2",
+      "nasa_name": "H2",
+      "formula": "H2",
+      "elements": {"H": 2},
+      "dfH298_kJ": 0.0,
+      "h298_minus_h0_kJ": 8.468102,
+      "atomization_energy_0K_kJ": 432.071,
+      "nasa_reference_code": "tpis78",
+      "nasa_comment": "Ref-Elm. Gurvich,1978 pt1 p103 pt2 p31.",
+      "bonds": [
+        {"a": "H", "b": "H", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "O2",
+      "nasa_name": "O2",
+      "formula": "O2",
+      "elements": {"O": 2},
+      "dfH298_kJ": 0.0,
+      "h298_minus_h0_kJ": 8.680104,
+      "atomization_energy_0K_kJ": 493.579,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Ref-Elm. Gurvich,1989 pt1 p94 pt2 p9.",
+      "bonds": [
+        {"a": "O", "b": "O", "order": 2, "count": 1}
+      ]
+    },
+    {
+      "id": "N2",
+      "nasa_name": "N2",
+      "formula": "N2",
+      "elements": {"N": 2},
+      "dfH298_kJ": 0.0,
+      "h298_minus_h0_kJ": 8.670104,
+      "atomization_energy_0K_kJ": 941.635,
+      "nasa_reference_code": "tpis78",
+      "nasa_comment": "Ref-Elm. Gurvich,1978 pt1 p280 pt2 p207.",
+      "bonds": [
+        {"a": "N", "b": "N", "order": 3, "count": 1}
+      ]
+    },
+    {
+      "id": "F2",
+      "nasa_name": "F2",
+      "formula": "F2",
+      "elements": {"F": 2},
+      "dfH298_kJ": 0.0,
+      "h298_minus_h0_kJ": 8.825106,
+      "atomization_energy_0K_kJ": 154.548,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Ref-Elm. Gurvich,1989. pt1 p157 pt2 p73.",
+      "bonds": [
+        {"a": "F", "b": "F", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "Cl2",
+      "nasa_name": "CL2",
+      "formula": "Cl2",
+      "elements": {"Cl": 2},
+      "dfH298_kJ": 0.0,
+      "h298_minus_h0_kJ": 9.18111,
+      "atomization_energy_0K_kJ": 239.24,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Ref-Elm. Gurvich,1989 pt1 p177 pt2 p88.",
+      "bonds": [
+        {"a": "Cl", "b": "Cl", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "Br2",
+      "nasa_name": "Br2",
+      "formula": "Br2",
+      "elements": {"Br": 2},
+      "dfH298_kJ": 30.91,
+      "h298_minus_h0_kJ": 9.725117,
+      "atomization_energy_0K_kJ": 190.16,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p200 pt2 p104.",
+      "bonds": [
+        {"a": "Br", "b": "Br", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "I2",
+      "nasa_name": "I2",
+      "formula": "I2",
+      "elements": {"I": 2},
+      "dfH298_kJ": 62.42,
+      "h298_minus_h0_kJ": 10.116122,
+      "atomization_energy_0K_kJ": 148.821,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p220 pt2 p117.",
+      "bonds": [
+        {"a": "I", "b": "I", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "HF",
+      "nasa_name": "HF",
+      "formula": "FH",
+      "elements": {"F": 1, "H": 1},
+      "dfH298_kJ": -273.3,
+      "h298_minus_h0_kJ": 8.599103,
+      "atomization_energy_0K_kJ": 566.562,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p162 pt2 p77.",
+      "bonds": [
+        {"a": "F", "b": "H", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "HCl",
+      "nasa_name": "HCL",
+      "formula": "ClH",
+      "elements": {"Cl": 1, "H": 1},
+      "dfH298_kJ": -92.31,
+      "h298_minus_h0_kJ": 8.640104,
+      "atomization_energy_0K_kJ": 427.781,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p186 pt2 p93.",
+      "bonds": [
+        {"a": "Cl", "b": "H", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "HBr",
+      "nasa_name": "HBr",
+      "formula": "BrH",
+      "elements": {"Br": 1, "H": 1},
+      "dfH298_kJ": -36.29,
+      "h298_minus_h0_kJ": 8.648104,
+      "atomization_energy_0K_kJ": 362.412,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p205 pt2 p106.",
+      "bonds": [
+        {"a": "Br", "b": "H", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "HI",
+      "nasa_name": "HI",
+      "formula": "HI",
+      "elements": {"H": 1, "I": 1},
+      "dfH298_kJ": 26.359,
+      "h298_minus_h0_kJ": 8.6565,
+      "atomization_energy_0K_kJ": 294.661,
+      "nasa_reference_code": "j 9/61",
+      "nasa_comment": "Chase,1998 p1265.",
+      "bonds": [
+        {"a": "H", "b": "I", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "H2O",
+      "nasa_name": "H2O",
+      "formula": "H2O",
+      "elements": {"H": 2, "O": 1},
+      "dfH298_kJ": -241.826,
+      "h298_minus_h0_kJ": 9.904092,
+      "atomization_energy_0K_kJ": 917.782,
+      "nasa_reference_code": "g 8/89",
+      "nasa_comment": "Hf:Cox,1989. Woolley,1987. TRC(10/88) tuv25.",
+      "bonds": [
+        {"a": "H", "b": "O", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "CH4",
+      "nasa_name": "CH4",
+      "formula": "CH4",
+      "elements": {"C": 1, "H": 4},
+      "dfH298_kJ": -74.6,
+      "h298_minus_h0_kJ": 10.016202,
+      "atomization_energy_0K_kJ": 1641.966,
+      "nasa_reference_code": "g 8/99",
+      "nasa_comment": "Gurvich,1991 pt1 p44 pt2 p36.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "NH3",
+      "nasa_name": "NH3",
+      "formula": "H3N",
+      "elements": {"H": 3, "N": 1},
+      "dfH298_kJ": -45.94,
+      "h298_minus_h0_kJ": 10.043121,
+      "atomization_energy_0K_kJ": 1157.87,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p354 pt2 p219. Haar,1968.",
+      "bonds": [
+        {"a": "H", "b": "N", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "H2S",
+      "nasa_name": "H2S",
+      "formula": "H2S",
+      "elements": {"H": 2, "S": 1},
+      "dfH298_kJ": -20.6,
+      "h298_minus_h0_kJ": 9.958421,
+      "atomization_energy_0K_kJ": 724.674,
+      "nasa_reference_code": "g 4/01",
+      "nasa_comment": "Gurvich,1989 pt1 p298 pt2 p181.",
+      "bonds": [
+        {"a": "H", "b": "S", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "PH3",
+      "nasa_name": "PH3",
+      "formula": "H3P",
+      "elements": {"H": 3, "P": 1},
+      "dfH298_kJ": 5.439,
+      "h298_minus_h0_kJ": 10.136622,
+      "atomization_energy_0K_kJ": 950.404,
+      "nasa_reference_code": "j 6/62",
+      "nasa_comment": "Chase,1998 p1348.",
+      "bonds": [
+        {"a": "H", "b": "P", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "SiH4",
+      "nasa_name": "SiH4",
+      "formula": "H4Si",
+      "elements": {"H": 4, "Si": 1},
+      "dfH298_kJ": 34.7,
+      "h298_minus_h0_kJ": 10.535001,
+      "atomization_energy_0K_kJ": 1265.49,
+      "nasa_reference_code": "tpis91",
+      "nasa_comment": "Silane. Gurvich,1991 pt1 p263 pt 2 p237.",
+      "bonds": [
+        {"a": "H", "b": "Si", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "BH3",
+      "nasa_name": "BH3",
+      "formula": "BH3",
+      "elements": {"B": 1, "H": 3},
+      "dfH298_kJ": 104.746599,
+      "h298_minus_h0_kJ": 10.059699,
+      "atomization_energy_0K_kJ": 1110.0,
+      "nasa_reference_code": "g 1/00",
+      "nasa_comment": "Allendorf,1997. Jacox,1998 p212. Martin,J.M.L.,1992.",
+      "bonds": [
+        {"a": "B", "b": "H", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "BeH2",
+      "nasa_name": "BeH2",
+      "formula": "BeH2",
+      "elements": {"Be": 1, "H": 2},
+      "dfH298_kJ": 161.098903,
+      "h298_minus_h0_kJ": 9.219103,
+      "atomization_energy_0K_kJ": 589.526,
+      "nasa_reference_code": "g 4/01",
+      "nasa_comment": "Martin,J.M.L.,1992. Martin,J.M.L.,1997.",
+      "bonds": [
+        {"a": "Be", "b": "H", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "AlH3",
+      "nasa_name": "ALH3",
+      "formula": "AlH3",
+      "elements": {"Al": 1, "H": 3},
+      "dfH298_kJ": 128.89608,
+      "h298_minus_h0_kJ": 10.41058,
+      "atomization_energy_0K_kJ": 840.0,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p145 pt2 p109.",
+      "bonds": [
+        {"a": "Al", "b": "H", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "CO",
+      "nasa_name": "CO",
+      "formula": "CO",
+      "elements": {"C": 1, "O": 1},
+      "dfH298_kJ": -110.535196,
+      "h298_minus_h0_kJ": 8.671104,
+      "atomization_energy_0K_kJ": 1071.8,
+      "nasa_reference_code": "tpis79",
+      "nasa_comment": "Gurvich,1979 pt1 p25 pt2 p29.",
+      "bonds": [
+        {"a": "C", "b": "O", "order": 3, "count": 1}
+      ]
+    },
+    {
+      "id": "CO2",
+      "nasa_name": "CO2",
+      "formula": "CO2",
+      "elements": {"C": 1, "O": 2},
+      "dfH298_kJ": -393.51,
+      "h298_minus_h0_kJ": 9.365469,
+      "atomization_energy_0K_kJ": 1597.919,
+      "nasa_reference_code": "g 9/99",
+      "nasa_comment": "Gurvich,1991 pt1 p27 pt2 p24.",
+      "bonds": [
+        {"a": "C", "b": "O", "order": 2, "count": 2}
+      ]
+    },
+    {
+      "id": "C2H6",
+      "nasa_name": "C2H6",
+      "formula": "C2H6",
+      "elements": {"C": 2, "H": 6},
+      "dfH298_kJ": -83.851544,
+      "h298_minus_h0_kJ": 11.891594,
+      "atomization_energy_0K_kJ": 2786.84,
+      "nasa_reference_code": "g 7/00",
+      "nasa_comment": "Ethane. Pamidimukkala,1982.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 6},
+        {"a": "C", "b": "C", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "C2H4",
+      "nasa_name": "C2H4",
+      "formula": "C2H4",
+      "elements": {"C": 2, "H": 4},
+      "dfH298_kJ": 52.5,
+      "h298_minus_h0_kJ": 10.518689,
+      "atomization_energy_0K_kJ": 2225.512,
+      "nasa_reference_code": "g 1/00",
+      "nasa_comment": "TRC(4/88) w2600. Chao,1975. Knippers,1985.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 4},
+        {"a": "C", "b": "C", "order": 2, "count": 1}
+      ]
+    },
+    {
+      "id": "C2H2",
+      "nasa_name": "C2H2,acetylene",
+      "formula": "C2H2",
+      "elements": {"C": 2, "H": 2},
+      "dfH298_kJ": 228.2,
+      "h298_minus_h0_kJ": 10.005839,
+      "atomization_energy_0K_kJ": 1625.697,
+      "nasa_reference_code": "g 1/91",
+      "nasa_comment": "Hf:TRC(10/93) w-3040. Gurvich,1991 pt1 p47 pt2 p39.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 2},
+        {"a": "C", "b": "C", "order": 3, "count": 1}
+      ]
+    },
+    {
+      "id": "CH3OH",
+      "nasa_name": "CH3OH",
+      "formula": "CH4O",
+      "elements": {"C": 1, "H": 4, "O": 1},
+      "dfH298_kJ": -200.94,
+      "h298_minus_h0_kJ": 11.435277,
+      "atomization_energy_0K_kJ": 2012.175,
+      "nasa_reference_code": "g 7/00",
+      "nasa_comment": "Hf:TRC(6/87) w5030. Chen,1977.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 3},
+        {"a": "C", "b": "O", "order": 1, "count": 1},
+        {"a": "H", "b": "O", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "NO",
+      "nasa_name": "NO",
+      "formula": "NO",
+      "elements": {"N": 1, "O": 1},
+      "dfH298_kJ": 91.27131,
+      "h298_minus_h0_kJ": 9.17911,
+      "atomization_energy_0K_kJ": 626.84,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1978,1989 pt1 p326 pt2 p203.",
+      "bonds": [
+        {"a": "N", "b": "O", "order": 2, "count": 1}
+      ]
+    },
+    {
+      "id": "N2H4",
+      "nasa_name": "N2H4",
+      "formula": "H4N2",
+      "elements": {"H": 4, "N": 2},
+      "dfH298_kJ": 95.18,
+      "h298_minus_h0_kJ": 11.449304,
+      "atomization_energy_0K_kJ": 1696.44,
+      "nasa_reference_code": "g 4/99",
+      "nasa_comment": "Gurvich,1989 pt1 p360 pt2 p225.",
+      "bonds": [
+        {"a": "H", "b": "N", "order": 1, "count": 4},
+        {"a": "N", "b": "N", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "H2O2",
+      "nasa_name": "H2O2",
+      "formula": "H2O2",
+      "elements": {"H": 2, "O": 2},
+      "dfH298_kJ": -135.88,
+      "h298_minus_h0_kJ": 11.158835,
+      "atomization_energy_0K_kJ": 1055.541,
+      "nasa_reference_code": "g 6/99",
+      "nasa_comment": "Hf:Gurvich,1989 pt1 p127. Gurvich,1978 pt1 p121.",
+      "bonds": [
+        {"a": "H", "b": "O", "order": 1, "count": 2},
+        {"a": "O", "b": "O", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "HOCl",
+      "nasa_name": "HOCL",
+      "formula": "ClHO",
+      "elements": {"Cl": 1, "H": 1, "O": 1},
+      "dfH298_kJ": -75.740032,
+      "h298_minus_h0_kJ": 10.224626,
+      "atomization_energy_0K_kJ": 655.245,
+      "nasa_reference_code": "g 1/01",
+      "nasa_comment": "Hf:Gurvich,1989 pt1 p187. Jacox,1998 p155.",
+      "bonds": [
+        {"a": "H", "b": "O", "order": 1, "count": 1},
+        {"a": "Cl", "b": "O", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "CF4",
+      "nasa_name": "CF4",
+      "formula": "CF4",
+      "elements": {"C": 1, "F": 4},
+      "dfH298_kJ": -933.12,
+      "h298_minus_h0_kJ": 12.730313,
+      "atomization_energy_0K_kJ": 1947.441,
+      "nasa_reference_code": "g 7/99",
+      "nasa_comment": "Hf:TRC(12/94) w6520. Gurvich,1991 pt1 p79 pt2 p58.",
+      "bonds": [
+        {"a": "C", "b": "F", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "CCl4",
+      "nasa_name": "CCL4",
+      "formula": "CCl4",
+      "elements": {"C": 1, "Cl": 4},
+      "dfH298_kJ": -95.6,
+      "h298_minus_h0_kJ": 17.158512,
+      "atomization_energy_0K_kJ": 1283.02,
+      "nasa_reference_code": "tpis91",
+      "nasa_comment": "Gurvich,1991 pt1 p111 pt2 p84.",
+      "bonds": [
+        {"a": "C", "b": "Cl", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "CH3Br",
+      "nasa_name": "CH3Br",
+      "formula": "CH3Br",
+      "elements": {"Br": 1, "C": 1, "H": 3},
+      "dfH298_kJ": -37.74,
+      "h298_minus_h0_kJ": 10.612655,
+      "atomization_energy_0K_kJ": 1499.574,
+      "nasa_reference_code": "g 8/99",
+      "nasa_comment": "Kudchadker,1975.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 3},
+        {"a": "Br", "b": "C", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "CH3I",
+      "nasa_name": "CH3I",
+      "formula": "CH3I",
+      "elements": {"C": 1, "H": 3, "I": 1},
+      "dfH298_kJ": 13.76536,
+      "h298_minus_h0_kJ": 10.815834,
+      "atomization_energy_0K_kJ": 1443.161,
+      "nasa_reference_code": "g 8/99",
+      "nasa_comment": "Kudchadker,1975.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 3},
+        {"a": "C", "b": "I", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "HCN",
+      "nasa_name": "HCN",
+      "formula": "CHN",
+      "elements": {"C": 1, "H": 1, "N": 1},
+      "dfH298_kJ": 133.08246,
+      "h298_minus_h0_kJ": 9.235463,
+      "atomization_energy_0K_kJ": 1264.581,
+      "nasa_reference_code": "g 6/01",
+      "nasa_comment": "Hf: East,1993. Gurvich,1991 pt1 p226.",
+      "bonds": [
+        {"a": "C", "b": "H", "order": 1, "count": 1},
+        {"a": "C", "b": "N", "order": 3, "count": 1}
+      ]
+    },
+    {
+      "id": "CS2",
+      "nasa_name": "CS2",
+      "formula": "CS2",
+      "elements": {"C": 1, "S": 2},
+      "dfH298_kJ": 116.7,
+      "h298_minus_h0_kJ": 10.664223,
+      "atomization_energy_0K_kJ": 1145.133,
+      "nasa_reference_code": "g 6/95",
+      "nasa_comment": "Gurvich,1991 pt1 p209 pt2 p199.",
+      "bonds": [
+        {"a": "C", "b": "S", "order": 2, "count": 2}
+      ]
+    },
+    {
+      "id": "SiF4",
+      "nasa_name": "SiF4",
+      "formula": "F4Si",
+      "elements": {"F": 4, "Si": 1},
+      "dfH298_kJ": -1615.78,
+      "h298_minus_h0_kJ": 15.365713,
+      "atomization_energy_0K_kJ": 2365.042,
+      "nasa_reference_code": "g 6/01",
+      "nasa_comment": "Johnson,1986. McDowell,1982. Chase,1998 p1190 (6/76).",
+      "bonds": [
+        {"a": "F", "b": "Si", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "SiCl4",
+      "nasa_name": "SiCL4",
+      "formula": "Cl4Si",
+      "elements": {"Cl": 4, "Si": 1},
+      "dfH298_kJ": -662.2,
+      "h298_minus_h0_kJ": 19.455438,
+      "atomization_energy_0K_kJ": 1584.223,
+      "nasa_reference_code": "tpis91",
+      "nasa_comment": "Gurvich,1991 pt1 p276 pt2 p246.",
+      "bonds": [
+        {"a": "Cl", "b": "Si", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "BF3",
+      "nasa_name": "BF3",
+      "formula": "BF3",
+      "elements": {"B": 1, "F": 3},
+      "dfH298_kJ": -1136.0,
+      "h298_minus_h0_kJ": 11.651226,
+      "atomization_energy_0K_kJ": 1935.519,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p62 pt2 p39.",
+      "bonds": [
+        {"a": "B", "b": "F", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "BCl3",
+      "nasa_name": "BCL3",
+      "formula": "BCl3",
+      "elements": {"B": 1, "Cl": 3},
+      "dfH298_kJ": -404.5,
+      "h298_minus_h0_kJ": 13.970666,
+      "atomization_energy_0K_kJ": 1332.842,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p76 pt2 p53.",
+      "bonds": [
+        {"a": "B", "b": "Cl", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "AlF3",
+      "nasa_name": "ALF3",
+      "formula": "AlF3",
+      "elements": {"Al": 1, "F": 3},
+      "dfH298_kJ": -1209.276938,
+      "h298_minus_h0_kJ": 14.043722,
+      "atomization_energy_0K_kJ": 1764.987,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p157 pt2 p120.",
+      "bonds": [
+        {"a": "Al", "b": "F", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "AlCl3",
+      "nasa_name": "ALCL3",
+      "formula": "AlCl3",
+      "elements": {"Al": 1, "Cl": 3},
+      "dfH298_kJ": -584.678863,
+      "h298_minus_h0_kJ": 16.400803,
+      "atomization_energy_0K_kJ": 1269.249,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p173 pt2 p134.",
+      "bonds": [
+        {"a": "Al", "b": "Cl", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "BeF2",
+      "nasa_name": "BeF2",
+      "formula": "BeF2",
+      "elements": {"Be": 1, "F": 2},
+      "dfH298_kJ": -796.588236,
+      "h298_minus_h0_kJ": 10.879764,
+      "atomization_energy_0K_kJ": 1270.994,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p366 pt2 p293.",
+      "bonds": [
+        {"a": "Be", "b": "F", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "MgF2",
+      "nasa_name": "MgF2",
+      "formula": "F2Mg",
+      "elements": {"F": 2, "Mg": 1},
+      "dfH298_kJ": -735.49806,
+      "h298_minus_h0_kJ": 12.62244,
+      "atomization_energy_0K_kJ": 1034.746,
+      "nasa_reference_code": "tpis96",
+      "nasa_comment": "Gurvich,1996a pt1 p411 pt2 p327.",
+      "bonds": [
+        {"a": "F", "b": "Mg", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "NF3",
+      "nasa_name": "NF3",
+      "formula": "F3N",
+      "elements": {"F": 3, "N": 1},
+      "dfH298_kJ": -131.7,
+      "h298_minus_h0_kJ": 11.854511,
+      "atomization_energy_0K_kJ": 828.622,
+      "nasa_reference_code": "g 4/99",
+      "nasa_comment": "Gurvich,1989 pt1 p375. McBride,1992 METHOD NRRAO2.",
+      "bonds": [
+        {"a": "F", "b": "N", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "OF2",
+      "nasa_name": "F2O",
+      "formula": "F2O",
+      "elements": {"F": 2, "O": 1},
+      "dfH298_kJ": 24.5,
+      "h298_minus_h0_kJ": 10.911521,
+      "atomization_energy_0K_kJ": 374.584,
+      "nasa_reference_code": "g 4/99",
+      "nasa_comment": "Gurvich,1989 pt1 p161 pt2 p76.",
+      "bonds": [
+        {"a": "F", "b": "O", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "ClF",
+      "nasa_name": "CLF",
+      "formula": "ClF",
+      "elements": {"Cl": 1, "F": 1},
+      "dfH298_kJ": -55.700993,
+      "h298_minus_h0_kJ": 8.908107,
+      "atomization_energy_0K_kJ": 252.5,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p190 pt2 p97.",
+      "bonds": [
+        {"a": "Cl", "b": "F", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "PF3",
+      "nasa_name": "PF3",
+      "formula": "F3P",
+      "elements": {"F": 3, "P": 1},
+      "dfH298_kJ": -957.4,
+      "h298_minus_h0_kJ": 12.936493,
+      "atomization_energy_0K_kJ": 1499.224,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p427 pt2 p279.",
+      "bonds": [
+        {"a": "F", "b": "P", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "PCl3",
+      "nasa_name": "PCL3",
+      "formula": "Cl3P",
+      "elements": {"Cl": 3, "P": 1},
+      "dfH298_kJ": -289.5,
+      "h298_minus_h0_kJ": 15.932466,
+      "atomization_energy_0K_kJ": 960.823,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p433 pt2 p285.",
+      "bonds": [
+        {"a": "Cl", "b": "P", "order": 1, "count": 3}
+      ]
+    },
+    {
+      "id": "SF6",
+      "nasa_name": "SF6",
+      "formula": "F6S",
+      "elements": {"F": 6, "S": 1},
+      "dfH298_kJ": -1219.4,
+      "h298_minus_h0_kJ": 16.940067,
+      "atomization_energy_0K_kJ": 1944.022,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p311 pt2 p191.",
+      "bonds": [
+        {"a": "F", "b": "S", "order": 1, "count": 6}
+      ]
+    },
+    {
+      "id": "SCl2",
+      "nasa_name": "SCL2",
+      "formula": "Cl2S",
+      "elements": {"Cl": 2, "S": 1},
+      "dfH298_kJ": -17.573,
+      "h298_minus_h0_kJ": 12.445325,
+      "atomization_energy_0K_kJ": 530.59,
+      "nasa_reference_code": "j 6/78",
+      "nasa_comment": "Chase,1998 p856.",
+      "bonds": [
+        {"a": "Cl", "b": "S", "order": 1, "count": 2}
+      ]
+    },
+    {
+      "id": "SO2",
+      "nasa_name": "SO2",
+      "formula": "O2S",
+      "elements": {"O": 2, "S": 1},
+      "dfH298_kJ": -296.81,
+      "h298_minus_h0_kJ": 10.548127,
+      "atomization_energy_0K_kJ": 1062.77,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p288 pt2 p175.",
+      "bonds": [
+        {"a": "O", "b": "S", "order": 2, "count": 2}
+      ]
+    },
+    {
+      "id": "S2",
+      "nasa_name": "S2",
+      "formula": "S2",
+      "elements": {"S": 2},
+      "dfH298_kJ": 128.6,
+      "h298_minus_h0_kJ": 9.13211,
+      "atomization_energy_0K_kJ": 421.557,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p270 pt2 p165.",
+      "bonds": [
+        {"a": "S", "b": "S", "order": 2, "count": 1}
+      ]
+    },
+    {
+      "id": "P2",
+      "nasa_name": "P2",
+      "formula": "P2",
+      "elements": {"P": 2},
+      "dfH298_kJ": 144.0,
+      "h298_minus_h0_kJ": 8.904107,
+      "atomization_energy_0K_kJ": 485.509,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1989 pt1 p398 pt2 p255.",
+      "bonds": [
+        {"a": "P", "b": "P", "order": 3, "count": 1}
+      ]
+    },
+    {
+      "id": "GeCl4",
+      "nasa_name": "GeCL4",
+      "formula": "Cl4Ge",
+      "elements": {"Cl": 4, "Ge": 1},
+      "dfH298_kJ": -500.0,
+      "h298_minus_h0_kJ": 21.136625,
+      "atomization_energy_0K_kJ": 1341.656,
+      "nasa_reference_code": "tpis91",
+      "nasa_comment": "Gurvich,1991 pt1 p332 pt2 p286.",
+      "bonds": [
+        {"a": "Cl", "b": "Ge", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "SnCl4",
+      "nasa_name": "SnCL4",
+      "formula": "Cl4Sn",
+      "elements": {"Cl": 4, "Sn": 1},
+      "dfH298_kJ": -478.465969,
+      "h298_minus_h0_kJ": 22.474031,
+      "atomization_energy_0K_kJ": 1256.043,
+      "nasa_reference_code": "tpis91",
+      "nasa_comment": "Gurvich,1991 pt1 p376 pt2 p320.",
+      "bonds": [
+        {"a": "Cl", "b": "Sn", "order": 1, "count": 4}
+      ]
+    },
+    {
+      "id": "LiH",
+      "nasa_name": "LiH",
+      "formula": "HLi",
+      "elements": {"H": 1, "Li": 1},
+      "dfH298_kJ": 139.264104,
+      "h298_minus_h0_kJ": 8.686104,
+      "atomization_energy_0K_kJ": 234.326,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p265 pt2 p301.",
+      "bonds": [
+        {"a": "H", "b": "Li", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "NaH",
+      "nasa_name": "NaH",
+      "formula": "HNa",
+      "elements": {"H": 1, "Na": 1},
+      "dfH298_kJ": 140.835105,
+      "h298_minus_h0_kJ": 8.731105,
+      "atomization_energy_0K_kJ": 181.0,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p326 pt2 p366.",
+      "bonds": [
+        {"a": "H", "b": "Na", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "KH",
+      "nasa_name": "KH",
+      "formula": "HK",
+      "elements": {"H": 1, "K": 1},
+      "dfH298_kJ": 125.399106,
+      "h298_minus_h0_kJ": 8.795106,
+      "atomization_energy_0K_kJ": 178.0,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p383 pt2 p412.",
+      "bonds": [
+        {"a": "H", "b": "K", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "LiF",
+      "nasa_name": "LiF",
+      "formula": "FLi",
+      "elements": {"F": 1, "Li": 1},
+      "dfH298_kJ": -340.944894,
+      "h298_minus_h0_kJ": 8.828106,
+      "atomization_energy_0K_kJ": 575.737,
+      "nasa_reference_code": "tpis89",
+      "nasa_comment": "Gurvich,1982 pt1 p275 pt2 p310.",
+      "bonds": [
+        {"a": "F", "b": "Li", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "LiCl",
+      "nasa_name": "LiCL",
+      "formula": "ClLi",
+      "elements": {"Cl": 1, "Li": 1},
+      "dfH298_kJ": -193.779891,
+      "h298_minus_h0_kJ": 9.060109,
+      "atomization_energy_0K_kJ": 470.972,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p281 pt2 p314.",
+      "bonds": [
+        {"a": "Cl", "b": "Li", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "NaF",
+      "nasa_name": "NaF",
+      "formula": "FNa",
+      "elements": {"F": 1, "Na": 1},
+      "dfH298_kJ": -295.156889,
+      "h298_minus_h0_kJ": 9.225111,
+      "atomization_energy_0K_kJ": 478.546,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p332 pt2 p371.",
+      "bonds": [
+        {"a": "F", "b": "Na", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "NaCl",
+      "nasa_name": "NaCL",
+      "formula": "ClNa",
+      "elements": {"Cl": 1, "Na": 1},
+      "dfH298_kJ": -181.544884,
+      "h298_minus_h0_kJ": 9.615116,
+      "atomization_energy_0K_kJ": 407.492,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p337 pt2 p375.",
+      "bonds": [
+        {"a": "Cl", "b": "Na", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "NaBr",
+      "nasa_name": "NaBr",
+      "formula": "BrNa",
+      "elements": {"Br": 1, "Na": 1},
+      "dfH298_kJ": -145.928882,
+      "h298_minus_h0_kJ": 9.821118,
+      "atomization_energy_0K_kJ": 362.725,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p342 pt2 p379.",
+      "bonds": [
+        {"a": "Br", "b": "Na", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "NaI",
+      "nasa_name": "NaI",
+      "formula": "INa",
+      "elements": {"I": 1, "Na": 1},
+      "dfH298_kJ": -90.63788,
+      "h298_minus_h0_kJ": 9.95212,
+      "atomization_energy_0K_kJ": 302.455,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p345 pt2 p382.",
+      "bonds": [
+        {"a": "I", "b": "Na", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "KF",
+      "nasa_name": "KF",
+      "formula": "FK",
+      "elements": {"F": 1, "K": 1},
+      "dfH298_kJ": -328.444886,
+      "h298_minus_h0_kJ": 9.455114,
+      "atomization_energy_0K_kJ": 493.564,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p389 pt2 p417.",
+      "bonds": [
+        {"a": "F", "b": "K", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "KCl",
+      "nasa_name": "KCL",
+      "formula": "ClK",
+      "elements": {"Cl": 1, "K": 1},
+      "dfH298_kJ": -214.574881,
+      "h298_minus_h0_kJ": 9.885119,
+      "atomization_energy_0K_kJ": 422.292,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p393 pt2 p420.",
+      "bonds": [
+        {"a": "Cl", "b": "K", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "KBr",
+      "nasa_name": "KBr",
+      "formula": "BrK",
+      "elements": {"Br": 1, "K": 1},
+      "dfH298_kJ": -179.250878,
+      "h298_minus_h0_kJ": 10.109122,
+      "atomization_energy_0K_kJ": 377.835,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p396 pt2 p423.",
+      "bonds": [
+        {"a": "Br", "b": "K", "order": 1, "count": 1}
+      ]
+    },
+    {
+      "id": "KI",
+      "nasa_name": "KI",
+      "formula": "IK",
+      "elements": {"I": 1, "K": 1},
+      "dfH298_kJ": -128.455877,
+      "h298_minus_h0_kJ": 10.244123,
+      "atomization_energy_0K_kJ": 322.065,
+      "nasa_reference_code": "tpis82",
+      "nasa_comment": "Gurvich,1982 pt1 p400 pt2 p426.",
+      "bonds": [
+        {"a": "I", "b": "K", "order": 1, "count": 1}
+      ]
+    }
+  ],
+  "bond_energies": [
+    {"a": "H", "b": "H", "order": 1, "value_kJ": 432.1, "derived_from": "H2", "derivation": "D0(H2)", "status": "derived"},
+    {"a": "O", "b": "O", "order": 2, "value_kJ": 493.6, "derived_from": "O2", "derivation": "D0(O2)", "note": "Ground state is a triplet; the bond is counted as the Lewis double bond.", "status": "derived"},
+    {"a": "N", "b": "N", "order": 3, "value_kJ": 941.6, "derived_from": "N2", "derivation": "D0(N2)", "status": "derived"},
+    {"a": "F", "b": "F", "order": 1, "value_kJ": 154.5, "derived_from": "F2", "derivation": "D0(F2)", "status": "derived"},
+    {"a": "Cl", "b": "Cl", "order": 1, "value_kJ": 239.2, "derived_from": "Cl2", "derivation": "D0(Cl2)", "status": "derived"},
+    {"a": "Br", "b": "Br", "order": 1, "value_kJ": 190.2, "derived_from": "Br2", "derivation": "D0(Br2)", "status": "derived"},
+    {"a": "I", "b": "I", "order": 1, "value_kJ": 148.8, "derived_from": "I2", "derivation": "D0(I2)", "status": "derived"},
+    {"a": "F", "b": "H", "order": 1, "value_kJ": 566.6, "derived_from": "HF", "derivation": "D0(HF)", "status": "derived"},
+    {"a": "Cl", "b": "H", "order": 1, "value_kJ": 427.8, "derived_from": "HCl", "derivation": "D0(HCl)", "status": "derived"},
+    {"a": "Br", "b": "H", "order": 1, "value_kJ": 362.4, "derived_from": "HBr", "derivation": "D0(HBr)", "status": "derived"},
+    {"a": "H", "b": "I", "order": 1, "value_kJ": 294.7, "derived_from": "HI", "derivation": "D0(HI)", "status": "derived"},
+    {"a": "H", "b": "O", "order": 1, "value_kJ": 458.9, "derived_from": "H2O", "derivation": "D0(H2O)/2", "status": "derived"},
+    {"a": "C", "b": "H", "order": 1, "value_kJ": 410.5, "derived_from": "CH4", "derivation": "D0(CH4)/4", "status": "derived"},
+    {"a": "H", "b": "N", "order": 1, "value_kJ": 386.0, "derived_from": "NH3", "derivation": "D0(NH3)/3", "status": "derived"},
+    {"a": "H", "b": "S", "order": 1, "value_kJ": 362.3, "derived_from": "H2S", "derivation": "D0(H2S)/2", "status": "derived"},
+    {"a": "H", "b": "P", "order": 1, "value_kJ": 316.8, "derived_from": "PH3", "derivation": "D0(PH3)/3", "status": "derived"},
+    {"a": "H", "b": "Si", "order": 1, "value_kJ": 316.4, "derived_from": "SiH4", "derivation": "D0(SiH4)/4", "status": "derived"},
+    {"a": "B", "b": "H", "order": 1, "value_kJ": 370.0, "derived_from": "BH3", "derivation": "D0(BH3)/3", "status": "derived"},
+    {"a": "Be", "b": "H", "order": 1, "value_kJ": 294.8, "derived_from": "BeH2", "derivation": "D0(BeH2)/2", "status": "derived"},
+    {"a": "Al", "b": "H", "order": 1, "value_kJ": 280.0, "derived_from": "AlH3", "derivation": "D0(AlH3)/3", "status": "derived"},
+    {"a": "C", "b": "O", "order": 3, "value_kJ": 1071.8, "derived_from": "CO", "derivation": "D0(CO)", "status": "derived"},
+    {"a": "C", "b": "O", "order": 2, "value_kJ": 799.0, "derived_from": "CO2", "derivation": "D0(CO2)/2", "status": "derived"},
+    {"a": "C", "b": "C", "order": 1, "value_kJ": 323.8, "derived_from": "C2H6", "derivation": "D0(C2H6) - 6 E(C-H)", "status": "derived"},
+    {"a": "C", "b": "C", "order": 2, "value_kJ": 583.5, "derived_from": "C2H4", "derivation": "D0(C2H4) - 4 E(C-H)", "status": "derived"},
+    {"a": "C", "b": "C", "order": 3, "value_kJ": 804.7, "derived_from": "C2H2", "derivation": "D0(C2H2) - 2 E(C-H)", "status": "derived"},
+    {"a": "C", "b": "O", "order": 1, "value_kJ": 321.8, "derived_from": "CH3OH", "derivation": "D0(CH3OH) - 3 E(C-H) - E(H-O)", "status": "derived"},
+    {"a": "N", "b": "O", "order": 2, "value_kJ": 626.8, "derived_from": "NO", "derivation": "D0(NO)", "note": "NO is a radical (bond order 2.5); its bond is counted as N=O.", "status": "derived"},
+    {"a": "N", "b": "N", "order": 1, "value_kJ": 152.4, "derived_from": "N2H4", "derivation": "D0(N2H4) - 4 E(H-N)", "status": "derived"},
+    {"a": "O", "b": "O", "order": 1, "value_kJ": 137.7, "derived_from": "H2O2", "derivation": "D0(H2O2) - 2 E(H-O)", "status": "derived"},
+    {"a": "Cl", "b": "O", "order": 1, "value_kJ": 196.3, "derived_from": "HOCl", "derivation": "D0(HOCl) - E(H-O)", "status": "derived"},
+    {"a": "C", "b": "F", "order": 1, "value_kJ": 486.9, "derived_from": "CF4", "derivation": "D0(CF4)/4", "status": "derived"},
+    {"a": "C", "b": "Cl", "order": 1, "value_kJ": 320.8, "derived_from": "CCl4", "derivation": "D0(CCl4)/4", "status": "derived"},
+    {"a": "Br", "b": "C", "order": 1, "value_kJ": 268.1, "derived_from": "CH3Br", "derivation": "D0(CH3Br) - 3 E(C-H)", "status": "derived"},
+    {"a": "C", "b": "I", "order": 1, "value_kJ": 211.7, "derived_from": "CH3I", "derivation": "D0(CH3I) - 3 E(C-H)", "status": "derived"},
+    {"a": "C", "b": "N", "order": 3, "value_kJ": 854.1, "derived_from": "HCN", "derivation": "D0(HCN) - E(C-H)", "status": "derived"},
+    {"a": "C", "b": "S", "order": 2, "value_kJ": 572.6, "derived_from": "CS2", "derivation": "D0(CS2)/2", "status": "derived"},
+    {"a": "F", "b": "Si", "order": 1, "value_kJ": 591.3, "derived_from": "SiF4", "derivation": "D0(SiF4)/4", "status": "derived"},
+    {"a": "Cl", "b": "Si", "order": 1, "value_kJ": 396.1, "derived_from": "SiCl4", "derivation": "D0(SiCl4)/4", "status": "derived"},
+    {"a": "B", "b": "F", "order": 1, "value_kJ": 645.2, "derived_from": "BF3", "derivation": "D0(BF3)/3", "status": "derived"},
+    {"a": "B", "b": "Cl", "order": 1, "value_kJ": 444.3, "derived_from": "BCl3", "derivation": "D0(BCl3)/3", "status": "derived"},
+    {"a": "Al", "b": "F", "order": 1, "value_kJ": 588.3, "derived_from": "AlF3", "derivation": "D0(AlF3)/3", "status": "derived"},
+    {"a": "Al", "b": "Cl", "order": 1, "value_kJ": 423.1, "derived_from": "AlCl3", "derivation": "D0(AlCl3)/3", "status": "derived"},
+    {"a": "Be", "b": "F", "order": 1, "value_kJ": 635.5, "derived_from": "BeF2", "derivation": "D0(BeF2)/2", "status": "derived"},
+    {"a": "F", "b": "Mg", "order": 1, "value_kJ": 517.4, "derived_from": "MgF2", "derivation": "D0(MgF2)/2", "note": "Largely ionic; counted as two single bonds.", "status": "derived"},
+    {"a": "F", "b": "N", "order": 1, "value_kJ": 276.2, "derived_from": "NF3", "derivation": "D0(NF3)/3", "status": "derived"},
+    {"a": "F", "b": "O", "order": 1, "value_kJ": 187.3, "derived_from": "OF2", "derivation": "D0(OF2)/2", "status": "derived"},
+    {"a": "Cl", "b": "F", "order": 1, "value_kJ": 252.5, "derived_from": "ClF", "derivation": "D0(ClF)", "status": "derived"},
+    {"a": "F", "b": "P", "order": 1, "value_kJ": 499.7, "derived_from": "PF3", "derivation": "D0(PF3)/3", "status": "derived"},
+    {"a": "Cl", "b": "P", "order": 1, "value_kJ": 320.3, "derived_from": "PCl3", "derivation": "D0(PCl3)/3", "status": "derived"},
+    {"a": "F", "b": "S", "order": 1, "value_kJ": 324.0, "derived_from": "SF6", "derivation": "D0(SF6)/6", "note": "Hypervalent; the average over six S-F bonds.", "status": "derived"},
+    {"a": "Cl", "b": "S", "order": 1, "value_kJ": 265.3, "derived_from": "SCl2", "derivation": "D0(SCl2)/2", "status": "derived"},
+    {"a": "O", "b": "S", "order": 2, "value_kJ": 531.4, "derived_from": "SO2", "derivation": "D0(SO2)/2", "note": "Counted with two S=O double bonds (expanded-octet Lewis structure).", "status": "derived"},
+    {"a": "S", "b": "S", "order": 2, "value_kJ": 421.6, "derived_from": "S2", "derivation": "D0(S2)", "note": "Ground state is a triplet, like O2; counted as a double bond.", "status": "derived"},
+    {"a": "P", "b": "P", "order": 3, "value_kJ": 485.5, "derived_from": "P2", "derivation": "D0(P2)", "status": "derived"},
+    {"a": "Cl", "b": "Ge", "order": 1, "value_kJ": 335.4, "derived_from": "GeCl4", "derivation": "D0(GeCl4)/4", "status": "derived"},
+    {"a": "Cl", "b": "Sn", "order": 1, "value_kJ": 314.0, "derived_from": "SnCl4", "derivation": "D0(SnCl4)/4", "status": "derived"},
+    {"a": "H", "b": "Li", "order": 1, "value_kJ": 234.3, "derived_from": "LiH", "derivation": "D0(LiH)", "note": "Largely ionic; counted as a single bond.", "status": "derived"},
+    {"a": "H", "b": "Na", "order": 1, "value_kJ": 181.0, "derived_from": "NaH", "derivation": "D0(NaH)", "note": "Largely ionic; counted as a single bond.", "status": "derived"},
+    {"a": "H", "b": "K", "order": 1, "value_kJ": 178.0, "derived_from": "KH", "derivation": "D0(KH)", "note": "Largely ionic; counted as a single bond.", "status": "derived"},
+    {"a": "F", "b": "Li", "order": 1, "value_kJ": 575.7, "derived_from": "LiF", "derivation": "D0(LiF)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "Cl", "b": "Li", "order": 1, "value_kJ": 471.0, "derived_from": "LiCl", "derivation": "D0(LiCl)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "F", "b": "Na", "order": 1, "value_kJ": 478.5, "derived_from": "NaF", "derivation": "D0(NaF)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "Cl", "b": "Na", "order": 1, "value_kJ": 407.5, "derived_from": "NaCl", "derivation": "D0(NaCl)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "Br", "b": "Na", "order": 1, "value_kJ": 362.7, "derived_from": "NaBr", "derivation": "D0(NaBr)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "I", "b": "Na", "order": 1, "value_kJ": 302.5, "derived_from": "NaI", "derivation": "D0(NaI)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "F", "b": "K", "order": 1, "value_kJ": 493.6, "derived_from": "KF", "derivation": "D0(KF)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "Cl", "b": "K", "order": 1, "value_kJ": 422.3, "derived_from": "KCl", "derivation": "D0(KCl)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "Br", "b": "K", "order": 1, "value_kJ": 377.8, "derived_from": "KBr", "derivation": "D0(KBr)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"},
+    {"a": "I", "b": "K", "order": 1, "value_kJ": 322.1, "derived_from": "KI", "derivation": "D0(KI)", "note": "Gas-phase diatomic; largely ionic, counted as a single bond.", "status": "derived"}
+  ],
+  "electron_affinities": [
+    {"symbol": "H", "Z": 1, "value_eV": 0.7542, "atom_nasa_name": "H", "anion_nasa_name": "H-", "status": "derived"},
+    {"symbol": "Li", "Z": 3, "value_eV": 0.618, "atom_nasa_name": "Li", "anion_nasa_name": "Li-", "status": "derived"},
+    {"symbol": "B", "Z": 5, "value_eV": 0.277, "atom_nasa_name": "B", "anion_nasa_name": "B-", "status": "derived"},
+    {"symbol": "C", "Z": 6, "value_eV": 1.2629, "atom_nasa_name": "C", "anion_nasa_name": "C-", "status": "derived"},
+    {"symbol": "N", "Z": 7, "value_eV": -0.07, "atom_nasa_name": "N", "anion_nasa_name": "N-", "status": "derived"},
+    {"symbol": "O", "Z": 8, "value_eV": 1.4611, "atom_nasa_name": "O", "anion_nasa_name": "O-", "status": "derived"},
+    {"symbol": "F", "Z": 9, "value_eV": 3.399, "atom_nasa_name": "F", "anion_nasa_name": "F-", "status": "derived"},
+    {"symbol": "Na", "Z": 11, "value_eV": 0.5477, "atom_nasa_name": "Na", "anion_nasa_name": "Na-", "status": "derived"},
+    {"symbol": "Al", "Z": 13, "value_eV": 0.441, "atom_nasa_name": "AL", "anion_nasa_name": "AL-", "status": "derived"},
+    {"symbol": "Si", "Z": 14, "value_eV": 1.385, "atom_nasa_name": "Si", "anion_nasa_name": "Si-", "status": "derived"},
+    {"symbol": "P", "Z": 15, "value_eV": 0.7465, "atom_nasa_name": "P", "anion_nasa_name": "P-", "status": "derived"},
+    {"symbol": "S", "Z": 16, "value_eV": 2.0771, "atom_nasa_name": "S", "anion_nasa_name": "S-", "status": "derived"},
+    {"symbol": "Cl", "Z": 17, "value_eV": 3.617, "atom_nasa_name": "CL", "anion_nasa_name": "CL-", "status": "derived"},
+    {"symbol": "K", "Z": 19, "value_eV": 0.5015, "atom_nasa_name": "K", "anion_nasa_name": "K-", "status": "derived"},
+    {"symbol": "Sc", "Z": 21, "value_eV": 0.188, "atom_nasa_name": "Sc", "anion_nasa_name": "Sc-", "status": "derived"},
+    {"symbol": "Ti", "Z": 22, "value_eV": 0.079, "atom_nasa_name": "Ti", "anion_nasa_name": "Ti-", "status": "derived"},
+    {"symbol": "V", "Z": 23, "value_eV": 0.525, "atom_nasa_name": "V", "anion_nasa_name": "V-", "status": "derived"},
+    {"symbol": "Cr", "Z": 24, "value_eV": 0.666, "atom_nasa_name": "Cr", "anion_nasa_name": "Cr-", "status": "derived"},
+    {"symbol": "Fe", "Z": 26, "value_eV": 0.163, "atom_nasa_name": "Fe", "anion_nasa_name": "Fe-", "status": "derived"},
+    {"symbol": "Co", "Z": 27, "value_eV": 0.661, "atom_nasa_name": "Co", "anion_nasa_name": "Co-", "status": "derived"},
+    {"symbol": "Ni", "Z": 28, "value_eV": 1.156, "atom_nasa_name": "Ni", "anion_nasa_name": "Ni-", "status": "derived"},
+    {"symbol": "Cu", "Z": 29, "value_eV": 1.228, "atom_nasa_name": "Cu", "anion_nasa_name": "Cu-", "status": "derived"},
+    {"symbol": "Ge", "Z": 32, "value_eV": 1.2, "atom_nasa_name": "Ge", "anion_nasa_name": "Ge-", "status": "derived"},
+    {"symbol": "Br", "Z": 35, "value_eV": 3.365, "atom_nasa_name": "Br", "anion_nasa_name": "Br-", "status": "derived"},
+    {"symbol": "Rb", "Z": 37, "value_eV": 0.4859, "atom_nasa_name": "Rb", "anion_nasa_name": "Rb-", "status": "derived"},
+    {"symbol": "Zr", "Z": 40, "value_eV": 0.426, "atom_nasa_name": "Zr", "anion_nasa_name": "Zr-", "status": "derived"},
+    {"symbol": "Nb", "Z": 41, "value_eV": 0.893, "atom_nasa_name": "Nb", "anion_nasa_name": "Nb-", "status": "derived"},
+    {"symbol": "Mo", "Z": 42, "value_eV": 0.746, "atom_nasa_name": "Mo", "anion_nasa_name": "Mo-", "status": "derived"},
+    {"symbol": "Ag", "Z": 47, "value_eV": 1.302, "atom_nasa_name": "Ag", "anion_nasa_name": "Ag-", "status": "derived"},
+    {"symbol": "Sn", "Z": 50, "value_eV": 1.2, "atom_nasa_name": "Sn", "anion_nasa_name": "Sn-", "status": "derived"},
+    {"symbol": "I", "Z": 53, "value_eV": 3.0591, "atom_nasa_name": "I", "anion_nasa_name": "I-", "status": "derived"},
+    {"symbol": "Cs", "Z": 55, "value_eV": 0.4716, "atom_nasa_name": "Cs", "anion_nasa_name": "Cs-", "status": "derived"},
+    {"symbol": "Ta", "Z": 73, "value_eV": 0.322, "atom_nasa_name": "Ta", "anion_nasa_name": "Ta-", "status": "derived"},
+    {"symbol": "W", "Z": 74, "value_eV": 0.815, "atom_nasa_name": "W", "anion_nasa_name": "W-", "status": "derived"},
+    {"symbol": "Pb", "Z": 82, "value_eV": 0.364, "atom_nasa_name": "Pb", "anion_nasa_name": "Pb-", "status": "derived"}
+  ],
+  "skipped": [
+    {"molecule": "CH3NH2", "nasa_name": "CH3NH2", "bond": "C-N", "reason": "species not in the NASA Glenn file"},
+    {"anion": "D-", "reason": "not an element of the periodic table (isotope symbol)"}
+  ],
+  "provenance": {
+    "generated_by": "quantumblocks-data 0.1.0",
+    "sources": ["nasa-glenn-thermo", "average-bond-energies"]
+  }
+}

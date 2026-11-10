@@ -881,6 +881,7 @@
   "energies": {
     "ionization_eV": []
   },
+  "covalent_radius_pm": {"single": 143.0, "source": "pyykko-radii"},
   "isotopes": {
     "source": "nubase2020",
     "mass_source": "ame2020",
@@ -1018,6 +1019,6 @@
   },
   "provenance": {
     "generated_by": "quantumblocks-data 0.1.0",
-    "sources": ["ciaaw", "element-names-ja", "madelung-rule", "nubase2020", "ame2020"]
+    "sources": ["ciaaw", "element-names-ja", "madelung-rule", "nubase2020", "ame2020", "pyykko-radii"]
   }
 }

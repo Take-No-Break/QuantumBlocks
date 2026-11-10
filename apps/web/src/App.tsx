@@ -5,12 +5,16 @@ import { GlyphView } from "./components/GlyphView.js";
 import { InfoPanel } from "./components/InfoPanel.js";
 import { OrbitalPanel, type ViewSettings } from "./components/OrbitalPanel.js";
 import { PeriodicTable } from "./components/PeriodicTable.js";
+import { useBuilder } from "./builder/useBuilder.js";
 import { loadElement } from "./data.js";
 
 const DEFAULT_Z = 8;
 
 // three.js is large; load the 3D viewer as its own chunk so the table and data appear first.
 const OrbitalViewer = lazy(() => import("./components/OrbitalViewer.js").then((m) => ({ default: m.OrbitalViewer })));
+const Builder = lazy(() => import("./components/builder/Builder.js"));
+
+type Mode = "element" | "builder";
 
 /**
  * Orbitals shown when an element is opened: the open (partly filled) subshells, or the outermost
@@ -31,6 +35,8 @@ export function App() {
   const [error, setError] = useState<string | undefined>();
   const [visible, setVisible] = useState<ReadonlySet<string>>(new Set());
   const [settings, setSettings] = useState<ViewSettings>({ view: "split", glyphMode: "valence", sizeMode: "schematic", fraction: 0.9 });
+  const [mode, setMode] = useState<Mode>("element");
+  const [builder, act] = useBuilder();
 
   useEffect(() => {
     let current = true;
@@ -57,16 +63,20 @@ export function App() {
           {t("app.title")} <span className="subtitle">{t("app.subtitle")}</span>
         </h1>
         <nav aria-label={t("mode.label")}>
-          <button type="button" aria-pressed="true">
+          <button type="button" aria-pressed={mode === "element"} onClick={() => setMode("element")}>
             {t("mode.element")}
           </button>
-          <button type="button" aria-pressed="false" disabled title={t("mode.builderLater")}>
+          <button type="button" aria-pressed={mode === "builder"} onClick={() => setMode("builder")}>
             {t("mode.builder")}
           </button>
         </nav>
       </header>
 
-      {element ? (
+      {mode === "builder" ? (
+        <Suspense fallback={<main className="viewport loading">{t("viewer.loading3d")}</main>}>
+          <Builder state={builder} act={act} />
+        </Suspense>
+      ) : element ? (
         <>
           <OrbitalPanel element={element} settings={settings} onSettings={setSettings} visible={visible} onVisible={setVisible} />
           <main className={`viewport view-${settings.view}`} aria-label={t("panel.viewport")}>
@@ -88,7 +98,11 @@ export function App() {
         </main>
       )}
 
-      <PeriodicTable selectedZ={z} onSelect={setZ} />
+      <PeriodicTable
+        selectedZ={z}
+        mode={mode}
+        onSelect={(selected) => (mode === "builder" ? act({ type: "add-atom", Z: selected }) : setZ(selected))}
+      />
     </div>
   );
 }

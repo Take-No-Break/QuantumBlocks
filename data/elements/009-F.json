@@ -122,8 +122,10 @@
       {"stage": 8, "ion_charge": 7, "value": 953.8983, "uncertainty": 0.0003, "status": "theoretical", "nist_references": "L21139"},
       {"stage": 9, "ion_charge": 8, "value": 1103.1175302, "uncertainty": 1.9e-06, "status": "theoretical", "nist_references": "L19200"}
     ],
-    "ionization_source": "nist-asd"
+    "ionization_source": "nist-asd",
+    "electron_affinity_eV": {"value": 3.399, "status": "derived", "method": "nasa-glenn-thermo"}
   },
+  "covalent_radius_pm": {"single": 64.0, "double": 59.0, "triple": 53.0, "source": "pyykko-radii"},
   "isotopes": {
     "source": "nubase2020",
     "mass_source": "ame2020",
@@ -462,6 +464,6 @@
   },
   "provenance": {
     "generated_by": "quantumblocks-data 0.1.0",
-    "sources": ["ciaaw", "element-names-ja", "nist-asd", "nubase2020", "ame2020", "nist-asd"]
+    "sources": ["ciaaw", "element-names-ja", "nist-asd", "nubase2020", "ame2020", "nasa-glenn-thermo", "pyykko-radii"]
   }
 }

@@ -35,6 +35,8 @@ export function loadElement(z: number): Promise<ElementRecord> {
     if (!loader) return Promise.reject(new Error(`No data file for Z = ${z}`));
     pending = loader();
     cache.set(z, pending);
+    // A failed load (network, redeployed chunk) must not stay cached, so a later call can retry.
+    pending.catch(() => cache.delete(z));
   }
   return pending;
 }

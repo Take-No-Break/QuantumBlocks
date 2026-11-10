@@ -77,3 +77,21 @@ Phase 1 builds the 118-element dataset (SPEC §7, §10). Several choices are con
 - Clementi–Raimondi Z_eff.
 - Japanese names have not yet been checked against the Chemical Society of Japan list.
 - No independent (GPT) review yet.
+
+## Phase 3 additions (2026-11-07)
+
+**New sources.**
+- NASA Glenn thermodynamic database (`data/thermo.inp` of NASA CEA v3.3.4, Apache-2.0), with its LICENSE and NOTICE pinned next to it.
+- Pyykkö covalent radii from the mendeleev database (v1.3.0, MIT). Only the three Pyykkö columns are read. Radii are rounded to 0.1 pm to remove floating-point artefacts.
+
+**Excluded records.** NASA Glenn records whose reference code names the TRC (`n`) or Barin (`bar`) compilations are never used. Records with other codes are used even when their comment cites TRC for a single value. This is an open point for the owner (THIRD_PARTY.md §5).
+
+**0 K energies.**
+- DfH(0 K) = DfH(298.15 K) − [H298−H0](species) + Σ nu_el [H298−H0](reference state of el). In element-balanced differences the real-element terms cancel. The electron follows the thermal-electron convention: its reference state is the electron gas, so ions carry nu_E · [H298−H0](e⁻) explicitly. Check: IE(Na) and IE(K) reproduce NIST ASD within 0.2 kJ/mol.
+- Electron affinity = DfH(0 K)(X) − DfH(0 K)(X⁻), with 1 eV = 96.485332123310 kJ/mol (e·N_A). It is derived for every element whose gas atom and anion are both in the file (35 elements). N gives a small negative value (unbound anion), kept as tabulated.
+- New status `derived`: computed by this pipeline from source values.
+
+**Average bond energies.**
+- Derived in a fixed order from a declarative list of reference molecules. Each molecule adds exactly one bond type; the rest of its Lewis structure must already be known. Values are rounded to 0.1 kJ/mol, and later derivations use the rounded values, so every value can be recomputed from `data/thermochemistry.json`.
+- These are averages: a specific bond can differ by tens of kJ/mol. Radicals, hypervalent molecules and triplet diatomics (NO, SO2, SF6, O2, S2) and largely ionic molecules are counted with the Lewis structure stated in the bond's `note`.
+- No C−N single-bond value: CH3NH2 is not in the NASA file.

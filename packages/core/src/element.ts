@@ -1,4 +1,5 @@
-// TypeScript view of schemas/element.schema.json and schemas/element-index.schema.json.
+// TypeScript view of schemas/element.schema.json, schemas/element-index.schema.json and
+// schemas/thermochemistry.schema.json.
 // Generated data lives in data/; data/manifest.json explains sources, status values and conventions.
 
 export type SourceId =
@@ -7,9 +8,12 @@ export type SourceId =
   | "ame2020"
   | "ciaaw"
   | "element-names-ja"
+  | "nasa-glenn-thermo"
+  | "pyykko-radii"
   | "slater-1930"
   | "madelung-rule"
-  | "hund-rule";
+  | "hund-rule"
+  | "average-bond-energies";
 
 export type Block = "s" | "p" | "d" | "f";
 
@@ -128,6 +132,21 @@ export interface IonizationEnergy {
   readonly nist_references?: string;
 }
 
+/** Derived by the pipeline from NASA Glenn data (data/thermochemistry.json); negative = unbound anion. */
+export interface ElectronAffinity {
+  readonly value: number;
+  readonly status: "derived";
+  readonly method: SourceId;
+}
+
+/** Pyykkö covalent radii in pm; double and triple are absent where the source gives none. */
+export interface CovalentRadii {
+  readonly single: number;
+  readonly double?: number;
+  readonly triple?: number;
+  readonly source: SourceId;
+}
+
 export interface MeasuredValue {
   readonly value: number;
   readonly uncertainty?: number;
@@ -218,7 +237,9 @@ export interface ElementRecord {
   readonly energies: {
     readonly ionization_eV: readonly IonizationEnergy[];
     readonly ionization_source?: SourceId;
+    readonly electron_affinity_eV?: ElectronAffinity;
   };
+  readonly covalent_radius_pm: CovalentRadii;
   readonly isotopes: {
     readonly source: SourceId;
     readonly mass_source: SourceId;
@@ -247,4 +268,87 @@ export interface ElementIndexEntry {
 export interface ElementIndex {
   readonly schema: "quantumblocks/element-index/1";
   readonly elements: readonly ElementIndexEntry[];
+}
+
+// data/thermochemistry.json (schemas/thermochemistry.schema.json). Energies at 0 K; see `convention`.
+
+export type ThermoBondOrder = 1 | 2 | 3;
+
+export interface ThermoSpecies {
+  readonly nasa_name: string;
+  /** Absent for the electron. */
+  readonly symbol?: string;
+  readonly Z?: number;
+  readonly charge: number;
+  readonly dfH298_kJ: number;
+  readonly h298_minus_h0_kJ: number;
+  readonly nasa_reference_code: string;
+  readonly nasa_comment?: string;
+}
+
+export interface LewisBond {
+  readonly a: string;
+  readonly b: string;
+  readonly order: ThermoBondOrder;
+  readonly count: number;
+}
+
+export interface ReferenceMolecule {
+  readonly id: string;
+  readonly nasa_name: string;
+  /** Hill order. */
+  readonly formula: string;
+  readonly elements: Readonly<Record<string, number>>;
+  readonly dfH298_kJ: number;
+  readonly h298_minus_h0_kJ: number;
+  readonly atomization_energy_0K_kJ: number;
+  readonly nasa_reference_code: string;
+  readonly nasa_comment?: string;
+  readonly bonds: readonly LewisBond[];
+}
+
+export interface AverageBondEnergy {
+  /** Element symbols, a <= b alphabetically. */
+  readonly a: string;
+  readonly b: string;
+  readonly order: ThermoBondOrder;
+  /** Average bond dissociation energy at 0 K, kJ/mol. */
+  readonly value_kJ: number;
+  /** `id` of the reference molecule. */
+  readonly derived_from: string;
+  readonly derivation: string;
+  readonly note?: string;
+  readonly status: "derived";
+}
+
+export interface DerivedElectronAffinity {
+  readonly symbol: string;
+  readonly Z: number;
+  readonly value_eV: number;
+  readonly atom_nasa_name: string;
+  readonly anion_nasa_name: string;
+  readonly status: "derived";
+}
+
+export interface SkippedDerivation {
+  readonly molecule?: string;
+  readonly nasa_name?: string;
+  readonly bond?: string;
+  readonly anion?: string;
+  readonly reason: string;
+}
+
+export interface ThermochemistryData {
+  readonly schema: "quantumblocks/thermochemistry/1";
+  readonly convention: string;
+  readonly ev_in_kJ_per_mol: number;
+  readonly species: readonly ThermoSpecies[];
+  readonly molecules: readonly ReferenceMolecule[];
+  readonly bond_energies: readonly AverageBondEnergy[];
+  readonly electron_affinities: readonly DerivedElectronAffinity[];
+  readonly skipped: readonly SkippedDerivation[];
+  readonly provenance: {
+    readonly generated_by: string;
+    readonly sources: readonly ("nasa-glenn-thermo" | "average-bond-energies")[];
+  };
 }

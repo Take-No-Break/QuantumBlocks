@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumblocks.local/schemas/thermochemistry.schema.json",
+  "title": "QuantumBlocks thermochemistry",
+  "description": "Energies at 0 K derived from the NASA Glenn thermodynamic database: atomization energies of reference molecules, average bond energies and electron affinities. `convention` states the definitions; data/manifest.json gives citations and status values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "convention", "ev_in_kJ_per_mol", "species", "molecules", "bond_energies", "electron_affinities", "skipped", "provenance"],
+  "properties": {
+    "schema": { "const": "quantumblocks/thermochemistry/1" },
+    "convention": { "type": "string" },
+    "ev_in_kJ_per_mol": { "const": 96.48533212331, "description": "e N_A, exact in the 2019 SI" },
+    "species": {
+      "type": "array",
+      "description": "Gas-phase atoms, anions and the electron used in the derivations, with their source values",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nasa_name", "charge", "dfH298_kJ", "h298_minus_h0_kJ", "nasa_reference_code"],
+        "properties": {
+          "nasa_name": { "type": "string" },
+          "symbol": { "$ref": "#/$defs/symbol", "description": "Absent for the electron" },
+          "Z": { "type": "integer", "minimum": 1, "maximum": 118 },
+          "charge": { "type": "integer" },
+          "dfH298_kJ": { "type": "number" },
+          "h298_minus_h0_kJ": { "type": "number", "exclusiveMinimum": 0 },
+          "nasa_reference_code": { "$ref": "#/$defs/referenceCode" },
+          "nasa_comment": { "type": "string" }
+        }
+      }
+    },
+    "molecules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nasa_name", "formula", "elements", "dfH298_kJ", "h298_minus_h0_kJ", "atomization_energy_0K_kJ", "nasa_reference_code", "bonds"],
+        "properties": {
+          "id": { "type": "string" },
+          "nasa_name": { "type": "string" },
+          "formula": { "type": "string", "description": "Hill order" },
+          "elements": {
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/symbol" },
+            "additionalProperties": { "type": "integer", "minimum": 1 }
+          },
+          "dfH298_kJ": { "type": "number", "description": "Enthalpy of formation at 298.15 K, kJ/mol (source value)" },
+          "h298_minus_h0_kJ": { "type": "number", "exclusiveMinimum": 0, "description": "H(298.15 K) - H(0 K), kJ/mol (source value)" },
+          "atomization_energy_0K_kJ": { "type": "number", "exclusiveMinimum": 0, "description": "D0: sum of DfH(0 K) of the gas atoms minus DfH(0 K) of the molecule" },
+          "nasa_reference_code": { "$ref": "#/$defs/referenceCode" },
+          "nasa_comment": { "type": "string", "description": "Data sources named in the NASA record" },
+          "bonds": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Lewis structure used to share D0 among bonds",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["a", "b", "order", "count"],
+              "properties": {
+                "a": { "$ref": "#/$defs/symbol" },
+                "b": { "$ref": "#/$defs/symbol" },
+                "order": { "$ref": "#/$defs/order" },
+                "count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bond_energies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["a", "b", "order", "value_kJ", "derived_from", "derivation", "status"],
+        "properties": {
+          "a": { "$ref": "#/$defs/symbol", "description": "a <= b alphabetically" },
+          "b": { "$ref": "#/$defs/symbol" },
+          "order": { "$ref": "#/$defs/order" },
+          "value_kJ": { "type": "number", "exclusiveMinimum": 0, "description": "Average bond dissociation energy at 0 K, kJ/mol, rounded to 0.1" },
+          "derived_from": { "type": "string", "description": "`id` of the molecule" },
+          "derivation": { "type": "string", "description": "e.g. \"D0(CH4)/4\" or \"D0(C2H4) - 4 E(C-H)\"" },
+          "note": { "type": "string" },
+          "status": { "const": "derived" }
+        }
+      }
+    },
+    "electron_affinities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "Z", "value_eV", "atom_nasa_name", "anion_nasa_name", "status"],
+        "properties": {
+          "symbol": { "$ref": "#/$defs/symbol" },
+          "Z": { "type": "integer", "minimum": 1, "maximum": 118 },
+          "value_eV": { "type": "number", "description": "DfH(0 K)(X) - DfH(0 K)(X-), rounded to 4 decimals; negative means the anion is unbound" },
+          "atom_nasa_name": { "type": "string" },
+          "anion_nasa_name": { "type": "string" },
+          "status": { "const": "derived" }
+        }
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "description": "Derivations that were left out, with the reason",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reason"],
+        "properties": {
+          "molecule": { "type": "string" },
+          "nasa_name": { "type": "string" },
+          "bond": { "type": "string" },
+          "anion": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_by", "sources"],
+      "properties": {
+        "generated_by": { "type": "string" },
+        "sources": { "type": "array", "items": { "enum": ["nasa-glenn-thermo", "average-bond-energies"] } }
+      }
+    }
+  },
+  "$defs": {
+    "symbol": { "type": "string", "pattern": "^[A-Z][a-z]?$" },
+    "order": { "enum": [1, 2, 3] },
+    "referenceCode": { "type": "string", "description": "NASA reference-date code; letters name the compilation (g Glenn, j JANAF, tpis Gurvich, coda CODATA, srd JPCRD)" }
+  }
+}
