@@ -47,9 +47,9 @@ export function sampleOrbital(spec: OrbitalSpec, size: number): OrbitalGrid {
 }
 
 /** Σ |ψ|² ΔV over the grid: the probability the grid holds (≈ 1 for a normalized orbital). */
-export function gridProbability(grid: OrbitalGrid): number {
+export function gridProbability(grid: { readonly values: ArrayLike<number>; readonly spacing: number }): number {
   let sum = 0;
-  for (const v of grid.values) sum += v * v;
+  for (let i = 0; i < grid.values.length; i++) sum += (grid.values[i] ?? 0) ** 2;
   return sum * grid.spacing ** 3;
 }
 
@@ -57,9 +57,9 @@ export function gridProbability(grid: OrbitalGrid): number {
  * The density c such that the grid points with |ψ|² ≥ c hold `fraction` of the grid probability.
  * Returns the matching ψ level a = √c.
  */
-export function isoLevel(grid: OrbitalGrid, fraction: number): number {
+export function isoLevel(grid: { readonly values: ArrayLike<number> }, fraction: number): number {
   if (!(fraction > 0 && fraction < 1)) throw new RangeError(`fraction must be in (0, 1), got ${fraction}`);
-  const densities = Float64Array.from(grid.values, (v) => v * v).sort();
+  const densities = Float64Array.from(grid.values as ArrayLike<number>, (v) => v * v).sort();
   let total = 0;
   for (const d of densities) total += d;
   let accumulated = 0;
@@ -122,10 +122,22 @@ class MeshBuilder {
 }
 
 /**
+ * A scalar field sampled on a cubic grid with an arbitrary origin, for example a molecular orbital
+ * evaluated by the compute service (ADR 0007). Value (i, j, k) is stored at i + size·(j + size·k)
+ * (x fastest) and sits at origin + spacing·(i, j, k).
+ */
+export interface ScalarGrid {
+  readonly size: number;
+  readonly spacing: number;
+  readonly origin: readonly [number, number, number];
+  readonly values: ArrayLike<number>;
+}
+
+/**
  * Meshes the surface f = level, where f = sign·ψ, with the inside being f > level.
  */
-function meshLevel(grid: OrbitalGrid, sign: 1 | -1, level: number): SurfaceMesh {
-  const { size, extent, spacing, values } = grid;
+function meshLevel(grid: ScalarGrid, sign: 1 | -1, level: number): SurfaceMesh {
+  const { size, spacing, values, origin } = grid;
   const at = (i: number, j: number, k: number) => sign * (values[i + size * (j + size * k)] ?? 0);
   const gradient = (i: number, j: number, k: number): number[] => {
     const d = (lo: number, hi: number, span: number) => (hi - lo) / (span * spacing);
@@ -163,7 +175,7 @@ function meshLevel(grid: OrbitalGrid, sign: 1 | -1, level: number): SurfaceMesh 
             const t = va / (va - vb);
             const ia = cornerIndex[a]!;
             const ib = cornerIndex[b]!;
-            const point = [0, 1, 2].map((axis) => -extent + spacing * (ia[axis]! + t * (ib[axis]! - ia[axis]!)));
+            const point = [0, 1, 2].map((axis) => origin[axis]! + spacing * (ia[axis]! + t * (ib[axis]! - ia[axis]!)));
             const ga = gradient(...ia);
             const gb = gradient(...ib);
             const g = [0, 1, 2].map((axis) => ga[axis]! + t * (gb[axis]! - ga[axis]!));
@@ -193,11 +205,54 @@ function meshLevel(grid: OrbitalGrid, sign: 1 | -1, level: number): SurfaceMesh 
 export function orbitalMesh(spec: OrbitalSpec, options: { size?: number; fraction?: number } = {}): OrbitalMesh {
   const grid = sampleOrbital(spec, options.size ?? 56);
   const level = isoLevel(grid, options.fraction ?? 0.9);
+  const scalar: ScalarGrid = { ...grid, origin: [-grid.extent, -grid.extent, -grid.extent] };
   return {
-    positive: meshLevel(grid, 1, level),
-    negative: meshLevel(grid, -1, level),
+    positive: meshLevel(scalar, 1, level),
+    negative: meshLevel(scalar, -1, level),
     level,
     extent: grid.extent,
     gridProbability: gridProbability(grid),
   };
+}
+
+export interface GridMesh {
+  readonly positive: SurfaceMesh;
+  readonly negative: SurfaceMesh;
+  /** |ψ| level of the surfaces, in the grid's units. */
+  readonly level: number;
+  /** Σ ψ² ΔV over the grid; for a normalized orbital, the share of the probability the grid holds. */
+  readonly gridProbability: number;
+  /** Axis-aligned bounds of both surfaces in the grid's coordinates; undefined when nothing was meshed. */
+  readonly bounds: { readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number] } | undefined;
+}
+
+/**
+ * Meshes ψ = ±level of an arbitrary grid (marching tetrahedra, as for Tier A).
+ *
+ * The level is either given directly (`level`, a fixed |ψ|) or chosen like Tier A so that the
+ * grid points with |ψ|² ≥ level² carry `fraction` of Σ ψ² on the grid (default 90 %).
+ */
+export function gridMesh(grid: ScalarGrid, options: { fraction?: number; level?: number } = {}): GridMesh {
+  const { size, spacing, values } = grid;
+  if (!Number.isInteger(size) || size < 2) throw new RangeError(`Grid size must be an integer ≥ 2, got ${size}`);
+  if (values.length !== size ** 3) throw new RangeError(`Grid holds ${values.length} values, expected ${size ** 3}`);
+  if (!(spacing > 0)) throw new RangeError(`Grid spacing must be positive, got ${spacing}`);
+  const level = options.level ?? isoLevel(grid, options.fraction ?? 0.9);
+  if (!(level > 0)) throw new RangeError(`Isosurface level must be positive, got ${level}`);
+  const positive = meshLevel(grid, 1, level);
+  const negative = meshLevel(grid, -1, level);
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (const surface of [positive, negative]) {
+    const p = surface.positions;
+    for (let i = 0; i < p.length; i++) {
+      const axis = i % 3;
+      const v = p[i]!;
+      if (v < min[axis]!) min[axis] = v;
+      if (v > max[axis]!) max[axis] = v;
+    }
+  }
+  const bounds: GridMesh["bounds"] =
+    positive.positions.length + negative.positions.length > 0 ? { min: [min[0]!, min[1]!, min[2]!], max: [max[0]!, max[1]!, max[2]!] } : undefined;
+  return { positive, negative, level, gridProbability: gridProbability(grid), bounds };
 }

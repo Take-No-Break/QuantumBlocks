@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { formatOrbitalLabel, spinArrow } from "../format.js";
 import type { SizeMode } from "./OrbitalViewer.js";
+import { TierBToggle, type TierBControls } from "./compute/TierBToggle.js";
 
 export type ViewMode = "orbitals" | "glyph" | "split";
 
@@ -61,6 +62,8 @@ export function OrbitalPanel(props: {
   onSettings: (settings: ViewSettings) => void;
   visible: ReadonlySet<string>;
   onVisible: (visible: ReadonlySet<string>) => void;
+  /** Tier A / Tier B switch (shown when the compute service is reachable or being checked). */
+  tierB?: TierBControls;
 }) {
   const { t } = useTranslation();
   const { element, settings, visible } = props;
@@ -80,6 +83,7 @@ export function OrbitalPanel(props: {
 
   return (
     <aside className="panel left" aria-label={t("panel.orbitals")}>
+      {props.tierB && <TierBToggle {...props.tierB} />}
       <h2>{t("panel.view")}</h2>
       <Choice
         legend={t("view.display")}

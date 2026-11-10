@@ -7,9 +7,9 @@ A browser-based quantum-chemistry calculator for exploring atoms and molecules:
 - **Molecule building blocks.** Combine atoms — including unstable combinations — and see where energy goes in, where it is released, and which electrons are left over.
 - **AI-readable exports.** JSON, glTF, Gaussian cube, SVG and machine-readable formulas, plus an MCP server, so other AI systems can load the same models.
 
-Status: **Phase 3 (molecule builder).** Element mode shows the periodic table, Tier A 3D orbitals, the glyph in both modes and the full element data with sources. Builder mode combines atoms into molecules with Lewis electron accounting (lone pairs, radicals, empty slots, formal charges), VSEPR shapes in 3D and an approximate energy ledger. The UI is in Japanese. The datasets are in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/).
+Status: **Phase 4 (compute service).** Element mode shows the periodic table, Tier A 3D orbitals (and Tier B orbitals computed by the service), the glyph in both modes and the full element data with sources. Builder mode combines atoms into molecules with Lewis electron accounting, VSEPR shapes and an approximate energy ledger, and can send a molecule to the local compute service ([services/compute/](services/compute/), PySCF): geometry optimization, molecular orbitals with an energy-level diagram, vibrational frequencies, a computed energy ledger and a stability report. The UI is in Japanese. The datasets are in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/).
 
-Run it locally: `npm install`, then `npm run dev` and open http://localhost:5173.
+Run it locally: `npm install`, then `npm run dev` and open http://localhost:5173. For the computed features, also start the compute service (setup in [services/compute/README.md](services/compute/README.md)): `python -m quantumblocks_compute serve` in `services/compute`.
 
 | Document | Content |
 |---|---|

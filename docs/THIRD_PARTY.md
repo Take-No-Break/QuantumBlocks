@@ -35,11 +35,33 @@ Software licenses were read from each project's own license file through the Git
 | `license-checker` | npm | license-checker |
 | `pyscf` | PyPI | PySCF |
 | `tblite` | PyPI | tblite |
+| `pyberny` | PyPI | pyberny |
+| `fastapi` | PyPI | FastAPI |
+| `starlette` | PyPI | Starlette |
+| `pydantic`, `pydantic-core` | PyPI | Pydantic |
+| `uvicorn` | PyPI | Uvicorn |
+| `psutil` | PyPI | psutil |
+| `httpx2` | PyPI | httpx2 (dev: FastAPI / Starlette test client) |
 | `pytest` | PyPI | pytest |
 | `pip-licenses` | PyPI | pip-licenses |
-| `setuptools` | PyPI | setuptools (build backend, MIT) |
+| `setuptools` | PyPI | setuptools (build backend, and a runtime dependency of PySCF; MIT) |
 
 Notable transitive dependencies: `lightningcss` (MPL-2.0, pulled in by Vite; used unmodified), `spdx-*` data packages (CC0-1.0 / CC-BY-3.0, pulled in by license-checker), `h5py` (BSD-3-Clause, pulled in by PySCF).
+
+Compute service transitive dependencies are pinned in `services/compute/constraints.txt` (every version released on or before 2026-10-27, dates read from PyPI on 2026-11-10). Notable ones, licenses read through the GitHub API or PyPI metadata on 2026-11-10:
+
+| Package | Version | Pulled in by | License |
+|---|---|---|---|
+| `molsym` | 1.3.0 | pyberny | MIT (github.com/NASymmetry/MolSym/blob/main/LICENSE.txt) |
+| `opentelemetry-api` | 1.45.1 | FastAPI (required dependency) | Apache-2.0 (github.com/open-telemetry/opentelemetry-python/blob/main/LICENSE) |
+| `truststore` | 0.10.5 | httpx2 / httpcore2 (dev only) | MIT (github.com/sethmlarson/truststore/blob/main/LICENSE) |
+| `httpcore2` | 2.16.0 | httpx2 (dev only) | BSD-3-Clause (PyPI license expression; same repository as httpx2) |
+| `setuptools` | 84.2.1 | PySCF (declared runtime dependency) | MIT (PyPI license expression) |
+| `scipy`, `h5py`, `numpy` | 1.18.1, 3.16.0, 2.5.4 | PySCF | BSD-3-Clause (see the rows below) |
+| `anyio`, `click`, `h11`, `idna`, `annotated-doc`, `annotated-types`, `typing-extensions`, `typing-inspection` | see constraints.txt | Starlette, Uvicorn, Pydantic, FastAPI | MIT / BSD-3-Clause / PSF-2.0 (PyPI license expressions; h11 is MIT per its repository) |
+| `cffi`, `pycparser` | 2.1.1, 3.12 | tblite (Linux xtb extra only) | MIT-0, BSD-3-Clause (PyPI license expressions) |
+
+The CI license audit (`pip-licenses`, GPL / AGPL fail list) covers all of them on Linux and Windows.
 
 ---
 
@@ -68,14 +90,18 @@ Notable transitive dependencies: `lightningcss` (MPL-2.0, pulled in by Vite; use
 | Name | Purpose | License | Source of license | Status |
 |---|---|---|---|---|
 | Python | Language | PSF License | python.org | verified (well-known; not re-read) |
-| PySCF | Hartree–Fock / DFT / X2C quantum chemistry | Apache-2.0 | github.com/pyscf/pyscf/blob/master/LICENSE | verified |
+| PySCF | Hartree–Fock / DFT / X2C quantum chemistry | Apache-2.0 | github.com/pyscf/pyscf/blob/master/LICENSE | in use (2.15.0). **Exception to the two-week rule:** released 2026-11-05, the first release with a Windows wheel, which ADR 0002 depends on (ADR 0007). `pyscf[geomopt]` is **not** used, because it pulls in geomeTRIC (on hold, section 4); pyberny is a direct dependency instead |
 | tblite | GFN2-xTB semi-empirical method | LGPL-3.0 | github.com/tblite/tblite/blob/main/COPYING | verified |
-| pyberny | Geometry optimization | MPL-2.0 | github.com/pyberny/pyberny/blob/master/LICENSE | verified |
+| pyberny | Geometry optimization | MPL-2.0 (file-level copyleft; used unmodified) | github.com/pyberny/pyberny/blob/master/LICENSE | in use (0.7.0), re-read 2026-11-10 |
 | RDKit | Molecule handling, SDF/XYZ I/O | BSD-3-Clause | github.com/rdkit/rdkit/blob/master/license.txt | verified |
 | NumPy | Numerics | BSD-3-Clause (plus bundled 0BSD, MIT, Zlib, CC0-1.0 parts) | github.com/numpy/numpy/blob/main/LICENSE.txt; PyPI license expression | verified |
 | SciPy | Numerics | BSD-3-Clause | github.com/scipy/scipy/blob/main/LICENSE.txt | verified |
-| FastAPI | HTTP API | MIT | github.com/fastapi/fastapi/blob/master/LICENSE | verified |
-| Uvicorn | ASGI server | BSD-3-Clause | github.com/Kludex/uvicorn/blob/main/LICENSE.md | verified |
+| FastAPI | HTTP API | MIT | github.com/fastapi/fastapi/blob/master/LICENSE | in use (0.162.0), re-read 2026-11-10 |
+| Starlette | Web layer under FastAPI | BSD-3-Clause | github.com/Kludex/starlette/blob/main/LICENSE.md | in use (1.10.0), read 2026-11-10 |
+| Pydantic, pydantic-core | Request and response models | MIT | github.com/pydantic/pydantic/blob/main/LICENSE; github.com/pydantic/pydantic-core/blob/main/LICENSE | in use (2.14.1 / 2.50.1), read 2026-11-10 |
+| Uvicorn | ASGI server | BSD-3-Clause | github.com/Kludex/uvicorn/blob/main/LICENSE.md | in use (0.54.0), re-read 2026-11-10 |
+| psutil | Physical core count for worker threads and job concurrency (ADR 0007); also a PySCF dependency on Windows | BSD-3-Clause | github.com/giampaolo/psutil/blob/master/LICENSE | in use (7.2.2, released 2026-01-28), read 2026-11-10 |
+| httpx2 | HTTP client behind the FastAPI / Starlette `TestClient` (tests only; Starlette prefers it over httpx, which gives a deprecation warning) | BSD-3-Clause | github.com/pydantic/httpx2/blob/main/LICENSE.md | in use (2.16.0, dev), read 2026-11-10 |
 | basis_set_exchange (Python library) | Generating the citation list for each basis set used | BSD-3-Clause | github.com/MolSSI-BSE/basis_set_exchange/blob/master/LICENSE | verified |
 | pytest | Tests | MIT | github.com/pytest-dev/pytest/blob/main/LICENSE | verified |
 | pip-licenses | Python license audit in CI | MIT | github.com/raimon49/pip-licenses/blob/master/LICENSE | verified |
