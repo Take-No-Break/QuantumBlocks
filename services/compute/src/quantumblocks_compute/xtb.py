@@ -118,9 +118,16 @@ def _orbital_channels(res, restricted: bool) -> list[Channel]:
 
 
 def run_xtb_job(job: JobInput, result: dict, emit: Progress) -> None:
+    import importlib.metadata
+
     import tblite
 
-    result["program"] = program_versions({"tblite": getattr(tblite, "__version__", None)})
+    # tblite 0.8.0 has no __version__ attribute: read the installed distribution's metadata.
+    try:
+        tblite_version = importlib.metadata.version("tblite")
+    except importlib.metadata.PackageNotFoundError:
+        tblite_version = getattr(tblite, "__version__", None)
+    result["program"] = program_versions({"tblite": tblite_version})
     timing = result["timing_s"]
     messages = result["messages"]
     symbols = job.symbols
