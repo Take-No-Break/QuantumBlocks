@@ -4,7 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { ComputedOrbitalMesh } from "../compute/orbitalMeshes.js";
+import { BOHR_ANGSTROM, type Vec3 } from "../compute/types.js";
 import { unitMesh, type UnitMesh } from "../orbitals/meshPool.js";
+import { MolecularOrbitalSurface, meshRadius } from "./compute/MolecularOrbitalView.js";
 
 export type SizeMode = "schematic" | "physical";
 
@@ -124,13 +127,24 @@ function Axes({ length }: { length: number }) {
   );
 }
 
+/** Tier B orbitals from the compute service, shown instead of Tier A (ADR 0007). */
+export interface ComputedOrbitals {
+  readonly meshes: readonly { readonly label: string; readonly mesh: ComputedOrbitalMesh }[];
+  /** Atom position in the service's coordinates, Å; the scene is centred on it. */
+  readonly centre: Vec3;
+  /** Selected orbitals whose meshes are still being fetched or built. */
+  readonly pending: number;
+  readonly error: string | undefined;
+}
+
 export interface OrbitalViewerProps {
   readonly orbitals: readonly Orbital[];
   readonly sizeMode: SizeMode;
   readonly fraction: number;
+  readonly computed?: ComputedOrbitals | undefined;
 }
 
-export function OrbitalViewer({ orbitals, sizeMode, fraction }: OrbitalViewerProps) {
+export function OrbitalViewer({ orbitals, sizeMode, fraction, computed }: OrbitalViewerProps) {
   const { t } = useTranslation();
   const [meshes, setMeshes] = useState(new Map<string, UnitMesh>());
   const [failed, setFailed] = useState<string | undefined>();
@@ -154,12 +168,17 @@ export function OrbitalViewer({ orbitals, sizeMode, fraction }: OrbitalViewerPro
     };
   }, [orbitals, fraction]); // keyOf depends only on fraction
 
-  const ready = orbitals.filter((o) => meshes.has(keyOf(o)));
-  const extent = Math.max(
-    sizeMode === "physical" ? 0.5 : 1,
-    ...ready.map((o) => (meshes.get(keyOf(o))?.extent ?? 0) * orbitalScale(o, sizeMode) * 0.75),
-  );
-  const opacity = orbitals.length > 1 ? 0.55 : 0.9;
+  const ready = computed ? [] : orbitals.filter((o) => meshes.has(keyOf(o)));
+  // Tier B meshes are in Å around the atom; the scene is in bohr (physical size).
+  const toBohr = 1 / BOHR_ANGSTROM;
+  const extent = computed
+    ? Math.max(0.5, ...computed.meshes.map((m) => meshRadius(m.mesh, computed.centre) * toBohr * 0.75))
+    : Math.max(
+        sizeMode === "physical" ? 0.5 : 1,
+        ...ready.map((o) => (meshes.get(keyOf(o))?.extent ?? 0) * orbitalScale(o, sizeMode) * 0.75),
+      );
+  const shownCount = computed ? computed.meshes.length : orbitals.length;
+  const opacity = shownCount > 1 ? 0.55 : 0.9;
 
   return (
     <div className="orbital-viewer">
@@ -174,10 +193,27 @@ export function OrbitalViewer({ orbitals, sizeMode, fraction }: OrbitalViewerPro
           {ready.map((o) => (
             <OrbitalSurface key={o.label} mesh={meshes.get(keyOf(o))!} scale={orbitalScale(o, sizeMode)} opacity={opacity} />
           ))}
+          {computed?.meshes.map((m) => (
+            <MolecularOrbitalSurface
+              key={m.label}
+              mesh={m.mesh}
+              scale={toBohr}
+              position={[-computed.centre[0] * toBohr, -computed.centre[1] * toBohr, -computed.centre[2] * toBohr]}
+              opacity={opacity}
+            />
+          ))}
         </group>
       </Canvas>
       <div className="viewer-status" aria-live="polite">
-        {failed
+        {computed
+          ? computed.error
+            ? t("viewer.failed", { error: computed.error })
+            : computed.pending > 0
+              ? t("viewer.computing", { done: computed.meshes.length, total: computed.meshes.length + computed.pending })
+              : orbitals.length === 0
+                ? t("viewer.nothingSelected")
+                : null
+          : failed
           ? t("viewer.failed", { error: failed })
           : ready.length < orbitals.length
             ? t("viewer.computing", { done: ready.length, total: orbitals.length })
@@ -192,7 +228,7 @@ export function OrbitalViewer({ orbitals, sizeMode, fraction }: OrbitalViewerPro
         <li>
           <span className="swatch phase-negative" aria-hidden="true" /> {t("viewer.negative")}
         </li>
-        <li>{t(sizeMode === "physical" ? "viewer.scalePhysical" : "viewer.scaleSchematic")}</li>
+        <li>{computed ? t("compute.tierB.scale") : t(sizeMode === "physical" ? "viewer.scalePhysical" : "viewer.scaleSchematic")}</li>
       </ul>
     </div>
   );

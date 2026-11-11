@@ -55,12 +55,16 @@ jobs:
     defaults:
       run:
         working-directory: services/compute
+    env:
+      # Threads for PySCF in the test process (hosted runners have 4 vCPUs; 2 physical cores assumed).
+      # Job workers set their own count from the physical cores (ADR 0007).
+      OMP_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e ".[${{ matrix.extras }}]"
+      - run: python -m pip install -e ".[${{ matrix.extras }}]" -c constraints.txt
       - run: python -m quantumblocks_compute.environment
       - run: python -m pytest -v
       - name: Python license audit

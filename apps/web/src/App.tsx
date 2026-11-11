@@ -7,6 +7,14 @@ import { OrbitalPanel, type ViewSettings } from "./components/OrbitalPanel.js";
 import { PeriodicTable } from "./components/PeriodicTable.js";
 import { useBuilder } from "./builder/useBuilder.js";
 import { loadElement } from "./data.js";
+import type { OrbitalTier } from "./components/compute/TierBToggle.js";
+import { DEFAULT_METHOD } from "./compute/request.js";
+import { resultMethodLabel } from "./compute/result.js";
+import { useComputeService } from "./compute/service.js";
+import { tierBGate, useTierBAtom, useTierBMeshes } from "./compute/tierB.js";
+import { useCompute } from "./compute/useCompute.js";
+import type { RunContext } from "./compute/useComputedView.js";
+import { ErrorBoundary } from "./components/compute/ErrorBoundary.js";
 
 const DEFAULT_Z = 8;
 
@@ -37,6 +45,11 @@ export function App() {
   const [settings, setSettings] = useState<ViewSettings>({ view: "split", glyphMode: "valence", sizeMode: "schematic", fraction: 0.9 });
   const [mode, setMode] = useState<Mode>("element");
   const [builder, act] = useBuilder();
+  // Compute service (ADR 0007): health is polled while the app is open; features hide when offline.
+  const service = useComputeService();
+  const builderCompute = useCompute<RunContext>();
+  const [tier, setTier] = useState<OrbitalTier>("A");
+  const [tierBMethod, setTierBMethod] = useState(DEFAULT_METHOD);
 
   useEffect(() => {
     let current = true;
@@ -55,6 +68,30 @@ export function App() {
   }, [z]);
 
   const shownOrbitals = useMemo(() => element?.orbitals.filter((o) => visible.has(o.label)) ?? [], [element, visible]);
+  const tierBSelected = mode === "element" && tier === "B" && service.online === true;
+  // No atom job is submitted for an element the method does not cover (GET /methods: max_z /
+  // supported_z); the reason is shown instead. While the catalog is still loading nothing runs.
+  const gate = tierBSelected && element ? tierBGate(service.methods, service.methodsError, tierBMethod, element.Z) : undefined;
+  const tierBUnsupported =
+    gate?.state === "unsupported" ? t(`compute.methodProblem.${gate.problem.reason}`, { detail: gate.problem.detail ?? "" }) : undefined;
+  const tierBOn = gate?.state === "ready";
+  const tierBAtom = useTierBAtom(element, tierBMethod, tierBOn);
+  const shownLabels = useMemo(() => shownOrbitals.map((o) => o.label), [shownOrbitals]);
+  const tierB = useTierBMeshes(tierBOn ? tierBAtom.job : undefined, shownLabels, settings.fraction);
+  const tierBResult = tierBAtom.job?.status.result;
+  // While Tier B is selected the viewer never falls back to Tier A, so the tier label stays true.
+  // When the method does not cover the element the viewer shows the reason; while the method
+  // catalog loads it shows the orbitals as pending.
+  const computedOrbitals = !tierBSelected
+    ? undefined
+    : !tierBOn
+      ? { meshes: [], centre: [0, 0, 0] as const, pending: tierBUnsupported ? 0 : shownLabels.length, error: tierBUnsupported }
+      : {
+          meshes: [...tierB.meshes].map(([label, mesh]) => ({ label, mesh })),
+          centre: tierBResult?.geometry?.atoms[0]?.position ?? ([0, 0, 0] as const),
+          pending: tierBAtom.phase === "done" ? tierB.pending : tierBAtom.phase === "running" ? shownLabels.length : 0,
+          error: tierBAtom.error ?? tierB.error,
+        };
 
   return (
     <div className="app">
@@ -74,17 +111,41 @@ export function App() {
 
       {mode === "builder" ? (
         <Suspense fallback={<main className="viewport loading">{t("viewer.loading3d")}</main>}>
-          <Builder state={builder} act={act} />
+          <Builder state={builder} act={act} service={service} compute={builderCompute} />
         </Suspense>
       ) : element ? (
         <>
-          <OrbitalPanel element={element} settings={settings} onSettings={setSettings} visible={visible} onVisible={setVisible} />
+          <OrbitalPanel
+            element={element}
+            settings={settings}
+            onSettings={setSettings}
+            visible={visible}
+            onVisible={setVisible}
+            tierB={{
+              service,
+              tier,
+              onTier: setTier,
+              method: tierBMethod,
+              onMethod: setTierBMethod,
+              Z: element.Z,
+              phase: tierBOn ? tierBAtom.phase : "idle",
+              error: tierBAtom.error,
+              unmatched: tierB.unmatched,
+              virtual: tierB.virtual,
+              unsupported: tierBUnsupported,
+            }}
+          />
           <main className={`viewport view-${settings.view}`} aria-label={t("panel.viewport")}>
-            <p className="tier-note">{t("viewer.tierNote")}</p>
+            <p className="tier-note">
+              {tierBSelected ? t("compute.tierB.note", { method: resultMethodLabel(tierBResult, tierBMethod) }) : t("viewer.tierNote")}
+            </p>
             <div className="views">
               {settings.view !== "glyph" && (
                 <Suspense fallback={<p className="note">{t("viewer.loading3d")}</p>}>
-                  <OrbitalViewer orbitals={shownOrbitals} sizeMode={settings.sizeMode} fraction={settings.fraction} />
+                  {/* Tier B meshes come from the service; a rendering failure must not unmount the app. */}
+                  <ErrorBoundary resetKey={tierBAtom.job?.jobId}>
+                    <OrbitalViewer orbitals={shownOrbitals} sizeMode={settings.sizeMode} fraction={settings.fraction} computed={computedOrbitals} />
+                  </ErrorBoundary>
                 </Suspense>
               )}
               {settings.view !== "orbitals" && <GlyphView element={element} mode={settings.glyphMode} />}

@@ -414,7 +414,7 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 | 1 | Final product name (working title: QuantumBlocks) | Owner |
 | 2 | ~~License for the project's own code~~ — **decided: MIT**, data under each source's terms ([ADR 0003](decisions/0003-license-and-geometry-optimizer.md)) | Owner |
 | 3 | GitHub repository visibility (recommendation: private until §12 review is done) | Owner |
-| 4 | When to install WSL2 (needed from Phase 4, for xTB only) | Owner |
+| 4 | When to install WSL2 (needed for xTB only; Phase 4 runs PySCF natively, and the xTB path is tested on Linux CI — [ADR 0007](decisions/0007-compute-service.md)) | Owner |
 | 8 | ~~geomeTRIC vs pyberny~~ — **decided: pyberny** ([ADR 0003](decisions/0003-license-and-geometry-optimizer.md)) | Owner |
 | 5 | T-san's GitHub account and role | Owner |
 | 6 | ~~Open source of bond-energy reference values for the Phase 3 approximate ledger~~ — **decided: average bond energies derived from the NASA Glenn thermodynamic database (Apache-2.0)**; records citing TRC or Barin excluded; four records whose enthalpy of formation cites TRC (C₂H₄, C₂H₂, CH₃OH, CF₄) are kept by owner decision of 2026-11-10 ([ADR 0006](decisions/0006-molecule-builder.md), THIRD_PARTY.md §5) | Owner |

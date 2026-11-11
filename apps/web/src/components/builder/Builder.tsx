@@ -4,13 +4,31 @@ import { useTranslation } from "react-i18next";
 import { atomInfo, hasBondEnergies, ledgerTables, useRecords } from "../../builder/chemistry.js";
 import { useGeometry } from "../../builder/useGeometry.js";
 import type { BuilderAction, BuilderState } from "../../builder/useBuilder.js";
+import { resultMethodLabel } from "../../compute/result.js";
+import type { ServiceState } from "../../compute/service.js";
+import type { useCompute } from "../../compute/useCompute.js";
+import { runMatches, useComputedView, type RunContext } from "../../compute/useComputedView.js";
+import { ComputePanel } from "../compute/ComputePanel.js";
+import { ErrorBoundary } from "../compute/ErrorBoundary.js";
 import { AtomGlyphs } from "./AtomGlyphs.js";
 import { BuilderPanel } from "./BuilderPanel.js";
 import { MoleculeInfo } from "./MoleculeInfo.js";
 import { MoleculeViewer } from "./MoleculeViewer.js";
 
 /** Builder mode (SPEC §4.4–4.5, §10 Phase 3). */
-export default function Builder({ state, act }: { state: BuilderState; act: (action: BuilderAction) => void }) {
+export default function Builder({
+  state,
+  act,
+  service,
+  compute,
+}: {
+  state: BuilderState;
+  act: (action: BuilderAction) => void;
+  /** Compute service state (ADR 0007); computed features appear only while it is online. */
+  service: ServiceState;
+  /** Compute run, owned by the app so a result survives switching modes. */
+  compute: ReturnType<typeof useCompute<RunContext>>;
+}) {
   const { t } = useTranslation();
   const { molecule } = state;
   const [showEnergy, setShowEnergy] = useState(true);
@@ -40,6 +58,12 @@ export default function Builder({ state, act }: { state: BuilderState; act: (act
   // Show the previous geometry only while it still describes the same atoms.
   const shownGeometry = geometry.geometry && molecule.atoms.every((a) => geometry.geometry!.positions.has(a.id)) ? geometry.geometry : undefined;
 
+  // Tier B: the computed geometry and orbitals apply only while the run describes this molecule.
+  const current = runMatches(compute.run, molecule);
+  const computedView = useComputedView(compute.run, current && service.online === true);
+  const computed = computedView.view === "computed" && computedView.positions ? computedView.positions : undefined;
+  const computedLabel = compute.run.result ? resultMethodLabel(compute.run.result, compute.run.request?.method) : undefined;
+
   return (
     <>
       <BuilderPanel state={state} act={act} records={records} ready={ready} infoOf={infoOf} showEnergy={showEnergy} onShowEnergy={setShowEnergy} />
@@ -65,19 +89,37 @@ export default function Builder({ state, act }: { state: BuilderState; act: (act
           </p>
         )}
         <div className={showGlyphs ? "views builder-split" : "views"}>
-          <MoleculeViewer
+          {/* The viewer draws the computed geometry and MO isosurface; a failure there must not unmount the app. */}
+          <ErrorBoundary resetKey={compute.run.jobId}>
+            <MoleculeViewer
             molecule={molecule}
-            geometry={shownGeometry}
+            geometry={computed ? { positions: computed, electronDomains: [] } : shownGeometry}
             computing={geometry.computing}
             records={records}
             selected={state.selected}
-            ledger={analysis?.ledger}
+            ledger={computed ? undefined : analysis?.ledger}
             showEnergy={showEnergy}
+            orbital={computedView.mesh}
+            moleculeEnergyKJ={computed ? compute.run.result?.ledger?.total_kJ : undefined}
+            computedLabel={computed ? computedLabel : undefined}
             onAtomClick={(id) => act({ type: "click-atom", id })}
             onDropElement={(Z) => act({ type: "add-atom", Z })}
-          />
+            />
+          </ErrorBoundary>
           {showGlyphs && analysis && <AtomGlyphs atoms={analysis.account.atoms} atomLabel={atomLabel} />}
         </div>
+        <ErrorBoundary resetKey={compute.run.jobId}>
+          <ComputePanel
+            service={service}
+            molecule={molecule}
+            account={analysis?.account}
+            records={records}
+            positions={geometry.computing ? undefined : shownGeometry?.positions}
+            compute={compute}
+            view={computedView}
+            current={current}
+          />
+        </ErrorBoundary>
       </main>
       <MoleculeInfo
         molecule={molecule}

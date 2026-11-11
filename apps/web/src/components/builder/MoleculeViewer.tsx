@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { covalentRadius } from "../../builder/chemistry.js";
+import type { ComputedOrbitalMesh } from "../../compute/orbitalMeshes.js";
+import { MolecularOrbitalSurface, meshRadius } from "../compute/MolecularOrbitalView.js";
 
 /**
  * Atom colors: a project palette for the most common elements, block colors for the rest.
@@ -115,7 +117,8 @@ export const ENERGY_OUT = "#2f9e5a";
 
 export interface MoleculeViewerProps {
   readonly molecule: Molecule;
-  readonly geometry: MoleculeGeometry | undefined;
+  /** VSEPR geometry, or the computed one (Tier B, no electron domains). Positions in Å. */
+  readonly geometry: Pick<MoleculeGeometry, "positions" | "electronDomains"> | undefined;
   /** A new geometry is being computed in the worker. */
   readonly computing: boolean;
   readonly records: ReadonlyMap<number, ElementRecord>;
@@ -124,6 +127,12 @@ export interface MoleculeViewerProps {
   readonly showEnergy: boolean;
   readonly onAtomClick: (id: string) => void;
   readonly onDropElement: (Z: number) => void;
+  /** Computed molecular orbital (Tier B) drawn over a computed geometry; coordinates in Å. */
+  readonly orbital?: ComputedOrbitalMesh | undefined;
+  /** Computed ledger total (kJ/mol): one arrow for the molecule as a whole (ADR 0007). */
+  readonly moleculeEnergyKJ?: number | undefined;
+  /** Method label when the computed geometry is shown; replaces the VSEPR legend line. */
+  readonly computedLabel?: string | undefined;
 }
 
 export function MoleculeViewer(props: MoleculeViewerProps) {
@@ -144,6 +153,7 @@ export function MoleculeViewer(props: MoleculeViewerProps) {
   };
   let extent = 1.5;
   for (const p of geometry?.positions.values() ?? []) extent = Math.max(extent, v3(p).sub(centre).length() + 1);
+  if (props.orbital) extent = Math.max(extent, meshRadius(props.orbital, [centre.x, centre.y, centre.z]));
 
   // Energy arrows: bonds release energy (arrow outward from the bond), ionization takes energy in (arrow into the atom).
   const maxEnergy = Math.max(1, ...(ledger?.entries.map((e) => Math.abs(e.value_kJ ?? 0)) ?? []));
@@ -268,6 +278,15 @@ export function MoleculeViewer(props: MoleculeViewerProps) {
               const end = p.clone().add(up.clone().multiplyScalar(into ? 0.5 : 0.5 + length));
               return <Arrow key={i} from={start} to={end} color={into ? ENERGY_IN : ENERGY_OUT} />;
             })}
+          {props.orbital && <MolecularOrbitalSurface mesh={props.orbital} position={[-centre.x, -centre.y, -centre.z]} opacity={0.55} />}
+          {showEnergy && props.moleculeEnergyKJ !== undefined && props.moleculeEnergyKJ !== 0 && (
+            // Energy out (bound, negative total): arrow away from the molecule; energy in: arrow into it.
+            <Arrow
+              from={new THREE.Vector3(0, props.moleculeEnergyKJ < 0 ? extent * 0.7 : extent * 0.7 + 1.2, 0)}
+              to={new THREE.Vector3(0, props.moleculeEnergyKJ < 0 ? extent * 0.7 + 1.2 : extent * 0.7, 0)}
+              color={props.moleculeEnergyKJ < 0 ? ENERGY_OUT : ENERGY_IN}
+            />
+          )}
         </Canvas>
       )}
       {props.computing && molecule.atoms.length > 0 && (
@@ -292,7 +311,17 @@ export function MoleculeViewer(props: MoleculeViewerProps) {
             </li>
           </>
         )}
-        <li>{t("builder.legendGeometry")}</li>
+        {props.orbital && (
+          <>
+            <li>
+              <span className="swatch phase-positive" aria-hidden="true" /> {t("viewer.positive")}
+            </li>
+            <li>
+              <span className="swatch phase-negative" aria-hidden="true" /> {t("viewer.negative")}
+            </li>
+          </>
+        )}
+        <li>{props.computedLabel ? t("compute.legendComputed", { method: props.computedLabel }) : t("builder.legendGeometry")}</li>
       </ul>
     </div>
   );
