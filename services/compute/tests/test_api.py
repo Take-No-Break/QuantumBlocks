@@ -129,6 +129,9 @@ def test_unknown_job_is_404(client) -> None:
         (lambda r: r.update(tasks={"ledger": True}), "atom_multiplicities for H"),
         (lambda r: r.update(unexpected=1), "Extra inputs"),
         (lambda r: r.update(method="ccsd(t)/cbs"), "unknown method"),
+        (lambda r: r.update(saddle={"start": "sideways"}), "saddle"),
+        (lambda r: r.update(saddle={"start": "mode", "mode": -1}), "greater than or equal to 0"),
+        (lambda r: r.update(saddle={"start": "guess"}, molecule={"atoms": [{"symbol": "He", "position": [0, 0, 0]}]}), "at least two atoms"),
     ],
 )
 def test_invalid_requests_are_422(client, change, fragment) -> None:

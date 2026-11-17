@@ -971,6 +971,41 @@ function moleculeGlb(
   });
 }
 
+interface BarrierSide {
+  readonly side?: string;
+  readonly bonds_only_here?: readonly string[];
+  readonly same_as_start?: boolean | null;
+  readonly barrier?: {
+    readonly electronic_kj_per_mol?: number | null;
+    readonly gibbs_kj_per_mol?: number | null;
+    readonly lifetime?: { readonly half_life_s?: number | null; readonly class?: { readonly decade?: number | null; readonly band?: string } | null; readonly warning?: string } | null;
+  } | null;
+}
+
+/** README lines for a barrier search result (`compute.result.barrier`, ADR 0010). */
+export function barrierReadmeLines(result: ComputeResultInput | undefined): string[] {
+  const b = result?.barrier as
+    | { verified?: boolean; start?: string; transition_state?: { imaginary_wavenumber_cm1?: number | null } | null; endpoints?: readonly BarrierSide[]; issues?: readonly string[] }
+    | null
+    | undefined;
+  if (!b) return [];
+  const imag = b.transition_state?.imaginary_wavenumber_cm1;
+  const lines = [
+    `- Barrier search (\`compute.result.barrier\`, ADR 0010; start: ${b.start ?? "?"}): the computed geometry is the SADDLE POINT (transition state)${typeof imag === "number" ? `, imaginary frequency ${Math.abs(imag).toFixed(0)}i cm⁻¹` : ""}; verified: ${b.verified ? "yes" : "no"}.`,
+  ];
+  for (const e of b.endpoints ?? []) {
+    const bar = e.barrier;
+    const life = bar?.lifetime;
+    const cls = life?.class;
+    lines.push(
+      `  - Side ${e.side ?? "?"}${e.same_as_start ? " (the start minimum)" : ""}: bonds only on this side ${e.bonds_only_here?.length ? e.bonds_only_here.join(", ") : "none"}; barrier ΔE‡ ${bar?.electronic_kj_per_mol == null ? "n/a" : bar.electronic_kj_per_mol.toFixed(1)} kJ/mol, ΔG‡(298.15 K) ${bar?.gibbs_kj_per_mol == null ? "n/a" : bar.gibbs_kj_per_mol.toFixed(1)} kJ/mol; half-life class ${cls ? `${cls.band ?? "?"}${cls.decade == null ? "" : ` (10^${cls.decade} s)`}` : "n/a"}.`,
+    );
+  }
+  lines.push("  - Lifetimes are order-of-magnitude classes from the Eyring equation (κ = 1, no tunnelling), valid for this pathway only; ±10 kJ/mol in the barrier changes them by a factor of about 56 at 298.15 K (formulas.json: lifetime.*).");
+  if (b.issues?.length) lines.push(`  - Issues: ${b.issues.join(" ")}`);
+  return lines;
+}
+
 function moleculeReadme(
   data: {
     title: string;
@@ -980,6 +1015,7 @@ function moleculeReadme(
     angles: readonly { label: string; vsepr_shape: string | null; ideal_vsepr_deg: readonly number[]; builder_deg: number; computed_deg: number | null }[];
     ledger_table: { entries: readonly { label: string; value_kJ: number | null; direction: string }[]; total_kJ: number; complete: boolean };
     compute: {
+      result?: ComputeResultInput;
       summary: {
         status: string;
         method: { label?: string; id: string } | null;
@@ -1030,6 +1066,7 @@ function moleculeReadme(
           `- Stationary point: ${c.stationary_point} (imaginary frequencies counted above 20 cm⁻¹: ${c.imaginary_frequencies ?? "n/a"}); bound relative to free atoms: ${c.bound === null ? "n/a" : c.bound ? "yes" : "no"}.`,
           ...(c.ledger ? [`- Computed ledger (kJ/mol, negative = released): ${c.ledger.entries.map((e) => `${e.kind} ${e.value_kJ.toFixed(1)} (${e.direction})`).join("; ")}; total ${c.ledger.total_kJ.toFixed(1)} kJ/mol.`] : []),
           ...(c.warnings.length > 0 ? [`- Warnings from the compute service: ${c.warnings.join("; ")}.`] : []),
+          ...barrierReadmeLines(data.compute?.result),
         ]
       : ["- No compute result is included: every energy and geometry here is a builder estimate."]),
     "",

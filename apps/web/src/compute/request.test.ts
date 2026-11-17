@@ -31,6 +31,13 @@ describe("buildMoleculeRequest", () => {
   ]);
   const account = { charge: 0, multiplicity: 1, issues: [] };
 
+  it("adds a barrier search only when asked (ADR 0010)", () => {
+    const plain = buildMoleculeRequest({ molecule, positions, account, records, method: "hf/def2-svp", tasks: { optimize: true, frequencies: false } });
+    expect(plain.ok && "saddle" in plain.request).toBe(false);
+    const saddle = buildMoleculeRequest({ molecule, positions, account, records, method: "hf/def2-svp", tasks: { optimize: true, frequencies: false }, saddle: { start: "mode", mode: 1 } });
+    expect(saddle.ok && saddle.request.saddle).toEqual({ start: "mode", mode: 1 });
+  });
+
   it("sends symbols with VSEPR positions in atom order, charge, multiplicity and free-atom multiplicities", () => {
     const built = buildMoleculeRequest({ molecule, positions, account, records, method: "b3lyp/def2-svp", tasks: { optimize: true, frequencies: false } });
     expect(built.ok).toBe(true);

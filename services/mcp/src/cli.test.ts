@@ -52,6 +52,9 @@ describe("parseCommandLine", () => {
         timeout_s: 30,
       },
     });
+    expect(parseCommandLine(["compute", "--template", "NH3", "--saddle", "mode", "--saddle-mode", "0"])).toMatchObject({
+      args: { molecule: { template: "NH3" }, saddle: { start: "mode", mode: 0 } },
+    });
     const bonds = parseCommandLine(["build-molecule", "--atoms", "C,O", "--bonds", "1#2"]);
     expect(bonds).toMatchObject({ args: { atoms: [{ symbol: "C" }, { symbol: "O" }], bonds: [{ atoms: [1, 2], order: 3 }] } });
     expect(parseCommandLine(["build_molecule", "--atoms", "N,B", "--bonds", "1>2"])).toMatchObject({ args: { bonds: [{ atoms: [1, 2], dative: true }] } });

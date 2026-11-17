@@ -130,3 +130,17 @@ export const PROBABILITY_RADIUS_EXPR: MathJsonExpr = [
 ];
 
 export const SHELL_RADIUS_EXPR: MathJsonExpr = ["Divide", ["Multiply", "R", "shell"], "n"];
+
+// ---- Lifetime (ADR 0010). Constants are the exact 2019 SI values, as in lifetime.ts.
+
+/** −1000·ΔG / (R T): exponent of the Eyring equation with ΔG in kJ/mol. */
+const EYRING_EXPONENT: MathJsonExpr = ["Negate", ["Divide", ["Multiply", 1000, "dG"], ["Multiply", 8.31446261815324, "T"]]];
+
+/** k = κ k_B T / h · exp(−ΔG‡ / RT), s⁻¹. */
+export const EYRING_RATE_EXPR: MathJsonExpr = ["Multiply", ["Divide", ["Multiply", "kappa", 1.380649e-23, "T"], 6.62607015e-34], ["Exp", EYRING_EXPONENT]];
+
+/** t½ = ln 2 / k, s. */
+export const HALF_LIFE_EXPR: MathJsonExpr = ["Divide", 0.6931471805599453, EYRING_RATE_EXPR];
+
+/** Factor by which ±δ kJ/mol changes the rate: exp(1000·δ / RT). */
+export const UNCERTAINTY_FACTOR_EXPR: MathJsonExpr = ["Exp", ["Divide", ["Multiply", 1000, "delta"], ["Multiply", 8.31446261815324, "T"]]];

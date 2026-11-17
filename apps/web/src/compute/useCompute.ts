@@ -185,7 +185,7 @@ export function useElapsed(since: number | undefined, until: number | undefined,
 }
 
 /** Progress stages the service reports (jobs.py, runner.py); others are shown as sent. */
-export const KNOWN_STAGES = ["started", "scf", "atoms", "optimize", "hessian", "frequencies", "orbitals"] as const;
+export const KNOWN_STAGES = ["started", "scf", "atoms", "optimize", "saddle", "hessian", "frequencies", "orbitals"] as const;
 
 export interface LatestProgress {
   /** Stage of the latest event. */

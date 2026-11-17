@@ -51,6 +51,8 @@ class JobInput:
     method: MethodSpec
     tasks: Tasks
     atom_multiplicities: dict[str, int]
+    #: Barrier search request (ADR 0010): {"start": "guess" | "mode", "mode": int}, or None.
+    saddle: dict | None = None
 
 
 # --------------------------------------------------------------------------------------------
@@ -111,6 +113,22 @@ def parse_request(request: dict) -> JobInput:
             atom_mults[normalize_symbol(str(key))] = int(value)
         except (TypeError, ValueError):
             continue  # unknown symbols are irrelevant; the unsupported-element check reports them
+    saddle = request.get("saddle")
+    if saddle is not None:
+        if not isinstance(saddle, dict):
+            raise RequestError("saddle must be an object")
+        start = saddle.get("start", "guess")
+        if start not in ("guess", "mode"):
+            raise RequestError(f"saddle.start must be 'guess' or 'mode', got {start!r}")
+        try:
+            mode_index = int(saddle.get("mode", 0))
+        except (TypeError, ValueError):
+            raise RequestError("saddle.mode must be an integer") from None
+        if mode_index < 0:
+            raise RequestError("saddle.mode must be 0 or larger")
+        if kind != "molecule" or len(symbols) < 2:
+            raise RequestError("a barrier search (saddle) needs a molecule with at least two atoms")
+        saddle = {"start": start, "mode": mode_index}
     return JobInput(
         kind=kind,
         symbols=symbols,
@@ -120,6 +138,7 @@ def parse_request(request: dict) -> JobInput:
         method=method,
         tasks=tasks,
         atom_multiplicities=atom_mults,
+        saddle=saddle,
     )
 
 
@@ -198,6 +217,7 @@ def new_result(request: dict) -> dict:
         "frequencies": None,
         "ledger": None,
         "stability": None,
+        "barrier": None,
         "timing_s": {},
     }
 
@@ -302,6 +322,17 @@ def run_job(request: dict, progress: Progress | None = None) -> tuple[dict, dict
             if spin_error:
                 result["status"] = "failed"
                 result["messages"].append(spin_error)
+            elif job.saddle is not None:
+                if job.method.engine == "xtb" and not is_available(job.method.id):
+                    result["status"] = "failed"
+                    result["messages"].append(
+                        "GFN2-xTB is not available on this machine: it needs the tblite package "
+                        "(Linux or WSL2)."
+                    )
+                else:
+                    from .saddle_job import run_saddle_job
+
+                    wavefunction = run_saddle_job(job, result, emit)
             elif job.method.engine == "xtb":
                 if not is_available(job.method.id):
                     result["status"] = "failed"

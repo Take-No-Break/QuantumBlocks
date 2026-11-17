@@ -104,11 +104,20 @@ class Tasks(_Strict):
     ledger: bool = False
 
 
+class Saddle(_Strict):
+    """Barrier search (ADR 0010). ``guess``: the molecule is the transition-state guess.
+    ``mode``: optimize to a minimum, then follow vibrational mode ``mode`` (0 = lowest) uphill."""
+
+    start: Literal["guess", "mode"] = "guess"
+    mode: int = Field(default=0, ge=0)
+
+
 class JobRequest(_Strict):
     kind: Literal["molecule", "atom"] = "molecule"
     molecule: Molecule
     method: str
     tasks: Tasks = Field(default_factory=Tasks)
+    saddle: Saddle | None = Field(default=None, description="Barrier search and lifetime class (ADR 0010)")
     atom_multiplicities: dict[str, Annotated[int, Field(ge=1)]] = Field(default_factory=dict)
     time_limit_s: float = Field(default=DEFAULT_TIME_LIMIT_S, gt=0, le=MAX_TIME_LIMIT_S)
 
@@ -123,6 +132,8 @@ class JobRequest(_Strict):
     def _atom_kind(self) -> JobRequest:
         if self.kind == "atom" and len(self.molecule.atoms) != 1:
             raise ValueError('an "atom" request carries exactly one atom')
+        if self.saddle is not None and (self.kind != "molecule" or len(self.molecule.atoms) < 2):
+            raise ValueError("a barrier search (saddle) needs a molecule with at least two atoms")
         if self.tasks.ledger:
             missing = sorted({a.symbol for a in self.molecule.atoms} - set(self.atom_multiplicities))
             if missing:

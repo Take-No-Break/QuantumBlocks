@@ -645,7 +645,7 @@
         { "type": "object", "required": ["definition"], "properties": { "definition": { "type": "string" } } }
       ],
       "properties": {
-        "id": { "enum": ["orbital.radial", "orbital.laguerre", "orbital.angular", "orbital.psi", "orbital.mean_radius", "orbital.isosurface", "glyph.corner_x", "glyph.corner_y", "glyph.probability_radius", "glyph.shell_radius", "zeff.slater"] },
+        "id": { "enum": ["orbital.radial", "orbital.laguerre", "orbital.angular", "orbital.psi", "orbital.mean_radius", "orbital.isosurface", "glyph.corner_x", "glyph.corner_y", "glyph.probability_radius", "glyph.shell_radius", "zeff.slater", "lifetime.eyring_rate", "lifetime.half_life", "lifetime.uncertainty_factor", "lifetime.class"] },
         "name": { "type": "string" },
         "description": { "type": "string" },
         "latex": { "type": "string" },

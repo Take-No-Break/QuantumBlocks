@@ -1,6 +1,6 @@
 // Builds JobRequests (ADR 0007) from the builder state and the element data.
 import type { ElementRecord, Molecule, MoleculeAccount } from "@quantumblocks/core";
-import type { JobRequest, JobTasks, MethodInfo, Vec3 } from "./types.js";
+import type { JobRequest, JobSaddle, JobTasks, MethodInfo, Vec3 } from "./types.js";
 
 export const DEFAULT_METHOD = "b3lyp/def2-svp";
 export const DEFAULT_TIME_LIMIT_S = 600;
@@ -18,6 +18,8 @@ export interface MoleculeRequestInput {
   readonly method: string;
   readonly tasks: Pick<JobTasks, "optimize" | "frequencies">;
   readonly timeLimitS?: number;
+  /** Barrier search instead of a plain calculation (ADR 0010). */
+  readonly saddle?: JobSaddle;
 }
 
 export type MoleculeRequestResult =
@@ -55,6 +57,7 @@ export function buildMoleculeRequest(input: MoleculeRequestInput): MoleculeReque
       tasks: { optimize: input.tasks.optimize, frequencies: input.tasks.frequencies, ledger: true },
       atom_multiplicities: atomMultiplicities,
       time_limit_s: input.timeLimitS ?? DEFAULT_TIME_LIMIT_S,
+      ...(input.saddle && molecule.atoms.length >= 2 ? { saddle: input.saddle } : {}),
     },
   };
 }

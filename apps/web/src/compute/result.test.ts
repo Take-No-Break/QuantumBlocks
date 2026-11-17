@@ -55,4 +55,29 @@ describe("normalizeResult", () => {
     expect(normalizeResult(null)).toBeUndefined();
     expect(normalizeResult("ok")).toBeUndefined();
   });
+
+  it("keeps a barrier section (ADR 0010) and drops malformed parts", () => {
+    const r = normalizeResult({
+      schema: "quantumblocks/compute-result/1",
+      status: "ok",
+      messages: [],
+      barrier: {
+        start: "guess",
+        followed_mode: null,
+        search: { converged: true, steps: 3, stop_reason: null },
+        transition_state: { imaginary_count: 1, imaginary_wavenumber_cm1: -830.5 },
+        endpoints: [
+          { side: "+", converged: true, bonds_only_here: ["C1-H3"], same_as_start: null, imaginary_count: 0, barrier: { electronic_kj_per_mol: 200.2, electronic_zpe_kj_per_mol: 190, gibbs_kj_per_mol: 181.1, lifetime: { half_life_s: 5.8e18, half_life_range_s: [1e17, 3e20], class: { decade: 18, band: "years-or-longer" }, uncertainty_factor: 56.5, warning: "w" } } },
+          "junk",
+        ],
+        verified: true,
+        issues: [],
+      },
+    })!;
+    expect(r.barrier?.verified).toBe(true);
+    expect(r.barrier?.endpoints).toHaveLength(1);
+    expect(r.barrier?.endpoints[0]?.barrier?.lifetime?.class).toEqual({ decade: 18, band: "years-or-longer" });
+    expect(r.barrier?.transition_state?.imaginary_wavenumber_cm1).toBe(-830.5);
+    expect(normalizeResult({ schema: "quantumblocks/compute-result/1", status: "ok", messages: [] })!.barrier).toBeUndefined();
+  });
 });

@@ -77,7 +77,7 @@ All tools are read-only except `export`. Every result has `structuredContent` (t
 | `get_orbital` | `symbol`, `n`, `l`, `m`, `format` (`json` default, `cube`, `glb`), `grid_size` | Tier A orbital: Z_eff, ⟨r⟩, nodes, ψ on the axes, isosurface level, mesh summary, formulas; or cube text; or GLB as base64 |
 | `get_glyph` | `symbol`, `mode` (`valence` default, or `slots`) | SVG text and the glyph definition |
 | `build_molecule` | `template` **or** `atoms` (`symbol`, `charge`) and `bonds` (`atoms: [i, j]` 1-based, `order` 1–3, `dative`), optional `propose_bonds`, `charge` (check only), `multiplicity`, `id`, `title` | `molecule_id`, accounting per atom, VSEPR shapes, model geometry (Å), table ledger, issues, caveats |
-| `compute` | `molecule_id` (or inline `molecule`), `method` (default `b3lyp/def2-svp`), `tasks` (`optimize` default true, `frequencies` default false), `timeout_s` (wait, default 300), `time_limit_s` (job limit, default 600), `job_id` (resume) | status, energy, computed geometry with bond lengths and angles, HOMO/LUMO, gap, frequencies, computed ledger, stability |
+| `compute` | `molecule_id` (or inline `molecule`), `method` (default `b3lyp/def2-svp`), `tasks` (`optimize` default true, `frequencies` default false), `timeout_s` (wait, default 300), `time_limit_s` (job limit, default 600), `job_id` (resume), `saddle` (barrier search: `{"start": "guess"}` or `{"start": "mode", "mode": 0}`) | status, energy, computed geometry with bond lengths and angles, HOMO/LUMO, gap, frequencies, computed ledger, stability; with `saddle` also `barrier` |
 | `export` | `target` (element symbol or molecule id) or `molecule_id`/`molecule`, `formats`, `output_dir`, `packaging` (`directory` or `zip`), `geometry` (`builder`/`computed`), `orbitals`, `job_id` | absolute paths of the written files |
 
 Templates: H2, H2O, CO2, CH4, NH3, O2, N2, C6H6, C2H4, C2H2, CH2O, HCN, CO, HCl, BF3, H3NBF3, SF6, XeF4, NH4+, OH-, CH3, NO, NaCl.
@@ -94,6 +94,15 @@ services/compute/.venv/bin/python -m quantumblocks_compute serve          (Linux
 The server reaches it at `QB_COMPUTE_URL` (default `http://127.0.0.1:8765`). If it is not running, `compute` returns the error code `service-offline` with this command; every other tool works without it. A call waits at most `timeout_s`. If the job is still running then, the result says so (`finished: false`) and the job keeps running: call `compute` again with the same `molecule_id` and the `job_id` to keep waiting. Keep `timeout_s` below your MCP client's tool timeout. A cancelled call stops waiting; the job keeps running on the service.
 
 The molecule keeps the result of the most recent job that **finished** (state `done`); `export` uses it. A job that is still running, or that failed, does not replace it: if you start a second calculation that has not finished yet, `export` still uses the earlier finished result and says so in `warnings`, and its `compute` field names the job it used. When two jobs of the same molecule run at the same time, the one that finishes (and is collected by a `compute` call) last wins. `build_molecule` results list both `computed` (the result export uses) and `latest_job`.
+
+### Barrier search and lifetime class (ADR 0010)
+
+`compute` with `saddle` searches a first-order saddle point (transition state) instead of a minimum:
+
+- `{"start": "guess"}`: the molecule is a guess near the transition state (for example planar NH₃, or HCN with H bridging C and N).
+- `{"start": "mode", "mode": k}`: the molecule is optimized to a minimum first, then vibrational mode k (0 = lowest) is followed uphill, in both directions if needed.
+
+The result's `barrier` section has the search, the saddle point (`transition_state`, with its imaginary frequency), and the two minima reached downhill from it (`endpoints`, with the bonds found only on each side). For each side that is a converged minimum it gives ΔE‡, ΔE‡ + ZPE and ΔG‡ (298.15 K, RRHO) in kJ/mol and the Eyring half-life class. `verified` is true only when the saddle has exactly one imaginary mode and both sides end in minima (for `mode`, one of them must be the start minimum; then `from_start` and `lifetime` refer to it). The computed geometry of such a result is the saddle point. Read the lifetime as an order of magnitude for this pathway only: ±10 kJ/mol changes it by a factor of about 56 at 298.15 K, there is no tunnelling correction, and a decomposition channel that was not searched can be faster. The formulas are `lifetime.*` in formulas.json.
 
 **Export** writes only inside `output_dir` (default `./quantumblocks-exports` relative to the server's working directory, or `QB_EXPORT_DIR`). It creates a new `<id>/` directory or `<id>.zip`; if the name exists, it uses `<id>-2`, `<id>-3`, … It never overwrites or deletes a file. For a molecule with a finished compute job, the Molden file and the HOMO/LUMO cubes are fetched from the service, within 45 s in total for all of them (each request also has its own limit of 120 s). If the service is gone, does not answer in time, or the 45 s are used up, the remaining files are skipped, the bundle is written without them and `warnings` says so. If the MCP call is cancelled (or the client gives up on it) before the files are written, the call ends with the code `cancelled` and nothing is written.
 
@@ -141,7 +150,7 @@ node services/mcp/src/cli.ts <command> --help
 | `get-orbital` | `get-orbital O 2 1 1 --format cube --grid-size 32` |
 | `get-glyph` | `get-glyph O --mode slots` |
 | `build-molecule` | `build-molecule --atoms O,H,H --bonds 1-2,1-3` |
-| `compute` | `compute --template H2O --frequencies --timeout 600` |
+| `compute` | `compute --template H2O --frequencies --timeout 600`; barrier search: `compute --template NH3 --saddle mode --saddle-mode 0` |
 | `export` | `export O --formats json,svg,formulas --out exports` |
 
 - Atoms: `--atoms O,H,H`; a charge after a colon: `--atoms N:+1,H,H,H,H`.

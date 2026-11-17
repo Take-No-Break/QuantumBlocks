@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Proposed (Claude, 2026-11-17); implementation follows on branch `phase-6b/lifetime-class` |
+| Status | Accepted and implemented (2026-11-17, owner instruction to continue Phase 6 automatically) |
 | Date | 2026-11-17 |
 | Spec | SPEC §4.6 item 5, §10 Phase 6; ADR 0009 (sub-phase 6b) |
 
@@ -53,6 +53,15 @@ Options checked on PyPI (2026-11-17):
 - Reference reactions: NH₃ inversion and HCN ⇌ HNC isomerization. Each must give one imaginary frequency, the right endpoints, and a barrier within a tolerance stated before the run, against cited reference values. **The values and their sources are fixed in the test file, with citations, before the test is run.**
 - Eyring and class boundaries: TypeScript and Python agree on the `formulas.json` test vectors.
 - CI passes, there is an independent review, and the owner merges.
+
+## Implementation notes
+
+- Trust radius: 0.2 bohr from a guess, 0.1 bohr when a mode is followed from a minimum, at most 0.3 bohr. While the projected Hessian does not have exactly one negative eigenvalue, the exact Hessian is recomputed at every step, because the Bofill update is unreliable there.
+- A normal mode has no sign of its own. The job fixes one (largest component positive) and, if no saddle point is found in that direction within 60 steps, tries the opposite direction. Without this, the same request could succeed or fail depending on the sign the eigensolver returned (found in the browser check of the builder's NH₃).
+- Reference results with B3LYP/def2-SVP (`test_saddle_reference.py`, 2026-11-17):
+  - NH₃ inversion: ΔE‡ 24.8 kJ/mol against 21.2 (reference), imaginary frequency 831i cm⁻¹.
+  - HCN → HNC: ΔE‡ 200.2 kJ/mol against 201.1.
+  - HNC − HCN: 57.3 kJ/mol against 63.6.
 
 ## Consequences
 
