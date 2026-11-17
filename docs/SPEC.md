@@ -253,6 +253,9 @@ Each formula in `formulas.json` contains:
 - `parameters` — the concrete values used for this element / glyph (e.g. Z_eff, N, R)
 - `reference_implementation` — path to the TypeScript and Python functions that implement it
 - `test_vectors` — inputs and expected outputs, so another program can check its own evaluation
+- `definition` (optional) — a text definition for a quantity that is not a closed form. One example is the 90 % isosurface level: its `expr` is the density |ψ|², and the definition explains how the level is chosen ([ADR 0008](decisions/0008-ai-interface.md)).
+
+`expr` uses a project-defined subset of MathJSON. It is listed in ADR 0008. The TypeScript and Python evaluators of the project implement exactly this subset.
 
 ---
 

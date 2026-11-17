@@ -43,7 +43,8 @@ function licenseAllowed(expression) {
 
 function npmManifests() {
   const files = [join(root, "package.json")];
-  for (const group of ["apps", "packages"]) {
+  // services/mcp is an npm workspace; services/compute has no package.json and is skipped.
+  for (const group of ["apps", "packages", "services"]) {
     const dir = join(root, group);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) {

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "quantumblocks": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["services/mcp/src/index.ts"],
+      "env": {
+        "QB_COMPUTE_URL": "${QB_COMPUTE_URL:-http://127.0.0.1:8765}"
+      }
+    }
+  }
+}

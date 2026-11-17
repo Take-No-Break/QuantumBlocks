@@ -525,5 +525,60 @@
     },
     "renderError": "This part could not be displayed (the computed result may have an unexpected shape). The rest of the app still works.",
     "renderRetry": "Try displaying it again"
+  },
+  "export": {
+    "open": "Export (bundle for AI)",
+    "title": "Export (bundle for AI)",
+    "intro": "Writes the data, 3D shapes and formulas in formats other AI systems and programs can read. Every number carries its source or method.",
+    "readmeAlways": "README.md (what each file is, units, approximation notes) is always included.",
+    "formats": "Formats",
+    "needsCompute": " (only with a finished calculation)",
+    "geometry": "Coordinates",
+    "geometryBuilder": "VSEPR model shape (builder estimate, not optimized)",
+    "geometryComputed": "Computed shape ({{method}})",
+    "geometryComputedNone": "Computed shape (no computed result)",
+    "packaging": "How to save",
+    "zip": "One ZIP file ({{name}})",
+    "files": "Each file separately",
+    "filesNote": "The browser may ask whether to allow several downloads.",
+    "elementOrbitals": "Orbitals in the 3D shapes and cube files: {{labels}} (Tier A hydrogen-like approximation; {{percent}} % probability inside the surface). Changing the shown orbitals changes the exported ones.",
+    "computeIncluded": "Includes the computed result ({{method}}). The Molden and cube files come from the compute service.",
+    "noCompute": "There is no computed result, so only the builder's estimates are exported. To include Molden and orbital cube files, run a calculation on the compute service first.",
+    "offlineBefore": "The compute service cannot be reached. The export will not include the Molden and orbital cube files.",
+    "offlineSkipped": "The compute service could not be reached, so the export does not include the Molden and orbital cube files. Start the service to include them.",
+    "fileFailed": "Could not get {{file}}, so the export does not include it: {{error}}",
+    "emptyMolecule": "Add atoms to export.",
+    "notReady": "The molecule's shape is being computed. Export is available when it is done.",
+    "noFormats": "Choose at least one format.",
+    "phase": {
+      "fetching": "Getting files from the compute service…",
+      "building": "Building the bundle…",
+      "saving": "Saving…"
+    },
+    "savedOne": "Saved {{name}}.",
+    "savedMany": "Saved {{count}} files.",
+    "error": "Export failed: {{error}}",
+    "download": "Download",
+    "cancel": "Stop and close",
+    "close": "Close",
+    "format": {
+      "element": {
+        "json": "JSON: all data (configuration, Z_eff, energies, isotopes, glyphs, orbital list)",
+        "glb": "GLB: 3D orbital shapes (glTF 2.0, units of bohr)",
+        "cube": "cube: orbital wavefunction ψ on a grid (Gaussian cube)",
+        "svg": "SVG: both glyphs (valence and empty slots)",
+        "formulas": "formulas.json: the formulas behind the shapes (LaTeX, MathJSON, test values)"
+      },
+      "molecule": {
+        "json": "JSON: all data (atoms, bonds, electron accounting, VSEPR, energy ledger, computed result)",
+        "glb": "GLB: 3D molecule (atoms as spheres, bonds as cylinders, units of Å)",
+        "cube": "cube: HOMO and LUMO on a grid (from the compute service)",
+        "svg": "SVG: one glyph per atom",
+        "formulas": "formulas.json: the glyph formulas (LaTeX, MathJSON, test values)",
+        "xyz": "XYZ: atom coordinates (Å)",
+        "sdf": "SDF: atoms, bonds and formal charges (MDL V2000)",
+        "molden": "Molden: molecular orbitals (from the compute service)"
+      }
+    }
   }
 }

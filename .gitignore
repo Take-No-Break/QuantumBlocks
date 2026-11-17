@@ -12,3 +12,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.egg-info/
+# Default output directory of the MCP server and CLI export tool (QB_EXPORT_DIR)
+/quantumblocks-exports/

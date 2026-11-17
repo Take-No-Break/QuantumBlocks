@@ -33,6 +33,8 @@ Software licenses were read from each project's own license file through the Git
 | `@react-three/fiber` | npm | @react-three/fiber |
 | `@types/node` | npm | Node.js type definitions (MIT, DefinitelyTyped; used by tests that read `data/`) |
 | `license-checker` | npm | license-checker |
+| `@modelcontextprotocol/server`, `@modelcontextprotocol/client` | npm | MCP TypeScript SDK v2 (§3; client: dev only, for the stdio tests) |
+| `zod` | npm | Zod (§3; tool input schemas of the MCP server) |
 | `pyscf` | PyPI | PySCF |
 | `tblite` | PyPI | tblite |
 | `pyberny` | PyPI | pyberny |
@@ -121,8 +123,28 @@ tblite (GFN2-xTB) has no Windows build, so the fast semi-empirical tier needs WS
 
 | Name | Purpose | License | Source of license | Status |
 |---|---|---|---|---|
-| MCP TypeScript SDK | MCP server | Apache-2.0 for new contributions; older contributions remain MIT (licensing transition stated in the file) | github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE | verified |
-| MCP Python SDK | Alternative MCP server | MIT | github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE | verified |
+| MCP TypeScript SDK v2: `@modelcontextprotocol/server` 2.4.0, `@modelcontextprotocol/client` 2.4.0 (dev), with their dependency `@modelcontextprotocol/core` 2.4.0 | MCP server over stdio (`services/mcp`, ADR 0008); the client only in tests | npm `license` field Apache-2.0. The tarball LICENSE states the MIT → Apache-2.0 transition: new contributions Apache-2.0, contributions without relicensing consent remain MIT; it contains the Apache-2.0 text and an MIT notice ("Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.") | `node_modules/@modelcontextprotocol/server/LICENSE` of the installed 2.4.0 tarball (read 2026-11-11); repository LICENSE github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE | in use |
+| Zod 4.6.7 (`zod`) | Input schemas of the MCP tools (the SDK v2 requires zod ^4.2) | MIT ("Copyright (c) 2025 Colin McDonnell") | `node_modules/zod/LICENSE` of the installed 4.6.7 tarball (read 2026-11-11); github.com/colinhacks/zod | in use |
+| MCP Python SDK | Alternative MCP server | MIT | github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE | verified (not used) |
+
+Installed with `npm install --before=2026-10-28T23:59:59Z` (every package published on or before that date); the lockfile is committed. The v1 line `@modelcontextprotocol/sdk` (1.32.2, MIT) is not used: it is the maintenance line until about January 2027 (ADR 0008).
+
+**npm dependencies of the SDK** (covered by `license-checker`): `jose` 6.2.13, `cross-spawn` 7.0.6, `eventsource` 3.0.7, `eventsource-parser` 3.1.1, `pkce-challenge` 5.0.1, `path-key` 3.1.1, `shebang-command` 2.0.0, `shebang-regex` 3.0.0 (MIT); `isexe` 2.0.0, `which` 2.0.2 (ISC). All of these are pulled in by the client package, which is a dev dependency.
+
+**Code bundled into the SDK `dist` files.** The v2 packages ship third-party code compiled into their own `dist/*.mjs`/`*.cjs` files, so these are not separate npm packages and `license-checker` cannot see them. Their notices are not in the SDK tarball LICENSE. Versions are the `name@version` paths found in the installed 2.4.0 `dist` files (2026-11-11); licenses are each project's published license.
+
+| Bundled package | Version | License | Purpose in the SDK |
+|---|---|---|---|
+| `ajv` | 8.18.0 | MIT | JSON Schema validation (default validator provider) |
+| `ajv-formats` | 3.0.1 | MIT | Format keywords for Ajv |
+| `@cfworker/json-schema` | 4.1.1 | MIT | Alternative JSON Schema validator provider |
+| `content-type` | 1.0.5 | MIT | Content-Type header parsing |
+| `fast-deep-equal` | 3.1.3 | MIT | Deep equality (Ajv dependency) |
+| `json-schema-traverse` | 1.0.0 | MIT | Schema traversal (Ajv dependency) |
+| `fast-uri` | 3.1.8 | BSD-3-Clause | URI parsing (Ajv dependency). Not the same version as any separately installed `fast-uri`. |
+| `json-schema-typed` | 8.0.2 | BSD-2-Clause ("Original source code is copyright (c) 2019-2025 Remy Rylan"; the JSON Schema documentation comments are copyright the IETF Trust and the JSON Schema specification authors, as listed in its LICENSE.md) | JSON Schema draft 2020-12 type declarations, copied with their documentation comments into the server's `dist/types-*.d.mts`/`*.d.cts` files (types only, no runtime code). License read from `LICENSE.md` at tag v8.0.2 of github.com/RemyRylan/json-schema-typed and the npm `license` field of 8.0.2 (2026-11-17); later versions (9.x) are BSD-3-Clause. |
+
+The dev-only client package (`@modelcontextprotocol/client`) also inlines `jose` 6.2.2 type declarations into its `dist` (MIT; `jose` 6.2.13 is installed separately and covered by `license-checker`).
 
 ## 4. On hold and rejected software
 

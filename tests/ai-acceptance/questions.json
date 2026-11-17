@@ -1,0 +1,103 @@
+{
+  "schema": "quantumblocks/ai-acceptance/1",
+  "description": "Fixed question set for the Phase 5 acceptance test (SPEC §4.7, §10; ADR 0008). A fresh AI agent receives only an exported bundle directory and these questions, and answers in the JSON shape given by 'answer_format'. Answers are graded by tests/ai-acceptance/grade.py.",
+  "bundles": {
+    "O": "element bundle for oxygen (Tier A)",
+    "H2O": "molecule bundle for water from the water template, with a computed B3LYP/def2-SVP result (optimize + frequencies + ledger)"
+  },
+  "questions": [
+    {
+      "id": "O-unpaired",
+      "bundle": "O",
+      "text": "How many unpaired electrons does a free oxygen atom have in its ground state?",
+      "answer_format": "integer",
+      "expected": 2
+    },
+    {
+      "id": "O-valence-corners",
+      "bundle": "O",
+      "text": "How many valence electrons does oxygen have, and how many corners does its glyph have in valence mode?",
+      "answer_format": "{\"valence_electrons\": integer, \"corners\": integer}",
+      "expected": { "valence_electrons": 6, "corners": 6 }
+    },
+    {
+      "id": "O-configuration-term",
+      "bundle": "O",
+      "text": "What is the ground-state electron configuration of oxygen, and its term symbol?",
+      "answer_format": "{\"configuration\": string, \"term\": string}",
+      "expected": { "configuration": "[He] 2s2 2p4", "term": "3P2" },
+      "grading": "configuration compared after removing spaces and superscripts; term compared after removing superscripts, subscripts and spaces (so ³P₂ = 3P2)"
+    },
+    {
+      "id": "O-2p-nodes-sign",
+      "bundle": "O",
+      "text": "For the 2p orbitals of oxygen in this bundle: how many radial nodes and how many angular nodes (nodal planes or cones) does each have, and is the wavefunction of 2p_x positive or negative on the +x axis?",
+      "answer_format": "{\"radial_nodes\": integer, \"angular_nodes\": integer, \"sign_2px_on_plus_x\": \"positive\" | \"negative\"}",
+      "expected": { "radial_nodes": 0, "angular_nodes": 1, "sign_2px_on_plus_x": "positive" }
+    },
+    {
+      "id": "O-2p-mean-radius",
+      "bundle": "O",
+      "text": "What is the mean radius <r> of an oxygen 2p orbital in this model, in bohr? Use the effective nuclear charge given in the bundle.",
+      "answer_format": "number (bohr)",
+      "expected": 1.0989,
+      "tolerance": 0.002,
+      "grading": "<r> = (3n^2 - l(l+1)) / (2 Z_eff) with n=2, l=1, Z_eff=4.55 (Slater) = 10/9.1"
+    },
+    {
+      "id": "O-isotope",
+      "bundle": "O",
+      "text": "Which oxygen isotope is the most abundant in nature, is it stable, and what is its natural abundance in percent?",
+      "answer_format": "{\"mass_number\": integer, \"stable\": boolean, \"abundance_percent\": number}",
+      "expected": { "mass_number": 16, "stable": true, "abundance_percent": 99.757 },
+      "tolerance": { "abundance_percent": 0.02 }
+    },
+    {
+      "id": "H2O-lone-pairs",
+      "bundle": "H2O",
+      "text": "How many lone pairs does the oxygen atom of this water molecule have?",
+      "answer_format": "integer",
+      "expected": 2
+    },
+    {
+      "id": "H2O-angle",
+      "bundle": "H2O",
+      "text": "What is the H-O-H angle (a) in the ideal VSEPR model and (b) in the computed (optimized) structure in this bundle, in degrees?",
+      "answer_format": "{\"vsepr_ideal_deg\": number, \"computed_deg\": number}",
+      "expected": { "vsepr_ideal_deg": 109.47, "computed_deg": "from-bundle" },
+      "tolerance": { "vsepr_ideal_deg": 0.1, "computed_deg": 0.5 },
+      "grading": "computed_deg is compared with the angle recomputed by the grader from the computed geometry in the bundle"
+    },
+    {
+      "id": "H2O-ledger",
+      "bundle": "H2O",
+      "text": "In the computed energy ledger of this bundle, which entries release energy (negative values), and what is the total in kJ/mol?",
+      "answer_format": "{\"releasing_entries\": [string], \"total_kJ_per_mol\": number}",
+      "expected": { "releasing_entries": "from-bundle", "total_kJ_per_mol": "from-bundle" },
+      "tolerance": { "total_kJ_per_mol": 1.0 },
+      "grading": "releasing_entries compared as a set of entry kinds (e.g. electronic, thermal-298) against the entries with value < 0 in the bundle's computed ledger"
+    },
+    {
+      "id": "H2O-homo",
+      "bundle": "H2O",
+      "text": "What is the HOMO energy of this water molecule in eV, according to the computed result in the bundle?",
+      "answer_format": "number (eV)",
+      "expected": "from-bundle",
+      "tolerance": 0.05
+    },
+    {
+      "id": "H2O-stationary",
+      "bundle": "H2O",
+      "text": "Is the computed structure a minimum or a saddle point, and how many imaginary frequencies does it have?",
+      "answer_format": "{\"kind\": \"minimum\" | \"saddle\", \"imaginary_frequencies\": integer}",
+      "expected": { "kind": "minimum", "imaginary_frequencies": 0 }
+    },
+    {
+      "id": "H2O-unpaired",
+      "bundle": "H2O",
+      "text": "How many unpaired electrons does this water molecule have?",
+      "answer_format": "integer",
+      "expected": 0
+    }
+  ]
+}

@@ -7,7 +7,7 @@ A browser-based quantum-chemistry calculator for exploring atoms and molecules:
 - **Molecule building blocks.** Combine atoms — including unstable combinations — and see where energy goes in, where it is released, and which electrons are left over.
 - **AI-readable exports.** JSON, glTF, Gaussian cube, SVG and machine-readable formulas, plus an MCP server, so other AI systems can load the same models.
 
-Status: **Phase 4 (compute service).** Element mode shows the periodic table, Tier A 3D orbitals (and Tier B orbitals computed by the service), the glyph in both modes and the full element data with sources. Builder mode combines atoms into molecules with Lewis electron accounting, VSEPR shapes and an approximate energy ledger, and can send a molecule to the local compute service ([services/compute/](services/compute/), PySCF): geometry optimization, molecular orbitals with an energy-level diagram, vibrational frequencies, a computed energy ledger and a stability report. The UI is in Japanese. The datasets are in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/).
+Status: **Phase 5 (AI interface).** Element mode shows the periodic table, Tier A 3D orbitals (and Tier B orbitals from the compute service), the glyph in both modes and the full element data with sources. Builder mode combines atoms into molecules with Lewis electron accounting, VSEPR shapes and an approximate energy ledger, and can send a molecule to the local compute service ([services/compute/](services/compute/), PySCF) for geometry optimization, molecular orbitals, frequencies, a computed energy ledger and a stability report. Every element and molecule can be exported as an AI-readable bundle (JSON, glTF, cube, SVG, XYZ, SDF, Molden, formulas.json with MathJSON), and an MCP server and CLI ([services/mcp/](services/mcp/), [docs/AI_AGENTS.md](docs/AI_AGENTS.md)) give AI agents the same functions. The UI is in Japanese. The datasets are in [data/](data/), built from pinned sources by [tools/data-pipeline/](tools/data-pipeline/) and validated against [schemas/](schemas/).
 
 Run it locally: `npm install`, then `npm run dev` and open http://localhost:5173. For the computed features, also start the compute service (setup in [services/compute/README.md](services/compute/README.md)): `python -m quantumblocks_compute serve` in `services/compute`.
 
@@ -16,6 +16,7 @@ Run it locally: `npm install`, then `npm run dev` and open http://localhost:5173
 | [docs/SPEC.md](docs/SPEC.md) | Product specification, phases, acceptance criteria |
 | [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Every library, dataset and method used, with license and citation |
 | [AGENTS.md](AGENTS.md) | Conventions for AI agents (Codex / GPT) and contributors |
+| [docs/AI_AGENTS.md](docs/AI_AGENTS.md) | For AI agents using QuantumBlocks: export bundles, the MCP server and the CLI |
 | [CLAUDE.md](CLAUDE.md) | Conventions for Claude |
 
 Usage: personal, non-commercial research. Code license: MIT ([LICENSE](LICENSE)); third-party data keeps its own terms. All third-party work is attributed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).

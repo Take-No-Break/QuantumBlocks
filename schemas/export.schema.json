@@ -1,0 +1,750 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumblocks.local/schemas/export.schema.json",
+  "title": "QuantumBlocks export bundle data",
+  "description": "The <id>.json file of an export bundle (SPEC §4.7, ADR 0008): an element or a molecule with every value labelled by its source or method. $defs also define formulas.json (formulasFile) and the glyph definition embedded in the SVG files (glyphDefinition).",
+  "type": "object",
+  "required": ["schema", "kind"],
+  "properties": {
+    "schema": { "const": "quantumblocks/export/1" },
+    "kind": { "enum": ["element", "molecule"] }
+  },
+  "oneOf": [{ "$ref": "#/$defs/elementExport" }, { "$ref": "#/$defs/moleculeExport" }],
+  "$defs": {
+    "nullableNumber": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+    "nullableInteger": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+    "nullableString": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "nullableBoolean": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "stringMap": { "type": "object", "additionalProperties": { "type": "string" } },
+    "fileNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "format", "description"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$" },
+        "format": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "citation", "doi"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "citation": { "type": "string" },
+        "doi": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "common": {
+      "type": "object",
+      "required": ["schema", "id", "title", "generator", "units", "conventions", "approximations", "files", "citations"],
+      "properties": {
+        "schema": { "const": "quantumblocks/export/1" },
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$" },
+        "title": { "type": "string" },
+        "generator": { "type": "string" },
+        "units": { "$ref": "#/$defs/stringMap" },
+        "conventions": { "$ref": "#/$defs/stringMap" },
+        "approximations": { "type": "array", "items": { "type": "string" } },
+        "files": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/fileNote" } },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } }
+      }
+    },
+
+    "elementExport": {
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "unevaluatedProperties": false,
+      "required": ["kind", "summary", "element", "glyphs", "orbitals", "provenance"],
+      "properties": {
+        "kind": { "const": "element" },
+        "summary": { "$ref": "#/$defs/elementSummary" },
+        "element": { "$ref": "https://quantumblocks.local/schemas/element.schema.json" },
+        "glyphs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valence", "slots"],
+          "properties": { "valence": { "$ref": "#/$defs/glyphLayout" }, "slots": { "$ref": "#/$defs/glyphLayout" } }
+        },
+        "orbitals": { "type": "array", "items": { "$ref": "#/$defs/elementOrbital" } },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["generated_by", "sources", "exported_by"],
+          "properties": {
+            "generated_by": { "type": "string" },
+            "sources": { "type": "array", "items": { "type": "string" } },
+            "exported_by": { "type": "string" }
+          }
+        }
+      }
+    },
+    "elementSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "Z", "name_en", "configuration", "configuration_status", "configuration_source", "term_symbol", "term_source", "unpaired_electrons", "total_spin_S", "multiplicity", "spin_source", "valence_electrons", "valence_capacity", "valence_subshells", "glyph_corners", "empty_slots", "has_stable_isotope", "most_abundant_isotope"],
+      "properties": {
+        "symbol": { "type": "string" },
+        "Z": { "type": "integer", "minimum": 1, "maximum": 118 },
+        "name_en": { "type": "string" },
+        "configuration": { "type": "string" },
+        "configuration_status": { "enum": ["evaluated", "theoretical", "predicted"] },
+        "configuration_source": { "type": "string" },
+        "term_symbol": { "$ref": "#/$defs/nullableString" },
+        "term_source": { "$ref": "#/$defs/nullableString" },
+        "unpaired_electrons": { "type": "integer", "minimum": 0 },
+        "total_spin_S": { "type": "number", "minimum": 0 },
+        "multiplicity": { "type": "integer", "minimum": 1 },
+        "spin_source": { "enum": ["term", "hund-rule"] },
+        "valence_electrons": { "type": "integer", "minimum": 0 },
+        "valence_capacity": { "enum": [2, 8, 18, 32] },
+        "valence_subshells": { "type": "array", "items": { "type": "string" } },
+        "glyph_corners": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valence", "slots"],
+          "properties": { "valence": { "type": "integer", "minimum": 0 }, "slots": { "type": "integer", "minimum": 1 } }
+        },
+        "empty_slots": { "type": "integer", "minimum": 0 },
+        "has_stable_isotope": { "type": "boolean" },
+        "most_abundant_isotope": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["A", "nuclide", "natural_abundance_percent", "stable", "half_life_kind", "source"],
+              "properties": {
+                "A": { "type": "integer", "minimum": 1 },
+                "nuclide": { "type": "string" },
+                "natural_abundance_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+                "natural_abundance_uncertainty_percent": { "type": "number", "minimum": 0 },
+                "stable": { "type": "boolean" },
+                "half_life_kind": { "enum": ["stable", "radioactive", "particle-unstable", "unknown"] },
+                "source": { "type": "string" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "glyphLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "radius", "corners", "pairs", "probability_radius", "inner_shells", "valence_electrons", "capacity", "unpaired_electrons"],
+      "properties": {
+        "mode": { "enum": ["valence", "slots"] },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "corners": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["index", "x", "y", "subshell", "ml", "paired"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 0 },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "subshell": { "type": "string" },
+              "ml": { "type": "integer" },
+              "spin": { "enum": [0.5, -0.5] },
+              "paired": { "type": "boolean" }
+            }
+          }
+        },
+        "pairs": { "type": "array", "items": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 } },
+        "probability_radius": { "type": "number", "exclusiveMinimum": 0 },
+        "inner_shells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["n", "electrons", "radius"],
+            "properties": { "n": { "type": "integer", "minimum": 1 }, "electrons": { "type": "integer", "minimum": 1 }, "radius": { "type": "number" } }
+          }
+        },
+        "valence_electrons": { "type": "integer", "minimum": 0 },
+        "capacity": { "enum": [2, 8, 18, 32] },
+        "unpaired_electrons": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "elementOrbital": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "subshell", "n", "l", "m", "occupancy", "spins", "valence", "zeff", "tier", "formula_ref", "mean_radius_bohr", "radial_nodes", "angular_nodes", "psi_on_axes_at_mean_radius"],
+      "properties": {
+        "label": { "type": "string" },
+        "subshell": { "type": "string" },
+        "n": { "type": "integer", "minimum": 1 },
+        "l": { "type": "integer", "minimum": 0 },
+        "m": { "type": "integer" },
+        "occupancy": { "enum": [1, 2] },
+        "spins": { "type": "array", "items": { "enum": [0.5, -0.5] } },
+        "valence": { "type": "boolean" },
+        "zeff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "method"],
+          "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "method": { "type": "string" } }
+        },
+        "tier": { "const": "A" },
+        "formula_ref": { "const": "orbital.psi" },
+        "mean_radius_bohr": { "type": "number", "exclusiveMinimum": 0 },
+        "radial_nodes": { "type": "integer", "minimum": 0 },
+        "angular_nodes": { "type": "integer", "minimum": 0 },
+        "psi_on_axes_at_mean_radius": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["radius_bohr", "+x", "-x", "+y", "-y", "+z", "-z"],
+          "properties": {
+            "radius_bohr": { "type": "number" },
+            "+x": { "type": "number" },
+            "-x": { "type": "number" },
+            "+y": { "type": "number" },
+            "-y": { "type": "number" },
+            "+z": { "type": "number" },
+            "-z": { "type": "number" }
+          }
+        },
+        "isosurface": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fraction", "grid_size", "psi_level", "density_level", "grid_probability", "half_extent_bohr"],
+          "properties": {
+            "fraction": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+            "grid_size": { "type": "integer", "minimum": 8 },
+            "psi_level": { "type": "number", "minimum": 0 },
+            "density_level": { "type": "number", "minimum": 0 },
+            "grid_probability": { "type": "number" },
+            "half_extent_bohr": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+
+    "moleculeExport": {
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "unevaluatedProperties": false,
+      "required": ["kind", "summary", "molecule", "geometry", "accounting", "vsepr", "angles", "ledger_table", "compute", "provenance"],
+      "properties": {
+        "kind": { "const": "molecule" },
+        "summary": { "$ref": "#/$defs/moleculeSummary" },
+        "molecule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["formula", "charge", "multiplicity", "atoms", "bonds"],
+          "properties": {
+            "formula": { "type": "string" },
+            "charge": { "type": "integer" },
+            "multiplicity": { "type": "integer", "minimum": 1 },
+            "atoms": { "type": "array", "items": { "$ref": "#/$defs/moleculeAtom" } },
+            "bonds": { "type": "array", "items": { "$ref": "#/$defs/moleculeBond" } }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "label", "unit", "positions", "builder"],
+          "properties": {
+            "source": { "enum": ["builder", "computed"] },
+            "label": { "type": "string" },
+            "unit": { "const": "angstrom" },
+            "positions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["index", "id", "symbol", "position"],
+                "properties": { "index": { "type": "integer", "minimum": 1 }, "id": { "type": "string" }, "symbol": { "type": "string" }, "position": { "$ref": "#/$defs/vec3" } }
+              }
+            },
+            "builder": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["positions", "residual", "quality", "electron_domains"],
+              "properties": {
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["index", "id", "position"],
+                    "properties": { "index": { "type": "integer", "minimum": 1 }, "id": { "type": "string" }, "position": { "$ref": "#/$defs/vec3" } }
+                  }
+                },
+                "residual": { "type": "number" },
+                "quality": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["closeContacts", "maxAngleDeviation", "converged"],
+                  "properties": {
+                    "closeContacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["a", "b", "distance"],
+                        "properties": { "a": { "type": "string" }, "b": { "type": "string" }, "distance": { "type": "number" } }
+                      }
+                    },
+                    "maxAngleDeviation": { "type": "number" },
+                    "converged": { "type": "boolean" }
+                  }
+                },
+                "electron_domains": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "atom", "position"],
+                    "properties": { "kind": { "enum": ["lone-pair", "radical"] }, "atom": { "type": "string" }, "position": { "$ref": "#/$defs/vec3" } }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "accounting": { "$ref": "#/$defs/moleculeAccount" },
+        "vsepr": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["centers", "note"],
+          "properties": {
+            "centers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "shape", "domains", "idealAngles"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "shape": { "enum": ["single-atom", "terminal", "linear", "trigonal-planar", "bent", "tetrahedral", "trigonal-pyramidal", "trigonal-bipyramidal", "seesaw", "t-shaped", "octahedral", "square-pyramidal", "square-planar", "beyond-vsepr"] },
+                  "domains": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["neighbours", "lonePairs", "radicals"],
+                    "properties": { "neighbours": { "type": "integer", "minimum": 0 }, "lonePairs": { "type": "number", "minimum": 0 }, "radicals": { "type": "integer", "minimum": 0 } }
+                  },
+                  "idealAngles": { "type": "array", "items": { "type": "number" } }
+                }
+              }
+            },
+            "note": { "type": "string" }
+          }
+        },
+        "angles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["centre", "atoms", "label", "vsepr_shape", "ideal_vsepr_deg", "builder_deg", "computed_deg", "computed_method"],
+            "properties": {
+              "centre": { "type": "string" },
+              "atoms": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3 },
+              "label": { "type": "string" },
+              "vsepr_shape": { "$ref": "#/$defs/nullableString" },
+              "ideal_vsepr_deg": { "type": "array", "items": { "type": "number" } },
+              "builder_deg": { "type": "number" },
+              "computed_deg": { "$ref": "#/$defs/nullableNumber" },
+              "computed_method": { "$ref": "#/$defs/nullableString" }
+            }
+          }
+        },
+        "ledger_table": { "$ref": "#/$defs/tableLedger" },
+        "compute": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["result", "summary"],
+              "properties": { "result": { "$ref": "#/$defs/computeResult" }, "summary": { "$ref": "#/$defs/computeSummary" } }
+            }
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["exported_by", "element_data", "accounting", "geometry", "table_ledger", "compute"],
+          "properties": {
+            "exported_by": { "type": "string" },
+            "element_data": { "type": "string" },
+            "accounting": { "type": "string" },
+            "geometry": { "type": "string" },
+            "table_ledger": { "type": "string" },
+            "compute": { "$ref": "#/$defs/nullableString" }
+          }
+        }
+      }
+    },
+    "moleculeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formula", "charge", "multiplicity", "multiplicity_source", "unpaired_electrons", "total_electrons", "total_valence_electrons", "lone_pairs", "geometry_source", "table_ledger_total_kJ", "computed"],
+      "properties": {
+        "formula": { "type": "string" },
+        "charge": { "type": "integer" },
+        "multiplicity": { "type": "integer", "minimum": 1 },
+        "multiplicity_source": { "enum": ["lewis-hund", "user"] },
+        "unpaired_electrons": { "type": "integer", "minimum": 0 },
+        "total_electrons": { "type": "integer" },
+        "total_valence_electrons": { "type": "integer" },
+        "lone_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["atom", "index", "symbol", "lone_pairs"],
+            "properties": { "atom": { "type": "string" }, "index": { "type": "integer" }, "symbol": { "type": "string" }, "lone_pairs": { "type": "number", "minimum": 0 } }
+          }
+        },
+        "geometry_source": { "enum": ["builder", "computed"] },
+        "table_ledger_total_kJ": { "type": "number" },
+        "computed": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["method", "status"],
+              "properties": { "method": { "type": "string" }, "status": { "type": "string" } }
+            }
+          ]
+        }
+      }
+    },
+    "moleculeAtom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "id", "symbol", "Z", "charge", "formal_charge", "lone_pairs", "unpaired_electrons", "empty_slots", "position_angstrom"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 1 },
+        "id": { "type": "string" },
+        "symbol": { "type": "string" },
+        "Z": { "type": "integer", "minimum": 1, "maximum": 118 },
+        "charge": { "type": "integer" },
+        "formal_charge": { "$ref": "#/$defs/nullableInteger" },
+        "lone_pairs": { "$ref": "#/$defs/nullableNumber" },
+        "unpaired_electrons": { "$ref": "#/$defs/nullableInteger" },
+        "empty_slots": { "$ref": "#/$defs/nullableInteger" },
+        "position_angstrom": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "moleculeBond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "a", "b", "atom_indices", "order", "dative", "length_angstrom"],
+      "properties": {
+        "id": { "type": "string" },
+        "a": { "type": "string" },
+        "b": { "type": "string" },
+        "atom_indices": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "order": { "enum": [1, 2, 3] },
+        "dative": { "type": "boolean" },
+        "donor": { "type": "string" },
+        "acceptor": { "type": "string" },
+        "length_angstrom": { "$ref": "#/$defs/nullableNumber" }
+      }
+    },
+    "moleculeAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atoms", "charge", "totalValenceElectrons", "totalElectrons", "unpairedElectrons", "lewisMultiplicity", "multiplicity", "multiplicitySource", "issues"],
+      "properties": {
+        "atoms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "symbol", "valenceElectrons", "charge", "contributed", "shared", "nonbonding", "lonePairs", "unpaired", "emptySlots", "formalCharge", "electronCount", "target", "status", "neighbours", "overbonded", "chargeExceedsValence", "spinModel"],
+            "properties": {
+              "id": { "type": "string" },
+              "symbol": { "type": "string" },
+              "valenceElectrons": { "type": "integer" },
+              "charge": { "type": "integer" },
+              "contributed": { "type": "integer" },
+              "shared": { "type": "integer" },
+              "nonbonding": { "type": "integer" },
+              "lonePairs": { "type": "number" },
+              "unpaired": { "type": "integer" },
+              "emptySlots": { "type": "integer" },
+              "formalCharge": { "type": "integer" },
+              "electronCount": { "type": "integer" },
+              "target": { "$ref": "#/$defs/nullableInteger" },
+              "status": { "enum": ["complete", "deficient", "expanded", "exceeded", "empty", "not-assessed"] },
+              "neighbours": { "type": "integer" },
+              "overbonded": { "type": "boolean" },
+              "chargeExceedsValence": { "type": "boolean" },
+              "spinModel": { "enum": ["ground-state-data", "lewis-hund", "estimate", "not-assessed"] }
+            }
+          }
+        },
+        "charge": { "type": "integer" },
+        "totalValenceElectrons": { "type": "integer" },
+        "totalElectrons": { "type": "integer" },
+        "unpairedElectrons": { "type": "integer" },
+        "lewisMultiplicity": { "type": "integer" },
+        "multiplicity": { "type": "integer" },
+        "multiplicitySource": { "enum": ["lewis-hund", "user"] },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["overbonded", "charge-exceeds-valence", "multiplicity-parity", "multiplicity-needs-promotion", "unknown-atom", "bond-to-missing-atom", "self-bond", "duplicate-bond", "disconnected"] },
+              "atom": { "type": "string" },
+              "bond": { "type": "string" },
+              "requested": { "type": "integer" },
+              "electrons": { "type": "integer" },
+              "lewisUnpaired": { "type": "integer" },
+              "fragments": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "direction": { "enum": ["in", "out", "zero", "no-value"] },
+    "tableLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "process", "unit", "sign", "entries", "total_kJ", "energy_in_kJ", "energy_out_kJ", "complete", "missing_values", "closure_error_kJ", "not_estimated", "releasing_entries"],
+      "properties": {
+        "method": { "type": "string" },
+        "process": { "type": "string" },
+        "unit": { "const": "kJ/mol" },
+        "sign": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "label", "value_kJ", "source", "direction"],
+            "properties": {
+              "kind": { "enum": ["ionization", "attachment", "bond"] },
+              "atom": { "type": "string" },
+              "bond": { "type": "string" },
+              "atoms": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+              "label": { "type": "string" },
+              "electrons": { "type": "integer", "minimum": 1 },
+              "order": { "type": "integer", "minimum": 1, "maximum": 3 },
+              "dative": { "type": "boolean" },
+              "value_kJ": { "$ref": "#/$defs/nullableNumber" },
+              "source": { "enum": ["nist-asd", "nasa-glenn-thermo"] },
+              "derivation": { "type": "string" },
+              "direction": { "$ref": "#/$defs/direction" }
+            }
+          }
+        },
+        "total_kJ": { "type": "number" },
+        "energy_in_kJ": { "type": "number" },
+        "energy_out_kJ": { "type": "number" },
+        "complete": { "type": "boolean" },
+        "missing_values": { "type": "integer", "minimum": 0 },
+        "closure_error_kJ": { "type": "number", "minimum": 0 },
+        "not_estimated": { "type": "array", "items": { "enum": ["promotion-included", "strain", "repulsion", "spin-coupling"] } },
+        "releasing_entries": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "computeResult": {
+      "description": "ComputeResult of the compute service (ADR 0007), copied unchanged. Only the always-present fields are checked here.",
+      "type": "object",
+      "required": ["schema", "status", "messages"],
+      "properties": {
+        "schema": { "const": "quantumblocks/compute-result/1" },
+        "status": { "enum": ["ok", "scf-not-converged", "optimization-not-converged", "dissociated", "unsupported-element", "failed", "timeout", "cancelled"] },
+        "messages": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "orbitalEnergy": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["spin", "index", "energy_hartree", "energy_eV"],
+          "properties": {
+            "spin": { "enum": ["alpha", "beta"] },
+            "index": { "type": "integer", "minimum": 0 },
+            "energy_hartree": { "type": "number" },
+            "energy_eV": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "computeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "tier", "energy_hartree", "homo", "lumo", "gap_eV", "stationary_point", "imaginary_frequencies", "bound", "survives_optimization", "warnings", "ledger", "hartree_in_eV", "hartree_in_eV_source"],
+      "properties": {
+        "status": { "type": "string" },
+        "method": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "object", "required": ["id", "label", "tier"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "tier": { "type": "string" } } }
+          ]
+        },
+        "tier": { "$ref": "#/$defs/nullableString" },
+        "energy_hartree": { "$ref": "#/$defs/nullableNumber" },
+        "homo": { "$ref": "#/$defs/orbitalEnergy" },
+        "lumo": { "$ref": "#/$defs/orbitalEnergy" },
+        "gap_eV": { "$ref": "#/$defs/nullableNumber" },
+        "stationary_point": { "enum": ["minimum", "saddle", "not-computed"] },
+        "imaginary_frequencies": { "$ref": "#/$defs/nullableInteger" },
+        "bound": { "$ref": "#/$defs/nullableBoolean" },
+        "survives_optimization": { "$ref": "#/$defs/nullableBoolean" },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "ledger": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["unit", "sign", "entries", "total_kJ", "releasing_entries"],
+              "properties": {
+                "unit": { "const": "kJ/mol" },
+                "sign": { "type": "string" },
+                "entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["kind", "value_kJ", "direction"],
+                    "properties": { "kind": { "type": "string" }, "value_kJ": { "type": "number" }, "detail": { "type": "string" }, "direction": { "$ref": "#/$defs/direction" } }
+                  }
+                },
+                "total_kJ": { "type": "number" },
+                "releasing_entries": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          ]
+        },
+        "hartree_in_eV": { "const": 27.211386245981 },
+        "hartree_in_eV_source": { "const": "CODATA 2022" }
+      }
+    },
+
+    "mathjson": {
+      "description": "Expression in the project's MathJSON subset (ADR 0008): a number, a symbol, or [operator, …arguments]. The schema checks the structure only; the evaluators (packages/core/src/mathjson.ts, services/compute/src/quantumblocks_compute/mathjson.py) check operators and arity.",
+      "anyOf": [
+        { "type": "number" },
+        { "type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$", "not": { "enum": ["i", "e"] } },
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/mathjson" } }
+      ]
+    },
+    "formula": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "latex", "variables", "parameters", "reference_implementation", "test_vectors"],
+      "anyOf": [
+        { "type": "object", "required": ["expr"], "properties": { "expr": { "$ref": "#/$defs/mathjson" } } },
+        { "type": "object", "required": ["definition"], "properties": { "definition": { "type": "string" } } }
+      ],
+      "properties": {
+        "id": { "enum": ["orbital.radial", "orbital.laguerre", "orbital.angular", "orbital.psi", "orbital.mean_radius", "orbital.isosurface", "glyph.corner_x", "glyph.corner_y", "glyph.probability_radius", "glyph.shell_radius", "zeff.slater"] },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "latex": { "type": "string" },
+        "expr": { "$ref": "#/$defs/mathjson" },
+        "definition": { "type": "string" },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["symbol", "meaning", "unit"],
+            "properties": { "symbol": { "type": "string" }, "meaning": { "type": "string" }, "unit": { "type": "string" } }
+          }
+        },
+        "parameters": { "type": "object" },
+        "reference_implementation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["typescript", "python"],
+          "properties": { "typescript": { "$ref": "#/$defs/nullableString" }, "python": { "$ref": "#/$defs/nullableString" } }
+        },
+        "test_vectors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["inputs", "expected", "tolerance", "source"],
+            "properties": {
+              "inputs": { "type": "object", "additionalProperties": { "type": "number" } },
+              "expected": { "type": "number" },
+              "tolerance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["relative"],
+                "properties": { "relative": { "type": "number", "exclusiveMinimum": 0 } }
+              },
+              "source": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "formulasFile": {
+      "description": "formulas.json (SPEC §6.4 with the ADR 0008 `definition` extension).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "description", "context", "conventions", "expr_format", "evaluators", "test_vector_rule", "formulas"],
+      "properties": {
+        "schema": { "const": "quantumblocks/formulas/1" },
+        "description": { "type": "string" },
+        "context": { "type": "object", "required": ["kind"], "properties": { "kind": { "enum": ["generic", "element", "molecule"] } } },
+        "conventions": { "$ref": "#/$defs/stringMap" },
+        "expr_format": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "operators", "symbol_pattern", "reserved_symbols", "constants", "rules"],
+          "properties": {
+            "name": { "type": "string" },
+            "operators": { "type": "array", "items": { "type": "string" } },
+            "symbol_pattern": { "type": "string" },
+            "reserved_symbols": { "type": "array", "items": { "type": "string" } },
+            "constants": { "$ref": "#/$defs/stringMap" },
+            "rules": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "evaluators": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["typescript", "python"],
+          "properties": { "typescript": { "type": "string" }, "python": { "type": "string" } }
+        },
+        "test_vector_rule": { "type": "string" },
+        "formulas": { "type": "array", "items": { "$ref": "#/$defs/formula" } }
+      }
+    },
+    "glyphDefinition": {
+      "description": "JSON inside <metadata><qb:glyph xmlns:qb=\"https://quantumblocks.local/ns/glyph/1\"> of a glyph SVG.",
+      "type": "object",
+      "required": ["schema", "kind", "formula_ids", "coordinates", "parameters", "corners", "source"],
+      "properties": {
+        "schema": { "const": "quantumblocks/glyph/1" },
+        "kind": { "enum": ["element", "molecule-atom"] },
+        "formula_ids": { "type": "array", "items": { "type": "string" } },
+        "coordinates": { "type": "string" },
+        "parameters": {
+          "type": "object",
+          "required": ["cx", "cy", "R", "N"],
+          "properties": { "cx": { "type": "number" }, "cy": { "type": "number" }, "R": { "type": "number" }, "N": { "type": "integer", "minimum": 0 } }
+        },
+        "corners": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index", "x", "y"],
+            "properties": { "index": { "type": "integer", "minimum": 0 }, "x": { "type": "number" }, "y": { "type": "number" } }
+          }
+        },
+        "source": { "type": "string" }
+      }
+    }
+  }
+}
