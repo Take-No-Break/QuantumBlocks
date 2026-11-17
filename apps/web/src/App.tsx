@@ -1,6 +1,7 @@
 import type { ElementRecord } from "@quantumblocks/core";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AppMenu } from "./components/AppMenu.js";
 import { GlyphView } from "./components/GlyphView.js";
 import { InfoPanel } from "./components/InfoPanel.js";
 import { OrbitalPanel, type ViewSettings } from "./components/OrbitalPanel.js";
@@ -108,6 +109,7 @@ export function App() {
             {t("mode.builder")}
           </button>
         </nav>
+        <AppMenu />
       </header>
 
       {mode === "builder" ? (

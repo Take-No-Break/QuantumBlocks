@@ -1239,3 +1239,68 @@ tr.total td {
   justify-content: flex-end;
   margin-top: 10px;
 }
+
+/* Toolbar: language switch and Credits (ADR 0009) */
+.app-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-switch {
+  display: flex;
+  gap: 0;
+}
+
+.language-switch button + button {
+  margin-left: -1px;
+}
+
+.app-menu button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.credits-dialog {
+  width: min(1100px, calc(100vw - 32px));
+}
+
+.credits-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: -16px;
+  background: var(--surface);
+  padding: 4px 0 8px;
+}
+
+.credits h3 {
+  font-size: 1rem;
+  margin: 18px 0 6px;
+}
+
+.credits-table {
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+
+.credits table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.credits th,
+.credits td {
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.credits th {
+  background: var(--bg);
+}

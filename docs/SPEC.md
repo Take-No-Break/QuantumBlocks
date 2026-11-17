@@ -23,7 +23,7 @@ QuantumBlocks is a browser-based application and **quantum-chemistry calculator*
 
 - Personal, **non-commercial research**. No revenue.
 - Every third-party library, dataset and scientific method used must be **listed and attributed** (see §12 and `docs/THIRD_PARTY.md`), even though the use is non-commercial.
-- UI language: **Japanese first**, English later (all strings go through i18n from day one).
+- UI language: **Japanese first**, English added in Phase 6a (all strings go through i18n from day one).
 - Code, documentation, commit messages and comments are written in **English**.
 
 ### 1.2 Out of scope (for now)
@@ -182,7 +182,7 @@ A plain command-line interface with the same functions is provided for agents wi
 
 ### 4.9 Localization
 
-- All UI text through i18n keys. `ja` complete at first release, `en` added later.
+- All UI text through i18n keys. `ja` is the default; `en` was added in Phase 6a, with a language switch in the toolbar that is remembered per browser ([ADR 0009](decisions/0009-phase-6-scope.md)).
 - Scientific symbols (orbital labels, units, formulas) are not translated.
 
 ---
@@ -370,7 +370,7 @@ Correction (2026-11-07): the first draft said PySCF needs WSL2. That was wrong. 
 | **3 Builder (browser)** | Blocks, bonds, electron accounting, lone pairs / radicals / slots, VSEPR geometry, table-based energy estimate (labeled approximate) | CO₂ linear (180°), H₂O bent, CH₄ tetrahedral; electron accounting correct for a fixed test set incl. radicals and ions |
 | **4 Compute service** | PySCF service (native Windows) + xTB (WSL2), Tier B atomic orbitals, molecular orbitals, geometry optimization, energy ledger, stability report | Reference molecules within stated tolerance of NIST CCCBDB values; ledger closure check passes; unstable test structures produce a report instead of an error |
 | **5 AI interface** | Export bundles, `formulas.json`, MCP server, CLI, agent documentation | Claude and GPT, given only an exported bundle, answer the fixed question set correctly; formula test vectors reproduce in both TS and Python |
-| **6 Advanced** | Barrier search + Eyring lifetime class, Tier C relativistic, English UI, collaborator onboarding | Defined at the start of the phase |
+| **6 Advanced** | Barrier search + Eyring lifetime class, Tier C relativistic, English UI, collaborator onboarding | Split into sub-phases 6a–6d, each with its own gate: [ADR 0009](decisions/0009-phase-6-scope.md) |
 
 Each phase ends with tests passing, a review (GPT review when available, see §13), and owner sign-off.
 

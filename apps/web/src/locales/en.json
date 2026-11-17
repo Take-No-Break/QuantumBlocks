@@ -580,5 +580,15 @@
         "molden": "Molden: molecular orbitals (from the compute service)"
       }
     }
+  },
+  "language": {
+    "label": "Display language"
+  },
+  "credits": {
+    "open": "Credits",
+    "title": "Credits (libraries, data and methods used)",
+    "close": "Close",
+    "loading": "Loading…",
+    "intro": "This is the third-party register docs/THIRD_PARTY.md as it is ({{tables}} tables, {{entries}} rows)."
   }
 }

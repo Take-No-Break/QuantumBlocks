@@ -83,7 +83,7 @@ function NuclideTable({ nuclides, symbol }: { nuclides: readonly Nuclide[]; symb
 
 /** `actions`: controls shown under the element header (the export button). */
 export function InfoPanel({ element, actions }: { element: ElementRecord; actions?: ReactNode }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { ground_state: gs, standard_atomic_weight: weight, isotopes, energies } = element;
   const natural = isotopes.nuclides.filter((n) => n.natural_abundance_percent || n.half_life.kind === "stable");
   const sources = [...new Set([...element.provenance.sources])];
@@ -94,7 +94,21 @@ export function InfoPanel({ element, actions }: { element: ElementRecord; action
         <span className="big-symbol">{element.symbol}</span>
         <div>
           <h2>
-            {element.name.ja} <span className="muted">{element.name.en}</span>
+            {i18n.resolvedLanguage === "en" ? (
+              <>
+                {element.name.en}{" "}
+                <span className="muted" lang="ja">
+                  {element.name.ja}
+                </span>
+              </>
+            ) : (
+              <>
+                {element.name.ja}{" "}
+                <span className="muted" lang="en">
+                  {element.name.en}
+                </span>
+              </>
+            )}
           </h2>
           <p>
             Z = {element.Z} · {t(`category.${element.category}`)} · {t("info.period", { period: element.position.period })}
