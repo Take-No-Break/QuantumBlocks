@@ -15,6 +15,11 @@ import importlib.util
 from dataclasses import dataclass, field
 
 MAX_SUPPORTED_Z = 86
+#: Tier C (all-electron scalar-relativistic X2C with Dyall basis sets) covers every element.
+MAX_SUPPORTED_Z_TIER_C = 118
+#: From this atomic number on, ground-state configurations are theoretical (SPEC §5) and every
+#: result is labelled as a prediction.
+PREDICTED_FROM_Z = 104
 #: def2 basis sets use the def2 effective core potentials from this atomic number on.
 ECP_FROM_Z = 37
 
@@ -50,6 +55,22 @@ LYP_1988 = Citation(
     "b3lyp-lyp",
     "C. Lee, W. Yang, R. G. Parr, Development of the Colle-Salvetti correlation-energy formula "
     "into a functional of the electron density, Phys. Rev. B 37, 785 (1988).",
+)
+X2C_1E = Citation(
+    "x2c-1e",
+    "W. Liu, D. Peng, Exact two-component Hamiltonians revisited, J. Chem. Phys. 131, 031104 "
+    "(2009); scalar (spin-free) one-electron X2C as implemented in PySCF.",
+)
+DYALL = Citation(
+    "dyall",
+    "K. G. Dyall, relativistic double-zeta basis sets (dyall.v2z) for the s, p, d and f elements, "
+    "Theor. Chem. Acc. (series of papers, 1998-2016), as distributed with PySCF 2.15; each element's "
+    "original reference is listed by the Basis Set Exchange.",
+)
+MURA_KNOWLES = Citation(
+    "mura-knowles",
+    "M. E. Mura, P. J. Knowles, Improved radial grids for quadrature in molecular density-functional "
+    "calculations, J. Chem. Phys. 104, 9848 (1996).",
 )
 GFN2 = Citation(
     "gfn2-xtb",
@@ -115,6 +136,12 @@ _VALIDATION_HF = (
     "Not validated against reference data in this project: tests/test_reference.py covers "
     "B3LYP only. Hartree-Fock has no electron correlation; treat its energies as qualitative."
 )
+_VALIDATION_X2C = (
+    "Checked by tests/test_tier_c.py: first ionization energies of Au and Hg within ±0.3 eV and "
+    "of Pb within ±0.5 eV of NIST ASD (B3LYP), and for Au and Hg closer to NIST than the "
+    "non-relativistic result with the same basis. Scalar relativity only: spin-orbit coupling is "
+    "not included, which matters for open p shells (Pb, Bi, Tl) and the superheavy elements."
+)
 _VALIDATION_XTB = (
     "Not validated against reference data in this project. The Linux CI job runs smoke tests "
     "of the GFN2-xTB code path only."
@@ -132,6 +159,13 @@ class MethodSpec:
     description: str
     validation: str
     citations: tuple[Citation, ...] = field(default_factory=tuple)
+    #: None (non-relativistic, def2 ECPs from Z = 37) or "sfx2c1e" (all-electron, no ECP).
+    relativistic: str | None = None
+    max_z: int = MAX_SUPPORTED_Z
+
+    @property
+    def uses_ecp(self) -> bool:
+        return self.engine == "pyscf" and self.relativistic is None
 
     @property
     def is_dft(self) -> bool:
@@ -175,6 +209,38 @@ METHODS: dict[str, MethodSpec] = {
             "more accurate, slower.",
             validation=_VALIDATION_TZVP,
             citations=(PYSCF, DEF2, BECKE_1993, LYP_1988),
+        ),
+        MethodSpec(
+            id="b3lyp-x2c/dyall-v2z",
+            label="B3LYP sfX2C-1e / Dyall v2z",
+            tier="C",
+            engine="pyscf",
+            xc="b3lyp",
+            basis="dyall-v2z",
+            description="Scalar-relativistic (spin-free exact two-component, one-electron) B3LYP "
+            "with the all-electron Dyall double-zeta basis and the Mura-Knowles radial grid; covers "
+            "every element up to Z = 118. Spin-orbit coupling is not included. Results for Z >= 104 "
+            "are predictions.",
+            validation=_VALIDATION_X2C,
+            citations=(PYSCF, X2C_1E, DYALL, BECKE_1993, LYP_1988, MURA_KNOWLES),
+            relativistic="sfx2c1e",
+            max_z=MAX_SUPPORTED_Z_TIER_C,
+        ),
+        MethodSpec(
+            id="hf-x2c/dyall-v2z",
+            label="Hartree-Fock sfX2C-1e / Dyall v2z",
+            tier="C",
+            engine="pyscf",
+            xc=None,
+            basis="dyall-v2z",
+            description="Scalar-relativistic (spin-free X2C-1e) Hartree-Fock with the all-electron "
+            "Dyall double-zeta basis; covers every element up to Z = 118. Results for Z >= 104 are "
+            "predictions.",
+            validation="Not validated against reference data in this project (the Tier C test covers B3LYP). "
+            + _VALIDATION_HF.split(": ", 1)[-1].split(". ", 1)[-1],
+            citations=(PYSCF, X2C_1E, DYALL),
+            relativistic="sfx2c1e",
+            max_z=MAX_SUPPORTED_Z_TIER_C,
         ),
         MethodSpec(
             id="gfn2-xtb",
@@ -230,8 +296,11 @@ def uses_ecp(symbol: str) -> bool:
     return atomic_number(symbol) >= ECP_FROM_Z
 
 
-def ecp_for(symbols: list[str], basis: str) -> dict[str, str]:
-    """ECP assignment for PySCF: the def2 ECP of the same name for every element with Z > 36."""
+def ecp_for(symbols: list[str], basis: str, method: MethodSpec | None = None) -> dict[str, str]:
+    """ECP assignment for PySCF: the def2 ECP of the same name for every element with Z > 36.
+    All-electron relativistic methods (Tier C) use no ECP."""
+    if method is not None and not method.uses_ecp:
+        return {}
     return {s: basis for s in sorted(set(symbols)) if uses_ecp(s)}
 
 
@@ -262,9 +331,9 @@ def element_supported(symbol: str, method_id: str) -> bool:
         z = atomic_number(symbol)
     except ValueError:
         return False
-    if not 1 <= z <= MAX_SUPPORTED_Z:
-        return False
     method = get_method(method_id)
+    if not 1 <= z <= method.max_z:
+        return False
     if method.engine == "xtb":
         return True
     return _basis_has_element(method.basis, symbol)
@@ -277,7 +346,8 @@ def unsupported_elements(symbols: list[str], method_id: str) -> list[str]:
 def supported_atomic_numbers(method_id: str) -> list[int]:
     from .chemistry import element_symbol
 
-    return [z for z in range(1, MAX_SUPPORTED_Z + 1) if element_supported(element_symbol(z), method_id)]
+    max_z = get_method(method_id).max_z
+    return [z for z in range(1, max_z + 1) if element_supported(element_symbol(z), method_id)]
 
 
 def method_reference(method_id: str) -> dict:
@@ -308,13 +378,14 @@ def catalog() -> list[dict]:
                 "available": is_available(m.id),
                 "reason": unavailable_reason(m.id),
                 "elements": {
-                    "max_z": MAX_SUPPORTED_Z,
+                    "max_z": m.max_z,
                     "supported_z": supported_atomic_numbers(m.id),
                     "ecp": (
                         f"def2 effective core potentials for Z >= {ECP_FROM_Z}"
-                        if m.engine == "pyscf"
-                        else None
+                        if m.uses_ecp
+                        else ("none (all-electron, scalar-relativistic X2C)" if m.relativistic else None)
                     ),
+                    "predicted_from_z": PREDICTED_FROM_Z if m.max_z > PREDICTED_FROM_Z else None,
                 },
             }
         )

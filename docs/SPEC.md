@@ -196,7 +196,7 @@ The program always shows which tier produced a value.
 | **A — analytic approximation** | Hydrogen-like orbitals with an effective nuclear charge Z_eff (Clementi–Raimondi values where available, Slater's rules otherwise); real spherical harmonics | All 118 elements, instant | Browser |
 | **B — ab initio atoms and molecules** | Hartree–Fock / DFT with PySCF; scalar-relativistic effective core potentials for heavy elements | Elements with suitable basis sets (target: Z ≤ 86 first) | Compute service |
 | **B' — fast semi-empirical** | GFN2-xTB (via tblite) for geometry, quick energies, large or exotic molecules | Z ≤ 86 | Compute service |
-| **C — relativistic** | X2C Hamiltonian with all-electron relativistic basis sets | Heavier elements where basis sets exist; superheavy elements flagged as predicted | Compute service (later phase) |
+| **C — relativistic** | Scalar-relativistic X2C (spin-free X2C-1e) with the all-electron Dyall v2z basis; no spin–orbit coupling ([ADR 0011](decisions/0011-tier-c-relativistic.md)) | All 118 elements; Z ≥ 104 flagged as predicted | Compute service (Phase 6c) |
 
 Known limits that are stated in the UI and in exports:
 
@@ -421,7 +421,7 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 | 8 | ~~geomeTRIC vs pyberny~~ — **decided: pyberny** ([ADR 0003](decisions/0003-license-and-geometry-optimizer.md)) | Owner |
 | 5 | T-san's GitHub account and role | Owner |
 | 6 | ~~Open source of bond-energy reference values for the Phase 3 approximate ledger~~ — **decided: average bond energies derived from the NASA Glenn thermodynamic database (Apache-2.0)**; records citing TRC or Barin excluded; four records whose enthalpy of formation cites TRC (C₂H₄, C₂H₂, CH₃OH, CF₄) are kept by owner decision of 2026-11-10 ([ADR 0006](decisions/0006-molecule-builder.md), THIRD_PARTY.md §5) | Owner |
-| 7 | Basis-set and method coverage for Z > 86 (Tier C) | Claude, Phase 4 |
+| 7 | ~~Basis-set and method coverage for Z > 86 (Tier C)~~ — **decided: sfX2C-1e with Dyall v2z for Z = 1–118** ([ADR 0011](decisions/0011-tier-c-relativistic.md)) | Claude, Phase 6c |
 
 ## 15. Risks
 

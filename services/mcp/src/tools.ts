@@ -597,11 +597,11 @@ async function attachJob(ctx: ToolContext, m: BuiltMolecule, jobId: string, wait
 
 export const compute = define({
   name: "compute",
-  title: "Compute molecule (Tier B)",
+  title: "Compute molecule (Tier B / C)",
   description: `Run a quantum-chemical calculation of a built molecule on the local QuantumBlocks compute service (PySCF; QB_COMPUTE_URL, default http://127.0.0.1:8765) and wait for it up to timeout_s. Returns status, total energy, the computed geometry with bond lengths and angles, HOMO and LUMO (hartree and eV), harmonic frequencies, the computed energy ledger and the stability report, each labelled with the method. With "saddle" it runs a barrier search and also returns "barrier" (saddle point, endpoints, barriers, lifetime class). The full result is stored with the molecule for export. If the wait ends first, the job keeps running: call compute again with job_id to keep waiting. If the service is not running, the result says how to start it (${SERVE_COMMAND}).`,
   inputSchema: z.object({
     ...moleculeRefShape,
-    method: z.string().default(DEFAULT_METHOD).describe('Method id from the service catalog, e.g. "b3lyp/def2-svp" (default), "hf/def2-svp", "b3lyp/def2-tzvp", "gfn2-xtb" (xTB needs Linux/WSL); the service lists them at GET /methods'),
+    method: z.string().default(DEFAULT_METHOD).describe('Method id from the service catalog, e.g. "b3lyp/def2-svp" (default), "hf/def2-svp", "b3lyp/def2-tzvp", "gfn2-xtb" (xTB needs Linux/WSL), and Tier C "b3lyp-x2c/dyall-v2z" (scalar-relativistic, all-electron, every element up to Og); the service lists them at GET /methods'),
     tasks: z
       .object({
         optimize: z.boolean().default(true).describe("Optimize the geometry first (default true)"),
@@ -792,7 +792,7 @@ async function fetchComputeFiles(ctx: ToolContext, m: BuiltMolecule, formats: Re
   const job = m.compute;
   if (!job?.result || job.state !== "done") return out;
   const result = job.result as ComputeResultInput;
-  const label = result.method?.label ?? result.method?.id ?? job.method;
+  const label = `${result.method?.label ?? result.method?.id ?? job.method}, Tier ${result.method?.tier ?? "B"}`;
   const tasks: { file: string; run: (timeoutMs: number) => Promise<void> }[] = [];
   if (formats.has("molden") && result.orbitals) {
     tasks.push({
@@ -817,7 +817,7 @@ async function fetchComputeFiles(ctx: ToolContext, m: BuiltMolecule, formats: Re
             content,
             description:
               `Molecular orbital ${orbital} (${ref.spin} spin, 0-based index ${ref.index}, ε = ${ref.energy_hartree} hartree = ${(ref.energy_hartree * HARTREE_IN_EV).toFixed(3)} eV) ` +
-              `from the compute service (${label}, Tier B); ${MO_CUBE_SIZE}³ grid, bohr, ψ in bohr^-3/2.`,
+              `from the compute service (${label}); ${MO_CUBE_SIZE}³ grid, bohr, ψ in bohr^-3/2.`,
           });
         },
       });

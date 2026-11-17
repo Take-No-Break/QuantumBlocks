@@ -22,6 +22,8 @@ describe("normalizeResult", () => {
     for (const section of ["geometry", "scf", "orbitals", "frequencies", "ledger", "stability", "timing_s"] as const) expect(r[section]).toBeUndefined();
     // The label falls back to the requested method instead of reading result.method.label.
     expect(resultMethodLabel(r, "b3lyp/def2-svp")).toBe("b3lyp/def2-svp");
+    // With a method section the tier travels with the label (Tier B and Tier C methods exist).
+    expect(resultMethodLabel({ ...r, method: { id: "b3lyp-x2c/dyall-v2z", label: "B3LYP sfX2C-1e / Dyall v2z", tier: "C", citations: [] } })).toBe("B3LYP sfX2C-1e / Dyall v2z, Tier C");
   });
 
   it("is applied to the job status, so a cancelled job's result is safe to render", () => {

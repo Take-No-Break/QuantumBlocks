@@ -225,5 +225,11 @@ export function normalizeResult(value: unknown): ComputeResult | undefined {
 
 /** The method's display label, falling back to its id and then to `fallback`. */
 export function resultMethodLabel(result: ComputeResult | null | undefined, fallback = ""): string {
-  return result?.method?.label || result?.method?.id || fallback;
+  return withTier(result?.method?.label || result?.method?.id || fallback, result?.method?.tier);
+}
+
+/** "B3LYP / def2-SVP, Tier B": the accuracy tier travels with every method label (SPEC §5),
+ * because the service offers Tier B and Tier C methods (ADR 0011). */
+export function withTier(label: string, tier: string | undefined): string {
+  return tier && label ? `${label}, Tier ${tier}` : label;
 }

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { prepareMoDiagram } from "../../compute/mo.js";
 import { buildMoleculeRequest, DEFAULT_METHOD, methodProblem } from "../../compute/request.js";
-import { resultMethodLabel } from "../../compute/result.js";
+import { resultMethodLabel, withTier } from "../../compute/result.js";
 import type { ServiceState } from "../../compute/service.js";
 import { HARTREE_KJ_MOL, type MethodInfo, type Vec3 } from "../../compute/types.js";
 import { KNOWN_STAGES, latestProgress, useElapsed, type useCompute } from "../../compute/useCompute.js";
@@ -151,7 +151,7 @@ export function ComputePanel(props: ComputePanelProps) {
         <p className="muted compute-detail">
           {progress.optimizeStep !== undefined && <span>{t("compute.optimizeStep", { step: progress.optimizeStep })} · </span>}
           {progress.step !== undefined && progress.stage !== "optimize" && <span>{t("compute.step", { step: progress.step })} · </span>}
-          {progress.energy !== undefined && <span>{t("compute.energy", { energy: progress.energy.toFixed(8), method: method?.label ?? methodId })}</span>}
+          {progress.energy !== undefined && <span>{t("compute.energy", { energy: progress.energy.toFixed(8), method: withTier(method?.label ?? methodId, method?.tier) })}</span>}
         </p>
       )}
 
