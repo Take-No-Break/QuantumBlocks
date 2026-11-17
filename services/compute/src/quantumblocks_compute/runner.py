@@ -67,6 +67,13 @@ def _symbol(raw: str) -> str:
         return raw
 
 
+def _z_or_zero(symbol: str) -> int:
+    try:
+        return atomic_number(symbol)
+    except ValueError:
+        return 0
+
+
 def parse_request(request: dict) -> JobInput:
     if not isinstance(request, dict):
         raise RequestError("the request must be a JSON object")
@@ -299,6 +306,15 @@ def run_job(request: dict, progress: Progress | None = None) -> tuple[dict, dict
     try:
         job = parse_request(request)
         result["method"] = method_reference(job.method.id)
+        from .methods import PREDICTED_FROM_Z
+
+        superheavy = sorted({s for s in job.symbols if _z_or_zero(s) >= PREDICTED_FROM_Z}, key=_z_or_zero)
+        if superheavy:
+            result["messages"].append(
+                f"Prediction: {', '.join(superheavy)} (Z >= {PREDICTED_FROM_Z}) have no measured ground-state "
+                "configuration; every result for them is a theoretical prediction. Spin-orbit coupling, which "
+                "is large for these elements, is not included."
+            )
         missing = unsupported_elements(job.symbols, job.method.id)
         if missing:
             result["status"] = "unsupported-element"

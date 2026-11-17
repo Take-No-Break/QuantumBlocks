@@ -11,7 +11,7 @@ from quantumblocks_compute import methods
 
 def test_catalog_has_the_adr_methods_in_order() -> None:
     ids = [m["id"] for m in methods.catalog()]
-    assert ids == ["hf/def2-svp", "b3lyp/def2-svp", "b3lyp/def2-tzvp", "gfn2-xtb"]
+    assert ids == ["hf/def2-svp", "b3lyp/def2-svp", "b3lyp/def2-tzvp", "b3lyp-x2c/dyall-v2z", "hf-x2c/dyall-v2z", "gfn2-xtb"]
     assert methods.DEFAULT_METHOD == "b3lyp/def2-svp"
 
 
@@ -19,13 +19,20 @@ def test_catalog_entries_are_complete_and_json_serializable() -> None:
     catalog = methods.catalog()
     json.dumps(catalog, allow_nan=False)
     tiers = {m["id"]: m["tier"] for m in catalog}
-    assert tiers == {"hf/def2-svp": "B", "b3lyp/def2-svp": "B", "b3lyp/def2-tzvp": "B", "gfn2-xtb": "B'"}
+    assert tiers == {
+        "hf/def2-svp": "B",
+        "b3lyp/def2-svp": "B",
+        "b3lyp/def2-tzvp": "B",
+        "b3lyp-x2c/dyall-v2z": "C",
+        "hf-x2c/dyall-v2z": "C",
+        "gfn2-xtb": "B'",
+    }
     for m in catalog:
         assert m["label"] and m["label"].isascii()  # English labels
         assert m["description"]
         assert m["validation"]
         assert m["citations"]
-        assert m["elements"]["max_z"] == 86
+        assert m["elements"]["max_z"] == (118 if m["tier"] == "C" else 86)
         assert isinstance(m["available"], bool)
         assert (m["reason"] is None) == m["available"]
 

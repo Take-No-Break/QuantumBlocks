@@ -1,5 +1,6 @@
 // Tier A / Tier B switch for the element view's orbital panel (ADR 0007, "Tier B atomic orbitals").
 import { useTranslation } from "react-i18next";
+import { withTier } from "../../compute/result.js";
 import type { ServiceState } from "../../compute/service.js";
 import { MethodSelect, MethodSummary, ServiceOffline } from "./MethodInfo.js";
 
@@ -59,7 +60,7 @@ export function TierBToggle(props: TierBControls) {
                 : props.phase === "error"
                   ? t("compute.tierB.error", { error: props.error ?? "" })
                   : props.phase === "done"
-                    ? t("compute.tierB.ready", { method: method?.label ?? props.method })
+                    ? t("compute.tierB.ready", { method: withTier(method?.label ?? props.method, method?.tier) })
                     : ""}
           </p>
           {props.unmatched.length > 0 && props.phase === "done" && <p className="note">{t("compute.tierB.unmatched", { labels: props.unmatched.join(", ") })}</p>}

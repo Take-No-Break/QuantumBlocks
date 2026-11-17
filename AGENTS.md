@@ -29,7 +29,7 @@ To *use* QuantumBlocks as an AI agent (export bundles, MCP server, CLI), read [d
 
 - Claude: developer (initial phases).
 - GPT / Codex: independent reviewer at phase ends and before pull requests.
-- T-san: collaborator (joins later).
+- T-san: the owner's workspace application that runs Claude, Codex / GPT and the GitHub CLI together (SPEC §13); it follows these rules like any agent.
 
 ## Layout (planned)
 

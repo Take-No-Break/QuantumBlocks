@@ -170,6 +170,7 @@ The dev-only client package (`@modelcontextprotocol/client`) also inlines `jose`
 | Japanese element names | `name.ja` in the element data | Names are facts; entered by the maintainers (`tools/data-pipeline/sources/element_names_ja.tsv`) | in use — **not yet checked against the Chemical Society of Japan list** |
 | IAEA LiveChart of Nuclides | Optional convenience access to nuclear data | Could not be read: the IAEA NDS site refuses automated requests (HTTP 402) | unverified — not used; NUBASE2020 is used directly |
 | PubChem Periodic Table | Optional cross-check | PubChem citation page blocked by a browser check; NCBI policy defers to each data's copyright holder | unverified — not used as a data source |
+| Dyall relativistic basis sets (`dyall-v2z`, bundled in PySCF 2.15) — K. G. Dyall, Theor. Chem. Acc. (series 1998–2016); per-element references via Basis Set Exchange | Tier C all-electron calculations, Z = 1–118 (ADR 0011) | Published scientific values; distributed in the PySCF package (Apache-2.0); citation required (BSE) | in use — **per-element citations not yet generated (needs the BSE library); re-check before public release** |
 | Basis sets (bundled in PySCF, catalogued by Basis Set Exchange) | Tier B/C calculations | BSE asks to cite B. P. Pritchard et al., J. Chem. Inf. Model. 59, 4814 (2019), doi:10.1021/acs.jcim.9b00725; each basis set also has its own original references, generated with the BSE library | verified (citation requirement) |
 
 ## 6. Scientific methods and published values (citations)
@@ -184,6 +185,8 @@ The dev-only client package (`@modelcontextprotocol/client`) also inlines `jose`
 | GFN2-xTB | C. Bannwarth, S. Ehlert, S. Grimme, J. Chem. Theory Comput. 15, 1652 (2019) | from prior knowledge; re-check when used |
 | PySCF | Q. Sun et al., J. Chem. Phys. 153, 024109 (2020) | from prior knowledge; re-check when used |
 | Eyring equation | H. Eyring, J. Chem. Phys. 3, 107 (1935) | in use (lifetime class, ADR 0010; `lifetime.ts`, `lifetime.py`); citation from prior knowledge, re-check |
+| Spin-free one-electron exact two-component Hamiltonian (sfX2C-1e) | W. Liu, D. Peng, J. Chem. Phys. 131, 031104 (2009) (as implemented in PySCF) | in use (Tier C, ADR 0011); citation from prior knowledge, re-check |
+| Mura–Knowles radial grid | M. E. Mura, P. J. Knowles, J. Chem. Phys. 104, 9848 (1996) | in use (Tier C DFT grids, ADR 0011); citation from prior knowledge, re-check |
 | Partitioned rational-function optimization (P-RFO, eigenvector following) | J. Baker, J. Comput. Chem. 7, 385 (1986) | in use (saddle search, `saddle.py`, own implementation, ADR 0010); citation from prior knowledge, re-check |
 | Bofill Hessian update | J. M. Bofill, J. Comput. Chem. 15, 1 (1994) | in use (saddle search); citation from prior knowledge, re-check |
 | Müller–Brown potential | K. Müller, L. D. Brown, Theor. Chim. Acta 53, 75 (1979) | test surface only (`test_saddle.py`); citation from prior knowledge, re-check |

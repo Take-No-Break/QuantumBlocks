@@ -31,7 +31,7 @@ export const SERVER_VERSION: string = (() => {
 })();
 
 const INSTRUCTIONS =
-  "QuantumBlocks: element data, Tier A orbitals (hydrogen-like, Slater Z_eff), glyphs, a molecule builder (Lewis accounting, VSEPR, table energy ledger), Tier B calculations through the local compute service, and AI-readable export bundles. " +
+  "QuantumBlocks: element data, Tier A orbitals (hydrogen-like, Slater Z_eff), glyphs, a molecule builder (Lewis accounting, VSEPR, table energy ledger), Tier B (and scalar-relativistic Tier C) calculations through the local compute service, and AI-readable export bundles. " +
   "Every number carries its source or method label; Tier A and builder values are models, not exact results. Units: orbitals in bohr, molecule coordinates in Å, energies in hartree/eV/kJ/mol as labelled. " +
   "Typical flow: build_molecule → compute (optional, needs the compute service) → export. See docs/AI_AGENTS.md.";
 
