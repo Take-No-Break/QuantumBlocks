@@ -1189,3 +1189,53 @@ tr.total td {
   flex: 1 0 340px;
   min-height: 340px;
 }
+
+/* Export (Phase 5, ADR 0008) */
+.panel-actions {
+  margin: 6px 0;
+}
+
+.export-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.export-dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.export-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.export-dialog fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 4px 10px 6px;
+}
+
+.export-dialog legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.export-dialog .check input {
+  margin-right: 6px;
+}
+
+.export-status:empty {
+  display: none;
+}
+
+.export-actions {
+  justify-content: flex-end;
+  margin-top: 10px;
+}

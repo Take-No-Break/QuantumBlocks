@@ -87,6 +87,11 @@ CORS allows only `http://localhost:5173`, `http://127.0.0.1:5173`, `http://local
 | `GET /jobs/{id}` | JobStatus: `state`, progress `events`, `result` (ComputeResult) when finished | 404 |
 | `DELETE /jobs/{id}` | Cancel a queued or running job; returns the JobStatus | 404, 409 already finished |
 | `POST /jobs/{id}/orbital-grid` | Body `{index, spin: "alpha"\|"beta", size ≤ 72}`; one orbital of a finished job on a cube grid | 404, 409 not finished or no wavefunction, 422 |
+| `POST /jobs/{id}/cube` | Same body and grid as `orbital-grid`; Gaussian cube text (`text/plain`): bohr, x outermost, z innermost, 6 values per line `%13.5E`, comment lines naming the orbital, method and units | 404, 409 not finished or no wavefunction, 422 |
+| `GET /jobs/{id}/molden` | All orbitals of a finished job in Molden format (`text/plain`, PySCF writer): `[Atoms] (AU)`, `[GTO]`, `[5D7F]`/`[9G]`, `[MO]` with `Ene` in hartree, `Spin`, `Occup` | 404, 409 not finished, no wavefunction, or l ≥ 5 shells |
+
+The cube and Molden endpoints feed the export bundles of ADR 0008. xTB jobs keep no
+wavefunction, so they get 409.
 
 Request validation (422): known element symbols (exact case), 1–200 atoms, finite coordinates in Å,
 multiplicity ≥ 1 and consistent with the electron count, a method id from the catalog, exactly one
@@ -98,6 +103,15 @@ ComputeResult `status` (inside `result`) is defined in ADR 0007; a job that ends
 result (time limit, cancel, worker crash) gets a placeholder ComputeResult with that status, a
 message, the full `method` block (id, label, tier, citations) and `program`; its calculation
 sections are null.
+
+## MathJSON evaluator
+
+`quantumblocks_compute.mathjson.evaluate(expr, variables)` evaluates the `expr` trees of
+`formulas.json` (ADR 0008): exactly the project subset of MathJSON, with the same semantics as
+`packages/core/src/mathjson.ts` (empty `Sum` 0, empty `Product` 1, the symbols `i` and `e` and
+unknown operators rejected). Standard library only. `tests/test_formulas_cross.py` checks every
+test vector of `packages/core/test-vectors/formulas.json` to a relative 1e-10 and is skipped
+while that file does not exist.
 
 ## Jobs
 

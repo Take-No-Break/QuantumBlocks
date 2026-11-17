@@ -10,7 +10,8 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "services/mcp"
   ],
   "scripts": {
     "dev": "npm run dev --workspace @quantumblocks/web",

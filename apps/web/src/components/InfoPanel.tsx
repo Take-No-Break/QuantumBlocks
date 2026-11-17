@@ -1,4 +1,5 @@
 import type { ElementRecord, HalfLife, Nuclide } from "@quantumblocks/core";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { citationFor } from "../data.js";
 import { formatConfiguration, formatTerm, spinArrow } from "../format.js";
@@ -80,7 +81,8 @@ function NuclideTable({ nuclides, symbol }: { nuclides: readonly Nuclide[]; symb
   );
 }
 
-export function InfoPanel({ element }: { element: ElementRecord }) {
+/** `actions`: controls shown under the element header (the export button). */
+export function InfoPanel({ element, actions }: { element: ElementRecord; actions?: ReactNode }) {
   const { t } = useTranslation();
   const { ground_state: gs, standard_atomic_weight: weight, isotopes, energies } = element;
   const natural = isotopes.nuclides.filter((n) => n.natural_abundance_percent || n.half_life.kind === "stable");
@@ -101,6 +103,7 @@ export function InfoPanel({ element }: { element: ElementRecord }) {
           </p>
         </div>
       </header>
+      {actions && <div className="panel-actions">{actions}</div>}
 
       {gs.status !== "evaluated" && (
         <p className="warning" role="note">

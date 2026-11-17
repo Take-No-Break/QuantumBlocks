@@ -12,7 +12,7 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager
 from typing import Annotated, Any, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -136,6 +136,10 @@ class OrbitalGridRequest(_Strict):
     size: int = Field(default=48, ge=2, le=MAX_GRID_SIZE)
 
 
+class OrbitalCubeRequest(OrbitalGridRequest):
+    """Same fields and limits as OrbitalGridRequest; the cube uses the same grid."""
+
+
 class SubmitResponse(BaseModel):
     id: str
 
@@ -181,12 +185,44 @@ def default_orbital_grid(wavefunction: Any, index: int, spin: str, size: int) ->
     return orbital_grid(wavefunction, index, spin, size)
 
 
+def default_orbital_cube(wavefunction: Any, index: int, spin: str, size: int, title: str, description: str) -> str:
+    from quantumblocks_compute.orbitals import orbital_cube
+
+    return orbital_cube(wavefunction, index, spin, size, title, description)
+
+
+def default_molden(wavefunction: Any, energies: list[list[float]] | None) -> str:
+    from quantumblocks_compute.orbitals import molden_text
+
+    return molden_text(wavefunction, energies)
+
+
+def _channel(result: dict | None, spin: str) -> dict | None:
+    """The ``orbitals.channels`` entry of a ComputeResult for ``spin``, or None."""
+    orbitals = (result or {}).get("orbitals") or {}
+    for channel in orbitals.get("channels") or []:
+        if channel.get("spin") == spin:
+            return channel
+    return None
+
+
+def _method_text(result: dict | None) -> str:
+    method = (result or {}).get("method") or {}
+    label, method_id = method.get("label"), method.get("id")
+    if label and method_id:
+        return f"{label} ({method_id})"
+    return label or method_id or "unknown method"
+
+
 def create_app(
     manager: JobManager | None = None,
     catalog: Callable[[], list[dict]] = default_catalog,
     orbital_grid: Callable[[Any, int, str, int], dict] = default_orbital_grid,
+    orbital_cube: Callable[[Any, int, str, int, str, str], str] = default_orbital_cube,
+    molden: Callable[[Any, list[list[float]] | None], str] = default_molden,
 ) -> FastAPI:
-    """Build the FastAPI app. ``manager``, ``catalog`` and ``orbital_grid`` are injectable for tests."""
+    """Build the FastAPI app. ``manager``, ``catalog``, ``orbital_grid``, ``orbital_cube`` and
+    ``molden`` are injectable for tests."""
     jobs = manager if manager is not None else JobManager()
     cached: list[list[dict]] = []
 
@@ -284,5 +320,53 @@ def create_app(
                 status_code=422,
                 detail=[{"type": "value_error", "loc": ["body"], "msg": str(error), "input": body.model_dump()}],
             ) from None
+
+    def finished(job_id: str) -> tuple[Any, dict | None]:
+        """Wavefunction and ComputeResult of a finished job; 404 / 409 like orbital-grid."""
+        try:
+            wavefunction = jobs.wavefunction(job_id)
+            return wavefunction, jobs.status(job_id).get("result")
+        except JobNotFound:
+            raise HTTPException(status_code=404, detail=f"no job {job_id}") from None
+        except JobConflict as error:
+            raise HTTPException(status_code=409, detail=str(error)) from None
+
+    @app.post("/jobs/{job_id}/cube")
+    def cube(job_id: str, body: OrbitalCubeRequest) -> Response:
+        """One orbital as Gaussian cube text (bohr; x outermost, z innermost; 6 values per line)."""
+        wavefunction, result = finished(job_id)
+        channel = _channel(result, body.spin)
+        labels = (channel or {}).get("labels") or []
+        energies = (channel or {}).get("energies_hartree") or []
+        name = labels[body.index] if body.index < len(labels) else f"orbital {body.index}"
+        energy = f", E = {energies[body.index]:.6f} hartree" if body.index < len(energies) else ""
+        title = f"QuantumBlocks job {job_id}: MO {name}, {body.spin} index {body.index} (0-based){energy}"
+        description = (
+            f"{_method_text(result)}; psi in bohr^-3/2, distances in bohr; "
+            f"{body.size}^3 points, x outermost, z innermost"
+        )
+        try:
+            text = orbital_cube(wavefunction, body.index, body.spin, body.size, title, description)
+        except (IndexError, ValueError) as error:
+            raise HTTPException(
+                status_code=422,
+                detail=[{"type": "value_error", "loc": ["body"], "msg": str(error), "input": body.model_dump()}],
+            ) from None
+        return Response(content=text, media_type="text/plain")
+
+    @app.get("/jobs/{job_id}/molden")
+    def molden_file(job_id: str) -> Response:
+        """The orbitals of a finished job in Molden format (PySCF writer; bohr)."""
+        wavefunction, result = finished(job_id)
+        spins = (wavefunction or {}).get("spins") or ["alpha"]
+        channels = [_channel(result, spin) for spin in spins]
+        energies = None
+        if all(c is not None and c.get("energies_hartree") is not None for c in channels):
+            energies = [c["energies_hartree"] for c in channels]
+        try:
+            text = molden(wavefunction, energies)
+        except ValueError as error:
+            raise HTTPException(status_code=409, detail=str(error)) from None
+        return Response(content=text, media_type="text/plain")
 
     return app

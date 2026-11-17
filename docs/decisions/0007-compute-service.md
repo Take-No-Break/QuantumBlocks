@@ -136,6 +136,8 @@ Lifetimes (Eyring) are Phase 6.
 | `GET /jobs/{id}` | `JobStatus`: state, progress events, and the `ComputeResult` when done |
 | `DELETE /jobs/{id}` | Cancel |
 | `POST /jobs/{id}/orbital-grid` | Evaluate one orbital of a finished job on a grid (body `{index, spin, size}`) |
+| `POST /jobs/{id}/cube` | The same orbital grid as Gaussian cube text (body `{index, spin, size}`; added in Phase 5, ADR 0008) |
+| `GET /jobs/{id}/molden` | All orbitals of a finished job in Molden format (added in Phase 5, ADR 0008) |
 
 **JobRequest:**
 
@@ -229,6 +231,19 @@ Lifetimes (Eyring) are Phase 6.
 - The response is `{origin: [x,y,z] (Å), spacing (Å), size, values: base64(float32 little-endian, x fastest), integral}`.
 - The grid is a cube around the molecule with a 4-bohr margin (8 bohr for a single atom, so that diffuse valence orbitals such as Fe 4s are captured: ∫|ψ|² ≥ 0.98 at size 64), in Å.
 - `integral` is Σ|ψ|² ΔV, a check on the grid extent.
+
+**Export endpoints (added in Phase 5, ADR 0008).** Both need a finished job with a stored wavefunction (PySCF methods), and answer 404 for an unknown job and 409 for a job that is not finished or has no wavefunction (xTB), as `orbital-grid` does. Both return `text/plain`.
+- `POST /jobs/{id}/cube`:
+  - The body and its limits are those of `orbital-grid` (422 for an invalid index, spin or size), and so is the grid.
+  - Gaussian cube layout: two comment lines, then the atom count and origin, three axis lines with positive point counts (so distances are in bohr), and one line per atom (atomic number, nuclear charge, position in bohr).
+  - Data: ψ in bohr^-3/2, x outermost and z innermost, `%13.5E`, at most 6 values per line, each z-row starting on a new line.
+  - Comment line 1 names the job, the orbital label (HOMO, LUMO+1, …), the spin, the 0-based index and the orbital energy in hartree. Line 2 names the method and the units.
+- `GET /jobs/{id}/molden`:
+  - Written by `pyscf.tools.molden` from the stored wavefunction: the molecule is rebuilt from its `mol` dump, with the MO coefficients and occupations of the wavefunction and the orbital energies of the ComputeResult.
+  - `[Atoms] (AU)` (bohr), `[GTO]`, and the `[5D7F]` and `[9G]` flags for spherical basis sets (PySCF writes them in lower case; the service writes them as on the Molden format page). `[MO]` carries `Sym`, `Ene` (hartree), `Spin` and `Occup`. Unrestricted results list all alpha, then all beta orbitals.
+  - The third `[Atoms]` column is the atomic number, also with def2 effective core potentials (Z > 36): the ECP-reduced nuclear charge plus the core electrons, the rule the cube atom lines use. PySCF writes the reduced charge there (26 for Xe, which a reader takes for Fe); the service corrects it.
+  - With an ECP, a `[core]` section (the Molden2AIM extension, not part of the Molden format) also gives the core electrons per atom, for ECP-aware readers.
+  - Shells with l ≥ 5 cannot be written in Molden. They are not truncated: the request gets 409 (no basis in the catalog has them).
 
 ### CLI
 

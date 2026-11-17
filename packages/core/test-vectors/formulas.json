@@ -1,0 +1,6071 @@
+{
+ "schema": "quantumblocks/formulas/1",
+ "description": "Formulas that generate the QuantumBlocks shapes (SPEC §6). Each formula has LaTeX, a MathJSON expression tree (expr), variables with units, the parameters of this bundle, reference implementations and test vectors.",
+ "context": {
+  "kind": "generic",
+  "note": "No element or molecule: parameters are empty or defaults. The test vectors are the same in every bundle."
+ },
+ "conventions": {
+  "orbital_length_unit": "bohr (atomic units, a0 = 1); ψ in bohr^-3/2",
+  "angles": "radians",
+  "glyph_coordinates": "SVG user units; x to the right, y DOWN; centre (cx, cy)",
+  "orbital_phase": "real spherical harmonics without the Condon–Shortley phase",
+  "tier": "Tier A: hydrogen-like orbitals with Slater Z_eff — an approximation for every atom except hydrogen"
+ },
+ "expr_format": {
+  "name": "MathJSON, project-defined structural subset (ADR 0008); not the Compute Engine canonical form",
+  "operators": [
+   "Add",
+   "Subtract",
+   "Negate",
+   "Multiply",
+   "Divide",
+   "Power",
+   "Sqrt",
+   "Exp",
+   "Sin",
+   "Cos",
+   "Abs",
+   "Floor",
+   "Factorial",
+   "Binomial",
+   "Sum",
+   "Product",
+   "Which",
+   "Equal",
+   "Greater",
+   "GreaterEqual"
+  ],
+  "symbol_pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+  "reserved_symbols": [
+   "i",
+   "e"
+  ],
+  "constants": {
+   "Pi": "π",
+   "True": "the default condition of Which"
+  },
+  "rules": [
+   "Numbers are JSON numbers; a function expression is [\"Operator\", arg, …].",
+   "Sum and Product take [\"Limits\", index, lo, hi] with inclusive integer bounds; an empty Sum is 0 and an empty Product is 1.",
+   "Integer powers of variables are written [\"Product\", x, [\"Limits\", q, 1, n]] so that x^0 = 1 also at x = 0.",
+   "Which takes condition/value pairs; conditions are Equal, Greater, GreaterEqual or True.",
+   "The symbols i and e are never used."
+  ]
+ },
+ "evaluators": {
+  "typescript": "packages/core/src/mathjson.ts#evaluateMathJson",
+  "python": "services/compute/src/quantumblocks_compute/mathjson.py#evaluate"
+ },
+ "test_vector_rule": "A test vector passes when |evaluate(expr, inputs) − expected| ≤ tolerance.relative · |expected|.",
+ "formulas": [
+  {
+   "id": "orbital.radial",
+   "name": "Hydrogen-like radial function R_{n,l}(r)",
+   "description": "Tier A radial part of an atomic orbital: the hydrogen-like function with an effective nuclear charge Z_eff. Exact for hydrogen (Z_eff = 1); an approximation for every other atom. Lengths in bohr (a0 = 1).",
+   "latex": "R_{n,l}(r) = \\sqrt{\\left(\\frac{2 Z_\\mathrm{eff}}{n a_0}\\right)^{3} \\frac{(n-l-1)!}{2n\\,(n+l)!}}\\;\\rho^{l}\\,e^{-\\rho/2}\\,L_{n-l-1}^{(2l+1)}(\\rho),\\qquad \\rho = \\frac{2 Z_\\mathrm{eff}\\, r}{n a_0}",
+   "expr": [
+    "Multiply",
+    [
+     "Sqrt",
+     [
+      "Multiply",
+      [
+       "Product",
+       [
+        "Divide",
+        [
+         "Multiply",
+         2,
+         "zeff"
+        ],
+        "n"
+       ],
+       [
+        "Limits",
+        "q",
+        1,
+        3
+       ]
+      ],
+      [
+       "Divide",
+       [
+        "Factorial",
+        [
+         "Subtract",
+         [
+          "Subtract",
+          "n",
+          "l"
+         ],
+         1
+        ]
+       ],
+       [
+        "Multiply",
+        2,
+        "n",
+        [
+         "Factorial",
+         [
+          "Add",
+          "n",
+          "l"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "Product",
+     [
+      "Divide",
+      [
+       "Multiply",
+       2,
+       "zeff",
+       "r"
+      ],
+      "n"
+     ],
+     [
+      "Limits",
+      "p",
+      1,
+      "l"
+     ]
+    ],
+    [
+     "Exp",
+     [
+      "Negate",
+      [
+       "Divide",
+       [
+        "Divide",
+        [
+         "Multiply",
+         2,
+         "zeff",
+         "r"
+        ],
+        "n"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "Sum",
+     [
+      "Divide",
+      [
+       "Multiply",
+       [
+        "Power",
+        -1,
+        "j"
+       ],
+       [
+        "Binomial",
+        [
+         "Add",
+         [
+          "Subtract",
+          [
+           "Subtract",
+           "n",
+           "l"
+          ],
+          1
+         ],
+         [
+          "Add",
+          [
+           "Multiply",
+           2,
+           "l"
+          ],
+          1
+         ]
+        ],
+        [
+         "Subtract",
+         [
+          "Subtract",
+          [
+           "Subtract",
+           "n",
+           "l"
+          ],
+          1
+         ],
+         "j"
+        ]
+       ],
+       [
+        "Product",
+        [
+         "Divide",
+         [
+          "Multiply",
+          2,
+          "zeff",
+          "r"
+         ],
+         "n"
+        ],
+        [
+         "Limits",
+         "q",
+         1,
+         "j"
+        ]
+       ]
+      ],
+      [
+       "Factorial",
+       "j"
+      ]
+     ],
+     [
+      "Limits",
+      "j",
+      0,
+      [
+       "Subtract",
+       [
+        "Subtract",
+        "n",
+        "l"
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "n",
+     "meaning": "principal quantum number, n ≥ 1",
+     "unit": "1"
+    },
+    {
+     "symbol": "l",
+     "meaning": "azimuthal quantum number, 0 ≤ l < n",
+     "unit": "1"
+    },
+    {
+     "symbol": "zeff",
+     "meaning": "effective nuclear charge Z_eff",
+     "unit": "1 (elementary charges)"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from the nucleus",
+     "unit": "bohr"
+    },
+    {
+     "symbol": "R",
+     "meaning": "value of the radial function",
+     "unit": "bohr^-3/2"
+    }
+   ],
+   "parameters": {},
+   "reference_implementation": {
+    "typescript": "packages/core/src/orbital.ts#radial",
+    "python": "services/compute/src/quantumblocks_compute/tier_a.py#radial"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "n": 1,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 0.15429933254446904
+     },
+     "expected": 7.096891308574354,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 1,
+      "l": 0,
+      "zeff": 1,
+      "r": 1.0114964162071953
+     },
+     "expected": 0.7273487279499102,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 0.6171973301778761
+     },
+     "expected": -0.0044762993441988305,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 0,
+      "zeff": 1,
+      "r": 4.045985664828781
+     },
+     "expected": -0.09567158498807386,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "zeff": 3.25,
+      "r": 0.6171973301778761
+     },
+     "expected": 0.879939987320965,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "zeff": 1,
+      "r": 4.045985664828781
+     },
+     "expected": 0.10923054355493822,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 1.388693992900221
+     },
+     "expected": -0.2504789329728032,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 0,
+      "zeff": 1,
+      "r": 9.103467745864759
+     },
+     "expected": 0.01980510741643359,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "zeff": 3.25,
+      "r": 1.388693992900221
+     },
+     "expected": 0.17607188112607855,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "zeff": 1,
+      "r": 9.103467745864759
+     },
+     "expected": -0.027396274256093766,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "zeff": 3.25,
+      "r": 1.388693992900221
+     },
+     "expected": 0.2390333910103366,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "zeff": 1,
+      "r": 9.103467745864759
+     },
+     "expected": 0.035939011248034544,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 2.4687893207115046
+     },
+     "expected": 0.0668505279173081,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 0,
+      "zeff": 1,
+      "r": 16.183942659315125
+     },
+     "expected": -0.002079643387338758,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046
+     },
+     "expected": -0.10266333402374093,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 1,
+      "zeff": 1,
+      "r": 16.183942659315125
+     },
+     "expected": 0.005208367579318021,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "zeff": 3.25,
+      "r": 2.4687893207115046
+     },
+     "expected": 0.1175059679439756,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "zeff": 1,
+      "r": 16.183942659315125
+     },
+     "expected": -0.01116243429911313,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "zeff": 3.25,
+      "r": 2.4687893207115046
+     },
+     "expected": 0.08961576976186124,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "zeff": 1,
+      "r": 16.183942659315125
+     },
+     "expected": 0.01631956215919241,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 3.8574833136117257
+     },
+     "expected": 0.0316016663774426,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 0,
+      "zeff": 1,
+      "r": 25.287410405179887
+     },
+     "expected": -0.0024655420999730167,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257
+     },
+     "expected": -0.013924229625545056,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 1,
+      "zeff": 1,
+      "r": 25.287410405179887
+     },
+     "expected": 0.001283749089934744,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "zeff": 3.25,
+      "r": 3.8574833136117257
+     },
+     "expected": -0.029260485103166006,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "zeff": 1,
+      "r": 25.287410405179887
+     },
+     "expected": 0.0014018391395922097,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "zeff": 3.25,
+      "r": 3.8574833136117257
+     },
+     "expected": 0.07160550939800005,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "zeff": 1,
+      "r": 25.287410405179887
+     },
+     "expected": -0.005547396689012663,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 5.554775971600884
+     },
+     "expected": -0.031822893247637214,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 0,
+      "zeff": 1,
+      "r": 36.413870983459034
+     },
+     "expected": 0.003016234917445357,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 1,
+      "zeff": 3.25,
+      "r": 5.554775971600884
+     },
+     "expected": 0.033466635000516345,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 1,
+      "zeff": 1,
+      "r": 36.413870983459034
+     },
+     "expected": -0.002667098940023162,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "zeff": 3.25,
+      "r": 5.554775971600884
+     },
+     "expected": -0.028130332852129455,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "zeff": 1,
+      "r": 36.413870983459034
+     },
+     "expected": 0.0017116266926681227,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "zeff": 3.25,
+      "r": 5.554775971600884
+     },
+     "expected": -0.00043443505206991034,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "zeff": 1,
+      "r": 36.413870983459034
+     },
+     "expected": 0.0002284606758914357,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 0,
+      "zeff": 3.25,
+      "r": 7.560667294678982
+     },
+     "expected": 0.0018239717832965892,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 0,
+      "zeff": 1,
+      "r": 49.56332439415257
+     },
+     "expected": -0.002308310560494212,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 1,
+      "zeff": 3.25,
+      "r": 7.560667294678982
+     },
+     "expected": -0.0069265517178719,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 1,
+      "zeff": 1,
+      "r": 49.56332439415257
+     },
+     "expected": 0.0022951310130676712,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "zeff": 3.25,
+      "r": 7.560667294678982
+     },
+     "expected": 0.016151070901050602,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "zeff": 1,
+      "r": 49.56332439415257
+     },
+     "expected": -0.002126942805018251,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "zeff": 3.25,
+      "r": 7.560667294678982
+     },
+     "expected": -0.022757501913621296,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "zeff": 1,
+      "r": 49.56332439415257
+     },
+     "expected": 0.0015212541850975173,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 1,
+      "l": 0,
+      "zeff": 1,
+      "r": 0
+     },
+     "expected": 2,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#radial (r = 0)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 0,
+      "zeff": 1,
+      "r": 0
+     },
+     "expected": 0.7071067811865476,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#radial (r = 0)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 0,
+      "zeff": 2.6,
+      "r": 0
+     },
+     "expected": 1.6136455161688554,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#radial (r = 0)"
+    }
+   ]
+  },
+  {
+   "id": "orbital.laguerre",
+   "name": "Generalized Laguerre polynomial L_k^(α)(x)",
+   "description": "Generalized (associated) Laguerre polynomial in the explicit-sum form; the radial function uses k = n − l − 1 and α = 2l + 1.",
+   "latex": "L_{k}^{(\\alpha)}(x) = \\sum_{j=0}^{k} \\frac{(-1)^{j}}{j!} \\binom{k+\\alpha}{k-j} x^{j}",
+   "expr": [
+    "Sum",
+    [
+     "Divide",
+     [
+      "Multiply",
+      [
+       "Power",
+       -1,
+       "j"
+      ],
+      [
+       "Binomial",
+       [
+        "Add",
+        "k",
+        "alpha"
+       ],
+       [
+        "Subtract",
+        "k",
+        "j"
+       ]
+      ],
+      [
+       "Product",
+       "x",
+       [
+        "Limits",
+        "q",
+        1,
+        "j"
+       ]
+      ]
+     ],
+     [
+      "Factorial",
+      "j"
+     ]
+    ],
+    [
+     "Limits",
+     "j",
+     0,
+     "k"
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "k",
+     "meaning": "degree, k ≥ 0",
+     "unit": "1"
+    },
+    {
+     "symbol": "alpha",
+     "meaning": "order α (a non-negative integer here)",
+     "unit": "1"
+    },
+    {
+     "symbol": "x",
+     "meaning": "argument",
+     "unit": "1"
+    }
+   ],
+   "parameters": {},
+   "reference_implementation": {
+    "typescript": "packages/core/src/orbital.ts#laguerre",
+    "python": "services/compute/src/quantumblocks_compute/tier_a.py#laguerre"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "k": 0,
+      "alpha": 1,
+      "x": 0.5
+     },
+     "expected": 1,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 1,
+      "alpha": 1,
+      "x": 0
+     },
+     "expected": 2,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 1,
+      "alpha": 3,
+      "x": 2.5
+     },
+     "expected": 1.5,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 2,
+      "alpha": 1,
+      "x": 0
+     },
+     "expected": 3,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 2,
+      "alpha": 1,
+      "x": 0.5
+     },
+     "expected": 1.625,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 2,
+      "alpha": 1,
+      "x": 1.7
+     },
+     "expected": -0.655,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 2,
+      "alpha": 1,
+      "x": 3
+     },
+     "expected": -1.5,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 3,
+      "alpha": 3,
+      "x": 2.2
+     },
+     "expected": -0.25466666666666765,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 4,
+      "alpha": 5,
+      "x": 6.1
+     },
+     "expected": 0.5995041666666641,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 6,
+      "alpha": 1,
+      "x": 4.25
+     },
+     "expected": -1.182673814561632,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    },
+    {
+     "inputs": {
+      "k": 3,
+      "alpha": 7,
+      "x": 0.3
+     },
+     "expected": 106.94549999999998,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#laguerre"
+    }
+   ]
+  },
+  {
+   "id": "orbital.angular",
+   "name": "Real spherical harmonic Y_{l,m}(θ, φ)",
+   "description": "Real spherical harmonics, written with an explicit associated-Legendre sum WITHOUT the Condon–Shortley phase (−1)^m, so p_x, d_xz, … are positive along +x. The angular shape is exact in form for every tier.",
+   "latex": "Y_{l,m}(\\theta,\\phi) = \\begin{cases} N_{l,0}\\,P_{l}^{0}(\\cos\\theta) & m = 0 \\\\ \\sqrt{2}\\,N_{l,|m|}\\,P_{l}^{|m|}(\\cos\\theta)\\cos(|m|\\phi) & m > 0 \\\\ \\sqrt{2}\\,N_{l,|m|}\\,P_{l}^{|m|}(\\cos\\theta)\\sin(|m|\\phi) & m < 0 \\end{cases},\\quad N_{l,m} = \\sqrt{\\frac{2l+1}{4\\pi}\\frac{(l-m)!}{(l+m)!}},\\quad P_{l}^{m}(\\cos\\theta) = \\frac{\\sin^{m}\\theta}{2^{l}} \\sum_{j=0}^{\\lfloor (l-m)/2 \\rfloor} \\frac{(-1)^{j}\\,(2l-2j)!}{j!\\,(l-j)!\\,(l-2j-m)!} \\cos^{l-2j-m}\\theta",
+   "expr": [
+    "Which",
+    [
+     "Equal",
+     "m",
+     0
+    ],
+    [
+     "Multiply",
+     [
+      "Sqrt",
+      [
+       "Multiply",
+       [
+        "Divide",
+        [
+         "Add",
+         [
+          "Multiply",
+          2,
+          "l"
+         ],
+         1
+        ],
+        [
+         "Multiply",
+         4,
+         "Pi"
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Factorial",
+         [
+          "Subtract",
+          "l",
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ],
+        [
+         "Factorial",
+         [
+          "Add",
+          "l",
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "Multiply",
+      [
+       "Product",
+       [
+        "Sin",
+        "theta"
+       ],
+       [
+        "Limits",
+        "q",
+        1,
+        [
+         "Abs",
+         "m"
+        ]
+       ]
+      ],
+      [
+       "Divide",
+       [
+        "Sum",
+        [
+         "Divide",
+         [
+          "Multiply",
+          [
+           "Power",
+           -1,
+           "j"
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            [
+             "Multiply",
+             2,
+             "l"
+            ],
+            [
+             "Multiply",
+             2,
+             "j"
+            ]
+           ]
+          ],
+          [
+           "Product",
+           [
+            "Cos",
+            "theta"
+           ],
+           [
+            "Limits",
+            "p",
+            1,
+            [
+             "Subtract",
+             [
+              "Subtract",
+              "l",
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ],
+             [
+              "Abs",
+              "m"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "Multiply",
+          [
+           "Factorial",
+           "j"
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            "l",
+            "j"
+           ]
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            [
+             "Subtract",
+             "l",
+             [
+              "Multiply",
+              2,
+              "j"
+             ]
+            ],
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "Limits",
+         "j",
+         0,
+         [
+          "Floor",
+          [
+           "Divide",
+           [
+            "Subtract",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "Power",
+        2,
+        "l"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Greater",
+     "m",
+     0
+    ],
+    [
+     "Multiply",
+     [
+      "Sqrt",
+      2
+     ],
+     [
+      "Sqrt",
+      [
+       "Multiply",
+       [
+        "Divide",
+        [
+         "Add",
+         [
+          "Multiply",
+          2,
+          "l"
+         ],
+         1
+        ],
+        [
+         "Multiply",
+         4,
+         "Pi"
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Factorial",
+         [
+          "Subtract",
+          "l",
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ],
+        [
+         "Factorial",
+         [
+          "Add",
+          "l",
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "Multiply",
+      [
+       "Product",
+       [
+        "Sin",
+        "theta"
+       ],
+       [
+        "Limits",
+        "q",
+        1,
+        [
+         "Abs",
+         "m"
+        ]
+       ]
+      ],
+      [
+       "Divide",
+       [
+        "Sum",
+        [
+         "Divide",
+         [
+          "Multiply",
+          [
+           "Power",
+           -1,
+           "j"
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            [
+             "Multiply",
+             2,
+             "l"
+            ],
+            [
+             "Multiply",
+             2,
+             "j"
+            ]
+           ]
+          ],
+          [
+           "Product",
+           [
+            "Cos",
+            "theta"
+           ],
+           [
+            "Limits",
+            "p",
+            1,
+            [
+             "Subtract",
+             [
+              "Subtract",
+              "l",
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ],
+             [
+              "Abs",
+              "m"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "Multiply",
+          [
+           "Factorial",
+           "j"
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            "l",
+            "j"
+           ]
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            [
+             "Subtract",
+             "l",
+             [
+              "Multiply",
+              2,
+              "j"
+             ]
+            ],
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "Limits",
+         "j",
+         0,
+         [
+          "Floor",
+          [
+           "Divide",
+           [
+            "Subtract",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "Power",
+        2,
+        "l"
+       ]
+      ]
+     ],
+     [
+      "Cos",
+      [
+       "Multiply",
+       [
+        "Abs",
+        "m"
+       ],
+       "phi"
+      ]
+     ]
+    ],
+    "True",
+    [
+     "Multiply",
+     [
+      "Sqrt",
+      2
+     ],
+     [
+      "Sqrt",
+      [
+       "Multiply",
+       [
+        "Divide",
+        [
+         "Add",
+         [
+          "Multiply",
+          2,
+          "l"
+         ],
+         1
+        ],
+        [
+         "Multiply",
+         4,
+         "Pi"
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Factorial",
+         [
+          "Subtract",
+          "l",
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ],
+        [
+         "Factorial",
+         [
+          "Add",
+          "l",
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "Multiply",
+      [
+       "Product",
+       [
+        "Sin",
+        "theta"
+       ],
+       [
+        "Limits",
+        "q",
+        1,
+        [
+         "Abs",
+         "m"
+        ]
+       ]
+      ],
+      [
+       "Divide",
+       [
+        "Sum",
+        [
+         "Divide",
+         [
+          "Multiply",
+          [
+           "Power",
+           -1,
+           "j"
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            [
+             "Multiply",
+             2,
+             "l"
+            ],
+            [
+             "Multiply",
+             2,
+             "j"
+            ]
+           ]
+          ],
+          [
+           "Product",
+           [
+            "Cos",
+            "theta"
+           ],
+           [
+            "Limits",
+            "p",
+            1,
+            [
+             "Subtract",
+             [
+              "Subtract",
+              "l",
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ],
+             [
+              "Abs",
+              "m"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "Multiply",
+          [
+           "Factorial",
+           "j"
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            "l",
+            "j"
+           ]
+          ],
+          [
+           "Factorial",
+           [
+            "Subtract",
+            [
+             "Subtract",
+             "l",
+             [
+              "Multiply",
+              2,
+              "j"
+             ]
+            ],
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "Limits",
+         "j",
+         0,
+         [
+          "Floor",
+          [
+           "Divide",
+           [
+            "Subtract",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "Power",
+        2,
+        "l"
+       ]
+      ]
+     ],
+     [
+      "Sin",
+      [
+       "Multiply",
+       [
+        "Abs",
+        "m"
+       ],
+       "phi"
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "l",
+     "meaning": "azimuthal quantum number, 0 ≤ l < n",
+     "unit": "1"
+    },
+    {
+     "symbol": "m",
+     "meaning": "real-harmonic index, −l ≤ m ≤ l (m > 0: cos(|m|φ) type, m < 0: sin(|m|φ) type; e.g. l = 1: m = 1 p_x, m = −1 p_y, m = 0 p_z)",
+     "unit": "1"
+    },
+    {
+     "symbol": "theta",
+     "meaning": "polar angle from +z",
+     "unit": "rad"
+    },
+    {
+     "symbol": "phi",
+     "meaning": "azimuthal angle from +x towards +y",
+     "unit": "rad"
+    },
+    {
+     "symbol": "Y",
+     "meaning": "value of the real spherical harmonic",
+     "unit": "1"
+    }
+   ],
+   "parameters": {},
+   "reference_implementation": {
+    "typescript": "packages/core/src/orbital.ts#realSphericalHarmonic",
+    "python": "services/compute/src/quantumblocks_compute/tier_a.py#real_spherical_harmonic"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "l": 0,
+      "m": 0,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.28209479177387814,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 1,
+      "m": -1,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.2289687162532598,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 1,
+      "m": 0,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.404349009553629,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 1,
+      "m": 1,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.1510219192308735,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": -2,
+      "theta": 0.5960450596794351,
+      "phi": -0.987719791775752
+     },
+     "expected": -0.15825062763422393,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": -1,
+      "theta": 0.5960450596794351,
+      "phi": -0.987719791775752
+     },
+     "expected": -0.4237032933432448,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": 0,
+      "theta": 0.5960450596794351,
+      "phi": -0.987719791775752
+     },
+     "expected": 0.3326050029027472,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": 1,
+      "theta": 0.5960450596794351,
+      "phi": -0.987719791775752
+     },
+     "expected": 0.27946387433277853,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": 2,
+      "theta": 0.5960450596794351,
+      "phi": -0.987719791775752
+     },
+     "expected": -0.06777514869166484,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": -3,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.018527193566572894,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": -2,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.34649354588658854,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": -1,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.5192373646680656,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 0,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.13103411602689088,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 1,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.34247570861085175,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 2,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.1483953140928149,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 3,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.10272831116845348,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic"
+    },
+    {
+     "inputs": {
+      "l": 0,
+      "m": 0,
+      "theta": 0,
+      "phi": 0
+     },
+     "expected": 0.28209479177387814,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = 0)"
+    },
+    {
+     "inputs": {
+      "l": 1,
+      "m": 0,
+      "theta": 0,
+      "phi": 0
+     },
+     "expected": 0.4886025119029199,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = 0)"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": 0,
+      "theta": 0,
+      "phi": 0
+     },
+     "expected": 0.6307831305050401,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = 0)"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 0,
+      "theta": 0,
+      "phi": 0
+     },
+     "expected": 0.7463526651802308,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = 0)"
+    },
+    {
+     "inputs": {
+      "l": 1,
+      "m": 1,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": 0.46677980829928767,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    },
+    {
+     "inputs": {
+      "l": 1,
+      "m": -1,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": 0.14439191529280052,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": 2,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": 0.45085956539065886,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    },
+    {
+     "inputs": {
+      "l": 2,
+      "m": 0,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": -0.31539156525252005,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 1,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": -0.4366325294299885,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": 3,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": 0.36677697721260993,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    },
+    {
+     "inputs": {
+      "l": 3,
+      "m": -3,
+      "theta": 1.5707963267948966,
+      "phi": 0.3
+     },
+     "expected": 0.4621970218427438,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#realSphericalHarmonic (θ = π/2)"
+    }
+   ]
+  },
+  {
+   "id": "orbital.psi",
+   "name": "Tier A atomic orbital ψ_{n,l,m}",
+   "description": "ψ = R_{n,l}(r) · Y_{l,m}(θ, φ). Spherical coordinates: x = r sinθ cosφ, y = r sinθ sinφ, z = r cosθ. The reference implementations take Cartesian (x, y, z) in bohr; the test vectors give the equivalent (r, θ, φ).",
+   "latex": "\\psi_{n,l,m}(r,\\theta,\\phi) = R_{n,l}(r)\\,Y_{l,m}(\\theta,\\phi)",
+   "expr": [
+    "Multiply",
+    [
+     "Multiply",
+     [
+      "Sqrt",
+      [
+       "Multiply",
+       [
+        "Product",
+        [
+         "Divide",
+         [
+          "Multiply",
+          2,
+          "zeff"
+         ],
+         "n"
+        ],
+        [
+         "Limits",
+         "q",
+         1,
+         3
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Factorial",
+         [
+          "Subtract",
+          [
+           "Subtract",
+           "n",
+           "l"
+          ],
+          1
+         ]
+        ],
+        [
+         "Multiply",
+         2,
+         "n",
+         [
+          "Factorial",
+          [
+           "Add",
+           "n",
+           "l"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "Product",
+      [
+       "Divide",
+       [
+        "Multiply",
+        2,
+        "zeff",
+        "r"
+       ],
+       "n"
+      ],
+      [
+       "Limits",
+       "p",
+       1,
+       "l"
+      ]
+     ],
+     [
+      "Exp",
+      [
+       "Negate",
+       [
+        "Divide",
+        [
+         "Divide",
+         [
+          "Multiply",
+          2,
+          "zeff",
+          "r"
+         ],
+         "n"
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      "Sum",
+      [
+       "Divide",
+       [
+        "Multiply",
+        [
+         "Power",
+         -1,
+         "j"
+        ],
+        [
+         "Binomial",
+         [
+          "Add",
+          [
+           "Subtract",
+           [
+            "Subtract",
+            "n",
+            "l"
+           ],
+           1
+          ],
+          [
+           "Add",
+           [
+            "Multiply",
+            2,
+            "l"
+           ],
+           1
+          ]
+         ],
+         [
+          "Subtract",
+          [
+           "Subtract",
+           [
+            "Subtract",
+            "n",
+            "l"
+           ],
+           1
+          ],
+          "j"
+         ]
+        ],
+        [
+         "Product",
+         [
+          "Divide",
+          [
+           "Multiply",
+           2,
+           "zeff",
+           "r"
+          ],
+          "n"
+         ],
+         [
+          "Limits",
+          "q",
+          1,
+          "j"
+         ]
+        ]
+       ],
+       [
+        "Factorial",
+        "j"
+       ]
+      ],
+      [
+       "Limits",
+       "j",
+       0,
+       [
+        "Subtract",
+        [
+         "Subtract",
+         "n",
+         "l"
+        ],
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "Which",
+     [
+      "Equal",
+      "m",
+      0
+     ],
+     [
+      "Multiply",
+      [
+       "Sqrt",
+       [
+        "Multiply",
+        [
+         "Divide",
+         [
+          "Add",
+          [
+           "Multiply",
+           2,
+           "l"
+          ],
+          1
+         ],
+         [
+          "Multiply",
+          4,
+          "Pi"
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Factorial",
+          [
+           "Subtract",
+           "l",
+           [
+            "Abs",
+            "m"
+           ]
+          ]
+         ],
+         [
+          "Factorial",
+          [
+           "Add",
+           "l",
+           [
+            "Abs",
+            "m"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "Multiply",
+       [
+        "Product",
+        [
+         "Sin",
+         "theta"
+        ],
+        [
+         "Limits",
+         "q",
+         1,
+         [
+          "Abs",
+          "m"
+         ]
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Sum",
+         [
+          "Divide",
+          [
+           "Multiply",
+           [
+            "Power",
+            -1,
+            "j"
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             [
+              "Multiply",
+              2,
+              "l"
+             ],
+             [
+              "Multiply",
+              2,
+              "j"
+             ]
+            ]
+           ],
+           [
+            "Product",
+            [
+             "Cos",
+             "theta"
+            ],
+            [
+             "Limits",
+             "p",
+             1,
+             [
+              "Subtract",
+              [
+               "Subtract",
+               "l",
+               [
+                "Multiply",
+                2,
+                "j"
+               ]
+              ],
+              [
+               "Abs",
+               "m"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "Multiply",
+           [
+            "Factorial",
+            "j"
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             "l",
+             "j"
+            ]
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             [
+              "Subtract",
+              "l",
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ],
+             [
+              "Abs",
+              "m"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "Limits",
+          "j",
+          0,
+          [
+           "Floor",
+           [
+            "Divide",
+            [
+             "Subtract",
+             "l",
+             [
+              "Abs",
+              "m"
+             ]
+            ],
+            2
+           ]
+          ]
+         ]
+        ],
+        [
+         "Power",
+         2,
+         "l"
+        ]
+       ]
+      ]
+     ],
+     [
+      "Greater",
+      "m",
+      0
+     ],
+     [
+      "Multiply",
+      [
+       "Sqrt",
+       2
+      ],
+      [
+       "Sqrt",
+       [
+        "Multiply",
+        [
+         "Divide",
+         [
+          "Add",
+          [
+           "Multiply",
+           2,
+           "l"
+          ],
+          1
+         ],
+         [
+          "Multiply",
+          4,
+          "Pi"
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Factorial",
+          [
+           "Subtract",
+           "l",
+           [
+            "Abs",
+            "m"
+           ]
+          ]
+         ],
+         [
+          "Factorial",
+          [
+           "Add",
+           "l",
+           [
+            "Abs",
+            "m"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "Multiply",
+       [
+        "Product",
+        [
+         "Sin",
+         "theta"
+        ],
+        [
+         "Limits",
+         "q",
+         1,
+         [
+          "Abs",
+          "m"
+         ]
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Sum",
+         [
+          "Divide",
+          [
+           "Multiply",
+           [
+            "Power",
+            -1,
+            "j"
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             [
+              "Multiply",
+              2,
+              "l"
+             ],
+             [
+              "Multiply",
+              2,
+              "j"
+             ]
+            ]
+           ],
+           [
+            "Product",
+            [
+             "Cos",
+             "theta"
+            ],
+            [
+             "Limits",
+             "p",
+             1,
+             [
+              "Subtract",
+              [
+               "Subtract",
+               "l",
+               [
+                "Multiply",
+                2,
+                "j"
+               ]
+              ],
+              [
+               "Abs",
+               "m"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "Multiply",
+           [
+            "Factorial",
+            "j"
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             "l",
+             "j"
+            ]
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             [
+              "Subtract",
+              "l",
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ],
+             [
+              "Abs",
+              "m"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "Limits",
+          "j",
+          0,
+          [
+           "Floor",
+           [
+            "Divide",
+            [
+             "Subtract",
+             "l",
+             [
+              "Abs",
+              "m"
+             ]
+            ],
+            2
+           ]
+          ]
+         ]
+        ],
+        [
+         "Power",
+         2,
+         "l"
+        ]
+       ]
+      ],
+      [
+       "Cos",
+       [
+        "Multiply",
+        [
+         "Abs",
+         "m"
+        ],
+        "phi"
+       ]
+      ]
+     ],
+     "True",
+     [
+      "Multiply",
+      [
+       "Sqrt",
+       2
+      ],
+      [
+       "Sqrt",
+       [
+        "Multiply",
+        [
+         "Divide",
+         [
+          "Add",
+          [
+           "Multiply",
+           2,
+           "l"
+          ],
+          1
+         ],
+         [
+          "Multiply",
+          4,
+          "Pi"
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Factorial",
+          [
+           "Subtract",
+           "l",
+           [
+            "Abs",
+            "m"
+           ]
+          ]
+         ],
+         [
+          "Factorial",
+          [
+           "Add",
+           "l",
+           [
+            "Abs",
+            "m"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "Multiply",
+       [
+        "Product",
+        [
+         "Sin",
+         "theta"
+        ],
+        [
+         "Limits",
+         "q",
+         1,
+         [
+          "Abs",
+          "m"
+         ]
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Sum",
+         [
+          "Divide",
+          [
+           "Multiply",
+           [
+            "Power",
+            -1,
+            "j"
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             [
+              "Multiply",
+              2,
+              "l"
+             ],
+             [
+              "Multiply",
+              2,
+              "j"
+             ]
+            ]
+           ],
+           [
+            "Product",
+            [
+             "Cos",
+             "theta"
+            ],
+            [
+             "Limits",
+             "p",
+             1,
+             [
+              "Subtract",
+              [
+               "Subtract",
+               "l",
+               [
+                "Multiply",
+                2,
+                "j"
+               ]
+              ],
+              [
+               "Abs",
+               "m"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "Multiply",
+           [
+            "Factorial",
+            "j"
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             "l",
+             "j"
+            ]
+           ],
+           [
+            "Factorial",
+            [
+             "Subtract",
+             [
+              "Subtract",
+              "l",
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ],
+             [
+              "Abs",
+              "m"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "Limits",
+          "j",
+          0,
+          [
+           "Floor",
+           [
+            "Divide",
+            [
+             "Subtract",
+             "l",
+             [
+              "Abs",
+              "m"
+             ]
+            ],
+            2
+           ]
+          ]
+         ]
+        ],
+        [
+         "Power",
+         2,
+         "l"
+        ]
+       ]
+      ],
+      [
+       "Sin",
+       [
+        "Multiply",
+        [
+         "Abs",
+         "m"
+        ],
+        "phi"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "n",
+     "meaning": "principal quantum number, n ≥ 1",
+     "unit": "1"
+    },
+    {
+     "symbol": "l",
+     "meaning": "azimuthal quantum number, 0 ≤ l < n",
+     "unit": "1"
+    },
+    {
+     "symbol": "m",
+     "meaning": "real-harmonic index, −l ≤ m ≤ l (m > 0: cos(|m|φ) type, m < 0: sin(|m|φ) type; e.g. l = 1: m = 1 p_x, m = −1 p_y, m = 0 p_z)",
+     "unit": "1"
+    },
+    {
+     "symbol": "zeff",
+     "meaning": "effective nuclear charge Z_eff",
+     "unit": "1 (elementary charges)"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from the nucleus",
+     "unit": "bohr"
+    },
+    {
+     "symbol": "theta",
+     "meaning": "polar angle from +z",
+     "unit": "rad"
+    },
+    {
+     "symbol": "phi",
+     "meaning": "azimuthal angle from +x towards +y",
+     "unit": "rad"
+    },
+    {
+     "symbol": "psi",
+     "meaning": "orbital value",
+     "unit": "bohr^-3/2"
+    }
+   ],
+   "parameters": {},
+   "reference_implementation": {
+    "typescript": "packages/core/src/orbital.ts#psi",
+    "python": "services/compute/src/quantumblocks_compute/tier_a.py#psi"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "n": 1,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 0.15429933254446904,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 2.001996075934128,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 0.6171973301778761,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0012627407314193164,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 0.6171973301778761,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.20147872927679114,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 0.6171973301778761,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.355802862339865,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 0.6171973301778761,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.13289022569320266,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0706588024407061,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.04031495258973477,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.07119449074357417,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.026590713410250592,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.03782718415292264,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.10127923499008322,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.07950370171084649,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.06680119754665063,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 1.388693992900221,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.016200523617998442,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.018858185752806855,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 1,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.023506691797695583,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 1,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.04151181742997302,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 1,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.015504413738905596,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.018595393177901157,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.04978766560534823,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.03908307280909609,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.032838673058846704,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 2,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.007963984449560965,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": -3,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0016603287129954355,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.031051285832143446,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.04653185612384893,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.01174272317281484,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.030691224251900358,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.013298560301480793,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "m": 3,
+      "zeff": 3.25,
+      "r": 2.4687893207115046,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.009206076681696977,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.008914665496452236,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 1,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0031882129821766613,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 1,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0056302484578864415,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 1,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.002102863881861202,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.004630490132457886,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.012397763903032396,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.009732183732674312,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.008177248531787324,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 2,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0019831337286573244,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": -3,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.001326649133049803,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.024810846856328495,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.03718025599553193,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.009382764626622145,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.02452314757152106,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.010625922057892234,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 5,
+      "l": 3,
+      "m": 3,
+      "zeff": 3.25,
+      "r": 3.8574833136117257,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.007355913050813377,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.008977072444334573,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 1,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.00766281245338464,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 1,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.013532200715551598,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 1,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.005054195447977103,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0044516428294091165,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.011918914672288927,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.009356289439937758,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.007861411805126738,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 2,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0019065374917991002,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": -3,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.000008048862301803404,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.00015052894164912795,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0002255749115562141,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.00005692581301907702,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.00014878345230303483,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.00006446812600484274,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 6,
+      "l": 3,
+      "m": 3,
+      "zeff": 3.25,
+      "r": 5.554775971600884,
+      "theta": 0.5960450596794353,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.00004462877921152104,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 0,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0005145329404104806,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 1,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.001585963654902941,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 1,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0028007443267434903,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 1,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0010460611340849186,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0025559171070561114,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.0068432619317953915,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0053719269839264065,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.0045136408486310025,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 2,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.001094641231848328,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": -3,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.00042163264304531536,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": -2,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.007885327533571473,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": -1,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.011816545320057176,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": 0,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.002982009146231638,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": 1,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": -0.007793891594080266,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": 2,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.003377106644439671,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 3,
+      "m": 3,
+      "zeff": 3.25,
+      "r": 7.560667294678982,
+      "theta": 0.5960450596794354,
+      "phi": -0.9877197917757521
+     },
+     "expected": 0.002337839737999167,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10)"
+    }
+   ]
+  },
+  {
+   "id": "orbital.mean_radius",
+   "name": "Mean radius ⟨r⟩_{n,l}",
+   "description": "Expectation value of r for the hydrogen-like orbital with Z_eff, in bohr (a0 = 1). Used for the physical scale of Tier A orbitals.",
+   "latex": "\\langle r \\rangle_{n,l} = \\frac{a_0}{2 Z_\\mathrm{eff}}\\left(3n^{2} - l(l+1)\\right)",
+   "expr": [
+    "Divide",
+    [
+     "Subtract",
+     [
+      "Multiply",
+      3,
+      [
+       "Product",
+       "n",
+       [
+        "Limits",
+        "q",
+        1,
+        2
+       ]
+      ]
+     ],
+     [
+      "Multiply",
+      "l",
+      [
+       "Add",
+       "l",
+       1
+      ]
+     ]
+    ],
+    [
+     "Multiply",
+     2,
+     "zeff"
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "n",
+     "meaning": "principal quantum number, n ≥ 1",
+     "unit": "1"
+    },
+    {
+     "symbol": "l",
+     "meaning": "azimuthal quantum number, 0 ≤ l < n",
+     "unit": "1"
+    },
+    {
+     "symbol": "zeff",
+     "meaning": "effective nuclear charge Z_eff",
+     "unit": "1 (elementary charges)"
+    },
+    {
+     "symbol": "mean_r",
+     "meaning": "mean radius ⟨r⟩",
+     "unit": "bohr"
+    }
+   ],
+   "parameters": {},
+   "reference_implementation": {
+    "typescript": "packages/core/src/orbital.ts#meanRadius",
+    "python": "services/compute/src/quantumblocks_compute/tier_a.py#mean_radius"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "n": 1,
+      "l": 0,
+      "zeff": 1
+     },
+     "expected": 1.5,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#meanRadius"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "zeff": 4.55
+     },
+     "expected": 1.098901098901099,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#meanRadius"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "zeff": 2
+     },
+     "expected": 5.25,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#meanRadius"
+    },
+    {
+     "inputs": {
+      "n": 4,
+      "l": 3,
+      "zeff": 12.3
+     },
+     "expected": 1.4634146341463414,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#meanRadius"
+    },
+    {
+     "inputs": {
+      "n": 7,
+      "l": 0,
+      "zeff": 1.5
+     },
+     "expected": 49,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/orbital.ts#meanRadius"
+    }
+   ]
+  },
+  {
+   "id": "orbital.isosurface",
+   "name": "Orbital isosurface (probability-enclosing level)",
+   "description": "The drawn surfaces are ψ = +√c (positive phase) and ψ = −√c (negative phase). expr is the density |ψ|² whose level c is chosen; c itself is not a closed form, see definition.",
+   "latex": "|\\psi_{n,l,m}|^{2} = c,\\qquad \\int_{|\\psi|^{2} \\ge c} |\\psi|^{2}\\,dV = f",
+   "expr": [
+    "Product",
+    [
+     "Multiply",
+     [
+      "Multiply",
+      [
+       "Sqrt",
+       [
+        "Multiply",
+        [
+         "Product",
+         [
+          "Divide",
+          [
+           "Multiply",
+           2,
+           "zeff"
+          ],
+          "n"
+         ],
+         [
+          "Limits",
+          "q",
+          1,
+          3
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Factorial",
+          [
+           "Subtract",
+           [
+            "Subtract",
+            "n",
+            "l"
+           ],
+           1
+          ]
+         ],
+         [
+          "Multiply",
+          2,
+          "n",
+          [
+           "Factorial",
+           [
+            "Add",
+            "n",
+            "l"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "Product",
+       [
+        "Divide",
+        [
+         "Multiply",
+         2,
+         "zeff",
+         "r"
+        ],
+        "n"
+       ],
+       [
+        "Limits",
+        "p",
+        1,
+        "l"
+       ]
+      ],
+      [
+       "Exp",
+       [
+        "Negate",
+        [
+         "Divide",
+         [
+          "Divide",
+          [
+           "Multiply",
+           2,
+           "zeff",
+           "r"
+          ],
+          "n"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "Sum",
+       [
+        "Divide",
+        [
+         "Multiply",
+         [
+          "Power",
+          -1,
+          "j"
+         ],
+         [
+          "Binomial",
+          [
+           "Add",
+           [
+            "Subtract",
+            [
+             "Subtract",
+             "n",
+             "l"
+            ],
+            1
+           ],
+           [
+            "Add",
+            [
+             "Multiply",
+             2,
+             "l"
+            ],
+            1
+           ]
+          ],
+          [
+           "Subtract",
+           [
+            "Subtract",
+            [
+             "Subtract",
+             "n",
+             "l"
+            ],
+            1
+           ],
+           "j"
+          ]
+         ],
+         [
+          "Product",
+          [
+           "Divide",
+           [
+            "Multiply",
+            2,
+            "zeff",
+            "r"
+           ],
+           "n"
+          ],
+          [
+           "Limits",
+           "q",
+           1,
+           "j"
+          ]
+         ]
+        ],
+        [
+         "Factorial",
+         "j"
+        ]
+       ],
+       [
+        "Limits",
+        "j",
+        0,
+        [
+         "Subtract",
+         [
+          "Subtract",
+          "n",
+          "l"
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      "Which",
+      [
+       "Equal",
+       "m",
+       0
+      ],
+      [
+       "Multiply",
+       [
+        "Sqrt",
+        [
+         "Multiply",
+         [
+          "Divide",
+          [
+           "Add",
+           [
+            "Multiply",
+            2,
+            "l"
+           ],
+           1
+          ],
+          [
+           "Multiply",
+           4,
+           "Pi"
+          ]
+         ],
+         [
+          "Divide",
+          [
+           "Factorial",
+           [
+            "Subtract",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ],
+          [
+           "Factorial",
+           [
+            "Add",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "Multiply",
+        [
+         "Product",
+         [
+          "Sin",
+          "theta"
+         ],
+         [
+          "Limits",
+          "q",
+          1,
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Sum",
+          [
+           "Divide",
+           [
+            "Multiply",
+            [
+             "Power",
+             -1,
+             "j"
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              [
+               "Multiply",
+               2,
+               "l"
+              ],
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ]
+            ],
+            [
+             "Product",
+             [
+              "Cos",
+              "theta"
+             ],
+             [
+              "Limits",
+              "p",
+              1,
+              [
+               "Subtract",
+               [
+                "Subtract",
+                "l",
+                [
+                 "Multiply",
+                 2,
+                 "j"
+                ]
+               ],
+               [
+                "Abs",
+                "m"
+               ]
+              ]
+             ]
+            ]
+           ],
+           [
+            "Multiply",
+            [
+             "Factorial",
+             "j"
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              "l",
+              "j"
+             ]
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              [
+               "Subtract",
+               "l",
+               [
+                "Multiply",
+                2,
+                "j"
+               ]
+              ],
+              [
+               "Abs",
+               "m"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "Limits",
+           "j",
+           0,
+           [
+            "Floor",
+            [
+             "Divide",
+             [
+              "Subtract",
+              "l",
+              [
+               "Abs",
+               "m"
+              ]
+             ],
+             2
+            ]
+           ]
+          ]
+         ],
+         [
+          "Power",
+          2,
+          "l"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Greater",
+       "m",
+       0
+      ],
+      [
+       "Multiply",
+       [
+        "Sqrt",
+        2
+       ],
+       [
+        "Sqrt",
+        [
+         "Multiply",
+         [
+          "Divide",
+          [
+           "Add",
+           [
+            "Multiply",
+            2,
+            "l"
+           ],
+           1
+          ],
+          [
+           "Multiply",
+           4,
+           "Pi"
+          ]
+         ],
+         [
+          "Divide",
+          [
+           "Factorial",
+           [
+            "Subtract",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ],
+          [
+           "Factorial",
+           [
+            "Add",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "Multiply",
+        [
+         "Product",
+         [
+          "Sin",
+          "theta"
+         ],
+         [
+          "Limits",
+          "q",
+          1,
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Sum",
+          [
+           "Divide",
+           [
+            "Multiply",
+            [
+             "Power",
+             -1,
+             "j"
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              [
+               "Multiply",
+               2,
+               "l"
+              ],
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ]
+            ],
+            [
+             "Product",
+             [
+              "Cos",
+              "theta"
+             ],
+             [
+              "Limits",
+              "p",
+              1,
+              [
+               "Subtract",
+               [
+                "Subtract",
+                "l",
+                [
+                 "Multiply",
+                 2,
+                 "j"
+                ]
+               ],
+               [
+                "Abs",
+                "m"
+               ]
+              ]
+             ]
+            ]
+           ],
+           [
+            "Multiply",
+            [
+             "Factorial",
+             "j"
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              "l",
+              "j"
+             ]
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              [
+               "Subtract",
+               "l",
+               [
+                "Multiply",
+                2,
+                "j"
+               ]
+              ],
+              [
+               "Abs",
+               "m"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "Limits",
+           "j",
+           0,
+           [
+            "Floor",
+            [
+             "Divide",
+             [
+              "Subtract",
+              "l",
+              [
+               "Abs",
+               "m"
+              ]
+             ],
+             2
+            ]
+           ]
+          ]
+         ],
+         [
+          "Power",
+          2,
+          "l"
+         ]
+        ]
+       ],
+       [
+        "Cos",
+        [
+         "Multiply",
+         [
+          "Abs",
+          "m"
+         ],
+         "phi"
+        ]
+       ]
+      ],
+      "True",
+      [
+       "Multiply",
+       [
+        "Sqrt",
+        2
+       ],
+       [
+        "Sqrt",
+        [
+         "Multiply",
+         [
+          "Divide",
+          [
+           "Add",
+           [
+            "Multiply",
+            2,
+            "l"
+           ],
+           1
+          ],
+          [
+           "Multiply",
+           4,
+           "Pi"
+          ]
+         ],
+         [
+          "Divide",
+          [
+           "Factorial",
+           [
+            "Subtract",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ],
+          [
+           "Factorial",
+           [
+            "Add",
+            "l",
+            [
+             "Abs",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "Multiply",
+        [
+         "Product",
+         [
+          "Sin",
+          "theta"
+         ],
+         [
+          "Limits",
+          "q",
+          1,
+          [
+           "Abs",
+           "m"
+          ]
+         ]
+        ],
+        [
+         "Divide",
+         [
+          "Sum",
+          [
+           "Divide",
+           [
+            "Multiply",
+            [
+             "Power",
+             -1,
+             "j"
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              [
+               "Multiply",
+               2,
+               "l"
+              ],
+              [
+               "Multiply",
+               2,
+               "j"
+              ]
+             ]
+            ],
+            [
+             "Product",
+             [
+              "Cos",
+              "theta"
+             ],
+             [
+              "Limits",
+              "p",
+              1,
+              [
+               "Subtract",
+               [
+                "Subtract",
+                "l",
+                [
+                 "Multiply",
+                 2,
+                 "j"
+                ]
+               ],
+               [
+                "Abs",
+                "m"
+               ]
+              ]
+             ]
+            ]
+           ],
+           [
+            "Multiply",
+            [
+             "Factorial",
+             "j"
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              "l",
+              "j"
+             ]
+            ],
+            [
+             "Factorial",
+             [
+              "Subtract",
+              [
+               "Subtract",
+               "l",
+               [
+                "Multiply",
+                2,
+                "j"
+               ]
+              ],
+              [
+               "Abs",
+               "m"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "Limits",
+           "j",
+           0,
+           [
+            "Floor",
+            [
+             "Divide",
+             [
+              "Subtract",
+              "l",
+              [
+               "Abs",
+               "m"
+              ]
+             ],
+             2
+            ]
+           ]
+          ]
+         ],
+         [
+          "Power",
+          2,
+          "l"
+         ]
+        ]
+       ],
+       [
+        "Sin",
+        [
+         "Multiply",
+         [
+          "Abs",
+          "m"
+         ],
+         "phi"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "Limits",
+     "s",
+     1,
+     2
+    ]
+   ],
+   "definition": "c is the density such that the region |ψ|² ≥ c holds the fraction f (parameters.fraction, default 0.9) of the probability. It is found on a sampled grid: ψ is sampled on a cube of grid_size³ points with half edge length r_enc, the radius that encloses enclosing_fraction (0.9995) of the radial probability; the grid values are sorted by |ψ|² and accumulated from the largest down until the sum reaches f times the grid total; c is the |ψ|² of the point where that happens. The surfaces are meshed by marching tetrahedra. c therefore depends slightly on grid_size. parameters.levels gives √c (psi_level) and c (density_level) for the orbitals of this bundle.",
+   "variables": [
+    {
+     "symbol": "n",
+     "meaning": "principal quantum number, n ≥ 1",
+     "unit": "1"
+    },
+    {
+     "symbol": "l",
+     "meaning": "azimuthal quantum number, 0 ≤ l < n",
+     "unit": "1"
+    },
+    {
+     "symbol": "m",
+     "meaning": "real-harmonic index, −l ≤ m ≤ l (m > 0: cos(|m|φ) type, m < 0: sin(|m|φ) type; e.g. l = 1: m = 1 p_x, m = −1 p_y, m = 0 p_z)",
+     "unit": "1"
+    },
+    {
+     "symbol": "zeff",
+     "meaning": "effective nuclear charge Z_eff",
+     "unit": "1 (elementary charges)"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from the nucleus",
+     "unit": "bohr"
+    },
+    {
+     "symbol": "theta",
+     "meaning": "polar angle from +z",
+     "unit": "rad"
+    },
+    {
+     "symbol": "phi",
+     "meaning": "azimuthal angle from +x towards +y",
+     "unit": "rad"
+    },
+    {
+     "symbol": "density",
+     "meaning": "probability density |ψ|²",
+     "unit": "bohr^-3"
+    },
+    {
+     "symbol": "f",
+     "meaning": "enclosed probability fraction",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "fraction": 0.9,
+    "grid_size": 56,
+    "enclosing_fraction": 0.9995
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/isosurface.ts#isoLevel",
+    "python": "services/compute/src/quantumblocks_compute/tier_a.py#psi"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "n": 1,
+      "l": 0,
+      "m": 0,
+      "zeff": 1,
+      "r": 1.0114964162071953,
+      "theta": 1.744682275203535,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.042099360928114005,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 0,
+      "m": 0,
+      "zeff": 1,
+      "r": 4.045985664828781,
+      "theta": 1.744682275203535,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.0007283767489454237,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "m": -1,
+      "zeff": 1,
+      "r": 4.045985664828781,
+      "theta": 1.744682275203535,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.0002505609534507257,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "m": 0,
+      "zeff": 1,
+      "r": 4.045985664828781,
+      "theta": 1.744682275203535,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.0000852603244380942,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 2,
+      "l": 1,
+      "m": 1,
+      "zeff": 1,
+      "r": 4.045985664828781,
+      "theta": 1.744682275203535,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.0025125695609919973,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 0,
+      "m": 0,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.00003121364885802991,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "m": -1,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.00001576188714699283,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "m": 0,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.0000053634199319628255,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 1,
+      "m": 1,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.00015805670166845577,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": -2,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.00011963161643016973,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": -1,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.000004059521610165033,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": 0,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.00010644066428958096,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": 1,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.000040707980590821536,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    },
+    {
+     "inputs": {
+      "n": 3,
+      "l": 2,
+      "m": 2,
+      "zeff": 1,
+      "r": 9.103467745864759,
+      "theta": 1.7446822752035347,
+      "phi": 2.835713782184941
+     },
+     "expected": 0.00024307651364721198,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/test-vectors/tier-a-orbitals.json (Python tier_a.py, matched by orbital.ts to 1e-10), squared"
+    }
+   ]
+  },
+  {
+   "id": "glyph.corner_x",
+   "name": "Glyph corner x coordinate",
+   "description": "x coordinate of corner k of the regular N-gon of the glyph (SPEC §6.3). SVG coordinates: x to the right, y DOWN; corner 0 is at the top and corners go clockwise on screen.",
+   "latex": "x_{k} = c_{x} + R\\cos\\theta_{k},\\qquad \\theta_{k} = -\\frac{\\pi}{2} + \\frac{2\\pi k}{N}",
+   "expr": [
+    "Add",
+    "cx",
+    [
+     "Multiply",
+     "R",
+     [
+      "Cos",
+      [
+       "Add",
+       [
+        "Negate",
+        [
+         "Divide",
+         "Pi",
+         2
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Multiply",
+         2,
+         "Pi",
+         "k"
+        ],
+        "N"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "cx",
+     "meaning": "x of the glyph centre",
+     "unit": "SVG user unit"
+    },
+    {
+     "symbol": "R",
+     "meaning": "outer radius",
+     "unit": "SVG user unit"
+    },
+    {
+     "symbol": "N",
+     "meaning": "corner count (valence electrons in mode 1, capacity in mode 2)",
+     "unit": "1"
+    },
+    {
+     "symbol": "k",
+     "meaning": "corner index, 0 … N−1",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "R": 80,
+    "cx": 0,
+    "cy": 0
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/glyph.ts#polygonVertices",
+    "python": null
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 1,
+      "k": 0
+     },
+     "expected": 112,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 2,
+      "k": 1
+     },
+     "expected": 112,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 5,
+      "k": 2
+     },
+     "expected": 159.02282018339787,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 6,
+      "k": 0
+     },
+     "expected": 112,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 6,
+      "k": 3
+     },
+     "expected": 112,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 8,
+      "k": 5
+     },
+     "expected": 55.4314575050762,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 18,
+      "k": 7
+     },
+     "expected": 163.42300877492318,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cx": 112,
+      "R": 80,
+      "N": 32,
+      "k": 31
+     },
+     "expected": 96.3927742387097,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    }
+   ]
+  },
+  {
+   "id": "glyph.corner_y",
+   "name": "Glyph corner y coordinate",
+   "description": "y coordinate of corner k of the glyph N-gon (SPEC §6.3). SVG coordinates: y points DOWN.",
+   "latex": "y_{k} = c_{y} + R\\sin\\theta_{k},\\qquad \\theta_{k} = -\\frac{\\pi}{2} + \\frac{2\\pi k}{N}",
+   "expr": [
+    "Add",
+    "cy",
+    [
+     "Multiply",
+     "R",
+     [
+      "Sin",
+      [
+       "Add",
+       [
+        "Negate",
+        [
+         "Divide",
+         "Pi",
+         2
+        ]
+       ],
+       [
+        "Divide",
+        [
+         "Multiply",
+         2,
+         "Pi",
+         "k"
+        ],
+        "N"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "cy",
+     "meaning": "y of the glyph centre",
+     "unit": "SVG user unit"
+    },
+    {
+     "symbol": "R",
+     "meaning": "outer radius",
+     "unit": "SVG user unit"
+    },
+    {
+     "symbol": "N",
+     "meaning": "corner count",
+     "unit": "1"
+    },
+    {
+     "symbol": "k",
+     "meaning": "corner index, 0 … N−1",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "R": 80,
+    "cx": 0,
+    "cy": 0
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/glyph.ts#polygonVertices",
+    "python": null
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 1,
+      "k": 0
+     },
+     "expected": 32,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 2,
+      "k": 1
+     },
+     "expected": 192,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 5,
+      "k": 2
+     },
+     "expected": 176.72135954999578,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 6,
+      "k": 0
+     },
+     "expected": 32,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 6,
+      "k": 3
+     },
+     "expected": 192,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 8,
+      "k": 5
+     },
+     "expected": 168.5685424949238,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 18,
+      "k": 7
+     },
+     "expected": 173.28355544951825,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    },
+    {
+     "inputs": {
+      "cy": 112,
+      "R": 80,
+      "N": 32,
+      "k": 31
+     },
+     "expected": 33.53717756774158,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#polygonVertices"
+    }
+   ]
+  },
+  {
+   "id": "glyph.probability_radius",
+   "name": "Glyph probability-circle radius",
+   "description": "Radius of the circle that stands for the probability region of the outer shell: the inscribed circle of the N-gon for N ≥ 3, otherwise R (the corners lie on the circle).",
+   "latex": "r_\\mathrm{in} = \\begin{cases} R\\cos(\\pi/N) & N \\ge 3 \\\\ R & N < 3 \\end{cases}",
+   "expr": [
+    "Which",
+    [
+     "GreaterEqual",
+     "N",
+     3
+    ],
+    [
+     "Multiply",
+     "R",
+     [
+      "Cos",
+      [
+       "Divide",
+       "Pi",
+       "N"
+      ]
+     ]
+    ],
+    "True",
+    "R"
+   ],
+   "variables": [
+    {
+     "symbol": "R",
+     "meaning": "outer radius",
+     "unit": "SVG user unit"
+    },
+    {
+     "symbol": "N",
+     "meaning": "corner count",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "R": 80,
+    "cx": 0,
+    "cy": 0
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/glyph.ts#probabilityCircleRadius",
+    "python": null
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "R": 80,
+      "N": 1
+     },
+     "expected": 80,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 2
+     },
+     "expected": 80,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 3
+     },
+     "expected": 40.00000000000001,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 4
+     },
+     "expected": 56.568542494923804,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 5
+     },
+     "expected": 64.7213595499958,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 6
+     },
+     "expected": 69.2820323027551,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 8
+     },
+     "expected": 73.91036260090294,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 18
+     },
+     "expected": 78.78462024097664,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "N": 32
+     },
+     "expected": 79.61477813377576,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#probabilityCircleRadius"
+    }
+   ]
+  },
+  {
+   "id": "glyph.shell_radius",
+   "name": "Glyph inner-shell radius (schematic mode)",
+   "description": "Radius of the circle for inner shell `shell` (1 … n−1), where n is the period of the element (the outer shell number). Schematic, not physical.",
+   "latex": "r_{s} = R\\,\\frac{s}{n}",
+   "expr": [
+    "Divide",
+    [
+     "Multiply",
+     "R",
+     "shell"
+    ],
+    "n"
+   ],
+   "variables": [
+    {
+     "symbol": "R",
+     "meaning": "outer radius",
+     "unit": "SVG user unit"
+    },
+    {
+     "symbol": "shell",
+     "meaning": "inner shell number s",
+     "unit": "1"
+    },
+    {
+     "symbol": "n",
+     "meaning": "period (outer shell number)",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "R": 80,
+    "cx": 0,
+    "cy": 0
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/glyph.ts#schematicShellRadii",
+    "python": null
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "R": 80,
+      "shell": 1,
+      "n": 2
+     },
+     "expected": 40,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#schematicShellRadii"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "shell": 2,
+      "n": 3
+     },
+     "expected": 53.333333333333336,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#schematicShellRadii"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "shell": 3,
+      "n": 4
+     },
+     "expected": 60,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#schematicShellRadii"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "shell": 1,
+      "n": 7
+     },
+     "expected": 11.428571428571429,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#schematicShellRadii"
+    },
+    {
+     "inputs": {
+      "R": 80,
+      "shell": 6,
+      "n": 7
+     },
+     "expected": 68.57142857142857,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/glyph.ts#schematicShellRadii"
+    }
+   ]
+  },
+  {
+   "id": "zeff.slater",
+   "name": "Effective nuclear charge by Slater's rules",
+   "description": "Z_eff = Z − S used by Tier A. The values are precomputed by the data pipeline and stored in data/elements (effective_nuclear_charge, method slater-1930). J. C. Slater, Phys. Rev. 36, 57 (1930), doi:10.1103/PhysRev.36.57.",
+   "latex": "Z_\\mathrm{eff} = Z - S",
+   "definition": "Electrons are grouped (1s)(2s,2p)(3s,3p)(3d)(4s,4p)(4d)(4f)(5s,5p)(5d)(5f)… For an electron in an (ns,np) group, S adds 0.35 for every other electron of the same group (0.30 within 1s), 0.85 for every electron in shell n−1 and 1.00 for every electron in shells n−2 and lower. For an electron in an (nd) or (nf) group, S adds 0.35 for every other electron of the same group and 1.00 for every electron in the groups listed before it. Electrons in later groups add nothing. The result is rounded to 4 decimals.",
+   "variables": [
+    {
+     "symbol": "Z",
+     "meaning": "atomic number",
+     "unit": "1"
+    },
+    {
+     "symbol": "S",
+     "meaning": "screening constant",
+     "unit": "1"
+    },
+    {
+     "symbol": "zeff",
+     "meaning": "effective nuclear charge Z_eff",
+     "unit": "1 (elementary charges)"
+    }
+   ],
+   "parameters": {},
+   "reference_implementation": {
+    "typescript": null,
+    "python": "tools/data-pipeline/src/quantumblocks_data/slater.py#zeff"
+   },
+   "test_vectors": []
+  }
+ ]
+}

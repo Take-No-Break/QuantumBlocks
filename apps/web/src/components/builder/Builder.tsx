@@ -10,6 +10,7 @@ import type { useCompute } from "../../compute/useCompute.js";
 import { runMatches, useComputedView, type RunContext } from "../../compute/useComputedView.js";
 import { ComputePanel } from "../compute/ComputePanel.js";
 import { ErrorBoundary } from "../compute/ErrorBoundary.js";
+import { MoleculeExport } from "../export/MoleculeExport.js";
 import { AtomGlyphs } from "./AtomGlyphs.js";
 import { BuilderPanel } from "./BuilderPanel.js";
 import { MoleculeInfo } from "./MoleculeInfo.js";
@@ -70,10 +71,24 @@ export default function Builder({
       <main className="viewport builder-view" aria-label={t("panel.viewport")}>
         <div className="row spread">
           <p className="tier-note">{t("builder.tierNote")}</p>
-          <label className="check">
-            <input type="checkbox" checked={showGlyphs} onChange={(e) => setShowGlyphs(e.target.checked)} />
-            {t("builder.showGlyphs")}
-          </label>
+          <div className="row">
+            <label className="check">
+              <input type="checkbox" checked={showGlyphs} onChange={(e) => setShowGlyphs(e.target.checked)} />
+              {t("builder.showGlyphs")}
+            </label>
+            <MoleculeExport
+              molecule={molecule}
+              formula={formula}
+              records={records}
+              account={analysis?.account}
+              ledger={analysis?.ledger}
+              geometry={geometry.computing ? undefined : shownGeometry}
+              run={compute.run}
+              current={current}
+              serviceOnline={service.online}
+              caveat={state.caveat}
+            />
+          </div>
         </div>
         {loadError && (
           <p className="warning" role="alert">

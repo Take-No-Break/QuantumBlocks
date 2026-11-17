@@ -525,5 +525,60 @@
     },
     "renderError": "この部分を表示できませんでした（計算結果の形が想定と違う可能性があります）。ほかの部分はそのまま使えます。",
     "renderRetry": "もう一度表示する"
+  },
+  "export": {
+    "open": "書き出し（AI 向けバンドル）",
+    "title": "書き出し（AI 向けバンドル）",
+    "intro": "データ・3D 形状・式を、ほかの AI やソフトが読める形式でまとめて書き出します。どの数値にも出典や計算方法が付きます。",
+    "readmeAlways": "README.md（各ファイルの説明・単位・近似の注意）はいつも含まれます。",
+    "formats": "形式",
+    "needsCompute": "（計算が終わっているときだけ）",
+    "geometry": "座標",
+    "geometryBuilder": "VSEPR モデルの形（組み立て画面の推定。最適化していません）",
+    "geometryComputed": "計算で求めた形（{{method}}）",
+    "geometryComputedNone": "計算で求めた形（計算結果がありません）",
+    "packaging": "保存のしかた",
+    "zip": "ZIP ファイル 1 つにまとめる（{{name}}）",
+    "files": "ファイルを 1 つずつ保存する",
+    "filesNote": "ブラウザーが複数のダウンロードを許可するか確認することがあります。",
+    "elementOrbitals": "3D 形状と cube ファイルの軌道：{{labels}}（Tier A の水素様近似。表面の内側の確率 {{percent}} %）。表示中の軌道を変えると、書き出す軌道も変わります。",
+    "computeIncluded": "計算結果（{{method}}）を含めます。Molden と cube は計算サービスから取得します。",
+    "noCompute": "計算結果がないため、組み立て画面の推定値だけを書き出します。Molden と軌道の cube を含めるには、先に計算サービスで計算してください。",
+    "offlineBefore": "計算サービスに接続できません。Molden と軌道の cube を含めずに書き出します。",
+    "offlineSkipped": "計算サービスに接続できなかったため、Molden と軌道の cube は含めずに書き出しました。サービスを起動すると含められます。",
+    "fileFailed": "{{file}} を取得できなかったため、含めずに書き出しました：{{error}}",
+    "emptyMolecule": "原子を追加すると書き出せます。",
+    "notReady": "分子の形を計算しています。終わると書き出せます。",
+    "noFormats": "形式を 1 つ以上選んでください。",
+    "phase": {
+      "fetching": "計算サービスからファイルを取得しています…",
+      "building": "バンドルを作成しています…",
+      "saving": "保存しています…"
+    },
+    "savedOne": "{{name}} を保存しました。",
+    "savedMany": "{{count}} 個のファイルを保存しました。",
+    "error": "書き出しに失敗しました：{{error}}",
+    "download": "ダウンロード",
+    "cancel": "中止して閉じる",
+    "close": "閉じる",
+    "format": {
+      "element": {
+        "json": "JSON：すべてのデータ（電子配置、Z_eff、エネルギー、同位体、グリフ、軌道の一覧）",
+        "glb": "GLB：軌道の 3D 形状（glTF 2.0、単位はボーア半径）",
+        "cube": "cube：軌道の波動関数 ψ の格子データ（Gaussian cube）",
+        "svg": "SVG：グリフ 2 種類（価電子・空きスロット）",
+        "formulas": "formulas.json：形の元になる式（LaTeX・MathJSON・テスト値）"
+      },
+      "molecule": {
+        "json": "JSON：すべてのデータ（原子・結合・電子の数え方・VSEPR・エネルギー収支・計算結果）",
+        "glb": "GLB：分子の 3D 形状（原子は球、結合は円柱。単位は Å）",
+        "cube": "cube：HOMO と LUMO の格子データ（計算サービスから取得）",
+        "svg": "SVG：原子ごとのグリフ",
+        "formulas": "formulas.json：グリフの式（LaTeX・MathJSON・テスト値）",
+        "xyz": "XYZ：原子の座標（Å）",
+        "sdf": "SDF：原子・結合・形式電荷（MDL V2000）",
+        "molden": "Molden：分子軌道（計算サービスから取得）"
+      }
+    }
   }
 }

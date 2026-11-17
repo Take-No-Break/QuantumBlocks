@@ -15,6 +15,7 @@ import { tierBGate, useTierBAtom, useTierBMeshes } from "./compute/tierB.js";
 import { useCompute } from "./compute/useCompute.js";
 import type { RunContext } from "./compute/useComputedView.js";
 import { ErrorBoundary } from "./components/compute/ErrorBoundary.js";
+import { ElementExport } from "./components/export/ElementExport.js";
 
 const DEFAULT_Z = 8;
 
@@ -151,7 +152,7 @@ export function App() {
               {settings.view !== "orbitals" && <GlyphView element={element} mode={settings.glyphMode} />}
             </div>
           </main>
-          <InfoPanel element={element} />
+          <InfoPanel element={element} actions={<ElementExport element={element} orbitals={shownLabels} fraction={settings.fraction} />} />
         </>
       ) : (
         <main className="viewport loading" aria-live="polite">
