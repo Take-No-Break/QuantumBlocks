@@ -21,7 +21,9 @@ Every number carries a source (dataset) or a method label. Check it before you u
 | Builder (Lewis / VSEPR / table ledger) | Lewis electron counting with Hund's rule per atom; VSEPR polyhedra; energy ledger from average bond energies (derived from NASA Glenn atomization energies, 0 K) | Models. VSEPR angles are the **ideal** polyhedron angles (H₂O: 109.47°, measured 104.5°). Average bond energies can be off by tens of kJ/mol for a specific bond. |
 | **Tier B** (`compute`) | A quantum-chemical calculation by the local compute service (PySCF) with the method and basis named in the result (e.g. B3LYP/def2-SVP) | The accuracy of that method, not experimental accuracy. Minimum vs. saddle point is decided only when frequencies were computed at a stationary point. |
 
-Never present a Tier A, builder or Tier B value as exact or experimental.
+| **Tier C** (`compute` with `b3lyp-x2c/dyall-v2z` or `hf-x2c/dyall-v2z`) | Scalar-relativistic all-electron calculation (spin-free X2C-1e, Dyall v2z basis) for every element up to Z = 118 | Includes the scalar relativistic effects that matter from about the 6th period on (Au, Hg); does NOT include spin-orbit coupling. Results for Z ≥ 104 are predictions and say so in `messages`. |
+
+Never present a Tier A, builder, Tier B or Tier C value as exact or experimental.
 
 ## Units and conventions
 

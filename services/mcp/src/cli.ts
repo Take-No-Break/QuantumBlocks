@@ -101,7 +101,7 @@ const COMMANDS: Readonly<Record<string, CommandSpec>> = {
   compute: {
     tool: "compute",
     usage: "compute (--template H2O | --atoms … --bonds …) [--method b3lyp/def2-svp] [--no-optimize] [--frequencies] [--saddle guess|mode [--saddle-mode 0]] [--timeout 300] [--time-limit 600] [--job-id ID]",
-    summary: "Tier B calculation on the compute service (QB_COMPUTE_URL); waits up to --timeout seconds.",
+    summary: "Tier B / C calculation on the compute service (QB_COMPUTE_URL); waits up to --timeout seconds.",
     positionals: [],
     flags: {
       method: { type: "string", key: "method", help: "Method id (default b3lyp/def2-svp)" },

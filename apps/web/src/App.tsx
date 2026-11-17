@@ -10,7 +10,7 @@ import { useBuilder } from "./builder/useBuilder.js";
 import { loadElement } from "./data.js";
 import type { OrbitalTier } from "./components/compute/TierBToggle.js";
 import { DEFAULT_METHOD } from "./compute/request.js";
-import { resultMethodLabel } from "./compute/result.js";
+import { resultMethodLabel, withTier } from "./compute/result.js";
 import { useComputeService } from "./compute/service.js";
 import { tierBGate, useTierBAtom, useTierBMeshes } from "./compute/tierB.js";
 import { useCompute } from "./compute/useCompute.js";
@@ -81,6 +81,7 @@ export function App() {
   const shownLabels = useMemo(() => shownOrbitals.map((o) => o.label), [shownOrbitals]);
   const tierB = useTierBMeshes(tierBOn ? tierBAtom.job : undefined, shownLabels, settings.fraction);
   const tierBResult = tierBAtom.job?.status.result;
+  const tierBCatalog = service.methods.find((m) => m.id === tierBMethod);
   // While Tier B is selected the viewer never falls back to Tier A, so the tier label stays true.
   // When the method does not cover the element the viewer shows the reason; while the method
   // catalog loads it shows the orbitals as pending.
@@ -140,7 +141,7 @@ export function App() {
           />
           <main className={`viewport view-${settings.view}`} aria-label={t("panel.viewport")}>
             <p className="tier-note">
-              {tierBSelected ? t("compute.tierB.note", { method: resultMethodLabel(tierBResult, tierBMethod) }) : t("viewer.tierNote")}
+              {tierBSelected ? t("compute.tierB.note", { method: tierBResult ? resultMethodLabel(tierBResult, tierBMethod) : withTier(tierBCatalog?.label ?? tierBMethod, tierBCatalog?.tier) }) : t("viewer.tierNote")}
             </p>
             <div className="views">
               {settings.view !== "glyph" && (

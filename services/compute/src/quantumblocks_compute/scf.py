@@ -35,7 +35,7 @@ def build_mol(
 
     xyz = np.asarray(positions_angstrom, dtype=float).reshape(-1, 3)
     atom = [[s, tuple(float(c) for c in p)] for s, p in zip(symbols, xyz)]
-    ecp = ecp_for(list(symbols), method.basis)
+    ecp = ecp_for(list(symbols), method.basis, method)
     mol = gto.Mole()
     mol.atom = atom
     mol.unit = "Angstrom"
@@ -60,6 +60,16 @@ def make_mf(mol, method: MethodSpec, unrestricted: bool):
         mf.grids.level = GRID_LEVEL
     else:
         mf = scf.UHF(mol) if unrestricted else scf.RHF(mol)
+    if method.relativistic == "sfx2c1e":
+        # Spin-free one-electron X2C (Tier C, ADR 0011); grids and settings stay on the object.
+        if method.is_dft:
+            # PySCF's default Treutler-Ahlrichs radial grid has parameters only up to Z = 103;
+            # Tier C uses the Mura-Knowles grid for every element so that all its energies
+            # (molecule, ions, free atoms) share one grid.
+            from pyscf.dft import radi
+
+            mf.grids.radi_method = radi.mura_knowles
+        mf = mf.sfx2c1e()
     mf.conv_tol = CONV_TOL
     mf.max_cycle = MAX_CYCLE
     mf.chkfile = None

@@ -33,10 +33,34 @@ IMAGINARY_THRESHOLD = 20.0  # cm^-1: |nu| above this counts as an imaginary mode
 NOISE_FLOOR = 1e-6  # cm^-1: below this an imaginary part is treated as exactly zero
 
 
+def is_x2c(mf) -> bool:
+    from pyscf.x2c import x2c
+
+    return isinstance(mf, x2c._X2C_SCF)
+
+
 def analytic_hessian(mf) -> np.ndarray:
-    """Analytic Hessian (natm, natm, 3, 3) in Eh/bohr^2 of a converged PySCF SCF."""
+    """Hessian (natm, natm, 3, 3) in Eh/bohr^2 of a converged PySCF SCF.
+
+    Analytic for non-relativistic SCF. For scalar-relativistic X2C (Tier C, ADR 0011) PySCF
+    2.15's analytic Hessian is wrong (checked against finite differences of the analytic
+    gradient for HI: 4.75e4 against 0.213 Eh/bohr^2), so the Hessian is the central finite
+    difference of the analytic X2C gradient, which agrees with finite energy differences.
+    """
     if hasattr(mf, "undo_soscf") and hasattr(mf, "_scf"):
         mf = mf.undo_soscf()
+    if is_x2c(mf):
+        scanner = mf.nuc_grad_method().as_scanner()
+        mol0 = mf.mol
+
+        def gradient(positions_bohr):
+            mol = mol0.set_geom_(np.asarray(positions_bohr), unit="Bohr", inplace=False)
+            energy, grad = scanner(mol)
+            if not scanner.converged:
+                raise RuntimeError("SCF did not converge in a finite-difference Hessian step")
+            return grad
+
+        return finite_difference_hessian(gradient, mol0.atom_coords(unit="Bohr"))
     hess = mf.Hessian()
     hess.verbose = 0
     return np.asarray(hess.kernel())
