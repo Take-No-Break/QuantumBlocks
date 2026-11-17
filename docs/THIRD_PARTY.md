@@ -19,7 +19,7 @@ Software licenses were read from each project's own license file through the Git
 
 ### Package index (checked automatically)
 
-`tools/check-licenses.mjs` fails the build if a **direct** dependency in any `package.json` or `pyproject.toml` is not listed here. **Transitive** dependencies are covered by the automated license audit (`license-checker` for npm, `pip-licenses` for Python) against the allowlist in that script; their reports feed the Credits screen.
+`tools/check-licenses.mjs` fails the build if a **direct** dependency in any `package.json` or `pyproject.toml` is not listed here. **Transitive** dependencies are covered by the automated license audit (`license-checker` for npm, `pip-licenses` for Python) against the allowlist in that script. The Credits screen shows this register; it does not list every transitive package (the audit reports do).
 
 | Package | Ecosystem | Entry |
 |---|---|---|

@@ -580,5 +580,15 @@
         "molden": "Molden：分子軌道（計算サービスから取得）"
       }
     }
+  },
+  "language": {
+    "label": "表示言語"
+  },
+  "credits": {
+    "open": "クレジット",
+    "title": "クレジット（使用しているライブラリ・データ・手法）",
+    "close": "閉じる",
+    "loading": "読み込み中…",
+    "intro": "docs/THIRD_PARTY.md の第三者登録簿をそのまま表示しています（表 {{tables}} 個、{{entries}} 行）。内容は英語です。"
   }
 }

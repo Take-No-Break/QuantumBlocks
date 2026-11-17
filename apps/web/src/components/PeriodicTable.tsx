@@ -125,7 +125,7 @@ export function PeriodicTable(props: { selectedZ: number; mode: "element" | "bui
               <strong>
                 {shown.Z} {shown.symbol}
               </strong>{" "}
-              {shown.name.ja} / {shown.name.en} · {t("table.weight")}{" "}
+              {i18n.resolvedLanguage === "en" ? `${shown.name.en} / ${shown.name.ja}` : `${shown.name.ja} / ${shown.name.en}`} · {t("table.weight")}{" "}
               {shown.abridged_atomic_weight?.text ?? t("table.noWeight")} · {formatConfiguration(shown.configuration)}
               {shown.configuration_status !== "evaluated" && ` (${t(`status.${shown.configuration_status}`)})`}
             </>
