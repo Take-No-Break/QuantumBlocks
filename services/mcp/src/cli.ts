@@ -19,7 +19,7 @@ interface FlagSpec {
   readonly type: FlagType;
   /** Where the value goes: a key of the tool arguments, or of the inline molecule. */
   readonly key: string;
-  readonly target?: "args" | "molecule" | "tasks";
+  readonly target?: "args" | "molecule" | "tasks" | "saddle";
   readonly help: string;
   /** For bool flags: the value stored when the flag is present (default true). */
   readonly value?: boolean;
@@ -100,7 +100,7 @@ const COMMANDS: Readonly<Record<string, CommandSpec>> = {
   },
   compute: {
     tool: "compute",
-    usage: "compute (--template H2O | --atoms … --bonds …) [--method b3lyp/def2-svp] [--no-optimize] [--frequencies] [--timeout 300] [--time-limit 600] [--job-id ID]",
+    usage: "compute (--template H2O | --atoms … --bonds …) [--method b3lyp/def2-svp] [--no-optimize] [--frequencies] [--saddle guess|mode [--saddle-mode 0]] [--timeout 300] [--time-limit 600] [--job-id ID]",
     summary: "Tier B calculation on the compute service (QB_COMPUTE_URL); waits up to --timeout seconds.",
     positionals: [],
     flags: {
@@ -108,6 +108,8 @@ const COMMANDS: Readonly<Record<string, CommandSpec>> = {
       "no-optimize": { type: "bool", key: "optimize", target: "tasks", value: false, help: "Do not optimize the geometry" },
       optimize: { type: "bool", key: "optimize", target: "tasks", help: "Optimize the geometry (default)" },
       frequencies: { type: "bool", key: "frequencies", target: "tasks", help: "Compute harmonic frequencies (minimum or saddle point)" },
+      saddle: { type: "string", key: "start", target: "saddle", help: 'Barrier search: "guess" (the molecule is a transition-state guess) or "mode" (optimize, then follow a vibrational mode uphill); returns barriers and the lifetime class' },
+      "saddle-mode": { type: "int", key: "mode", target: "saddle", help: "With --saddle mode: the vibrational mode to follow, 0 = lowest" },
       timeout: { type: "number", key: "timeout_s", help: "Seconds to wait for the job (default 300)" },
       "time-limit": { type: "number", key: "time_limit_s", help: "Job time limit on the service in seconds (default 600)" },
       "job-id": { type: "string", key: "job_id", help: "Wait for an existing job instead of starting one (same molecule)" },
@@ -246,6 +248,7 @@ export function parseCommandLine(argv: readonly string[], readStdin: () => strin
   const top: Record<string, unknown> = {};
   const molecule: Record<string, unknown> = {};
   const tasks: Record<string, unknown> = {};
+  const saddle: Record<string, unknown> = {};
   let base: Record<string, unknown> = {};
   let pretty = false;
   for (let i = 0; i < rest.length; i++) {
@@ -277,7 +280,7 @@ export function parseCommandLine(argv: readonly string[], readStdin: () => strin
       i++;
     }
     const value = convert(name, flag, raw);
-    const into = flag.target === "molecule" ? molecule : flag.target === "tasks" ? tasks : top;
+    const into = flag.target === "molecule" ? molecule : flag.target === "tasks" ? tasks : flag.target === "saddle" ? saddle : top;
     into[flag.key] = value;
   }
   if (positionals.length > spec.positionals.length) throw new UsageError(`Too many arguments for ${command}: ${positionals.slice(spec.positionals.length).join(" ")}. Usage: ${spec.usage}`);
@@ -293,6 +296,7 @@ export function parseCommandLine(argv: readonly string[], readStdin: () => strin
   const args: Record<string, unknown> = { ...base, ...top };
   if (Object.keys(molecule).length > 0) args.molecule = { ...((base.molecule as Record<string, unknown> | undefined) ?? {}), ...molecule };
   if (Object.keys(tasks).length > 0) args.tasks = { ...((base.tasks as Record<string, unknown> | undefined) ?? {}), ...tasks };
+  if (Object.keys(saddle).length > 0) args.saddle = { ...((base.saddle as Record<string, unknown> | undefined) ?? {}), ...saddle };
   return { command, tool: spec.tool, args, pretty };
 }
 

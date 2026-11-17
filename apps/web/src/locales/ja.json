@@ -405,7 +405,8 @@
       "optimize": "構造最適化",
       "hessian": "ヘッセ行列",
       "frequencies": "振動数",
-      "orbitals": "軌道の整理"
+      "orbitals": "軌道の整理",
+      "saddle": "遷移状態の探索"
     },
     "step": "ステップ {{step}}",
     "optimizeStep": "最適化 {{step}} 歩目",
@@ -524,7 +525,48 @@
       "virtual": "{{labels}}：空の軌道（仮想軌道）なので、形は参考程度です。"
     },
     "renderError": "この部分を表示できませんでした（計算結果の形が想定と違う可能性があります）。ほかの部分はそのまま使えます。",
-    "renderRetry": "もう一度表示する"
+    "renderRetry": "もう一度表示する",
+    "runKind": "計算の種類",
+    "runKindOption": {
+      "plain": "通常の計算",
+      "guess": "障壁探索：この構造を遷移状態の初期構造にする",
+      "mode": "障壁探索：最小構造から振動モードをたどる"
+    },
+    "modeIndex": "たどる振動モード（0 = 最も低い振動数）",
+    "saddleNote": "遷移状態（鞍点）を探し、両側の谷まで下って確認してから、障壁と寿命のクラスを出します。ヘッセ行列を何度も計算するので、通常の計算より時間がかかります。",
+    "barrier": {
+      "title": "障壁と寿命（遷移状態探索）",
+      "verified": "確認済みの遷移状態（虚数振動が1つ、両側が最小構造）",
+      "notVerified": "確認できなかった（下の問題点を参照）",
+      "start": "開始",
+      "startKind": {
+        "guess": "入力構造を遷移状態の初期構造として使用",
+        "mode": "最小構造から振動モードをたどる"
+      },
+      "followed": "モード {{index}}（{{wavenumber}} cm⁻¹）",
+      "saddle": "鞍点",
+      "imaginary": "虚数振動 {{value}}i cm⁻¹（虚数振動の数 {{count}}）",
+      "noImaginary": "虚数振動の数 {{count}}",
+      "geometryNote": "「計算された構造」は鞍点（遷移状態）の構造です。",
+      "fromStart": "開始した最小構造からの障壁",
+      "side": "{{side}} 側の谷",
+      "sameAsStart": "開始した最小構造",
+      "bondsHere": "この側だけにある結合：{{bonds}}",
+      "noEndpoint": "この側は収束した最小構造に着かなかったので、障壁は出していません。",
+      "electronic": "障壁 ΔE‡（電子エネルギー）",
+      "zpe": "障壁 ΔE‡ + ZPE",
+      "gibbs": "障壁 ΔG‡（298.15 K）",
+      "lifetime": "半減期のクラス（Eyring 式）",
+      "range": "±10 kJ/mol の幅：{{low}}〜{{high}} 秒（約 {{factor}} 倍）",
+      "band": {
+        "sub-millisecond": "1 ミリ秒未満",
+        "milliseconds-to-seconds": "ミリ秒〜秒",
+        "seconds-to-hours": "秒〜時間",
+        "hours-to-years": "時間〜年",
+        "years-or-longer": "1 年以上"
+      },
+      "warning": "寿命はけた（オーダー）の目安です。障壁が ±10 kJ/mol 違うと、寿命は 298 K で約 56 倍変わります。また、この反応経路だけの値です。調べていない、もっと速い分解経路があれば、実際の寿命はもっと短くなります（透過係数 1、トンネル効果なし）。"
+    }
   },
   "export": {
     "open": "書き出し（AI 向けバンドル）",

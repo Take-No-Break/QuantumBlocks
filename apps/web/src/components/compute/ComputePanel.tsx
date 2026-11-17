@@ -14,6 +14,7 @@ import { ComputedLedger } from "./ComputedLedger.js";
 import { ErrorBoundary } from "./ErrorBoundary.js";
 import { MoDiagram } from "./MoDiagram.js";
 import { MethodSelect, MethodSummary, ServiceOffline } from "./MethodInfo.js";
+import { BarrierReport } from "./BarrierReport.js";
 import { StabilityReport } from "./StabilityReport.js";
 
 export interface ComputePanelProps {
@@ -41,11 +42,15 @@ export function ComputePanel(props: ComputePanelProps) {
   const [optimize, setOptimize] = useState(true);
   const [frequencies, setFrequencies] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  /** "plain" calculation, or a barrier search (ADR 0010) from a guess or along a mode. */
+  const [runKind, setRunKind] = useState<"plain" | "guess" | "mode">("plain");
+  const [modeIndex, setModeIndex] = useState(0);
 
   const zs = molecule.atoms.map((a) => a.Z);
   const method: MethodInfo | undefined = service.methods.find((m) => m.id === methodId);
   const problem = methodProblem(method, zs);
-  const built = buildMoleculeRequest({ molecule, positions: props.positions, account, records, method: methodId, tasks: { optimize, frequencies } });
+  const saddle = runKind === "plain" ? undefined : { start: runKind, mode: runKind === "mode" ? modeIndex : 0 };
+  const built = buildMoleculeRequest({ molecule, positions: props.positions, account, records, method: methodId, tasks: { optimize, frequencies }, ...(saddle ? { saddle } : {}) });
   const busy = run.phase === "submitting" || run.phase === "queued" || run.phase === "running";
   const elapsed = useElapsed(run.startedAt, run.finishedAt, busy);
   const progress = latestProgress(run.events);
@@ -82,6 +87,22 @@ export function ComputePanel(props: ComputePanelProps) {
       <div className="compute-controls">
         <MethodSelect methods={service.methods} value={methodId} onChange={setMethodId} zs={zs} disabled={busy} />
         <fieldset className="choice">
+          <legend>{t("compute.runKind")}</legend>
+          {(["plain", "guess", "mode"] as const).map((kind) => (
+            <label key={kind}>
+              <input type="radio" name="compute-run-kind" checked={runKind === kind} disabled={busy || (kind !== "plain" && molecule.atoms.length < 2)} onChange={() => setRunKind(kind)} />
+              {t(`compute.runKindOption.${kind}`)}
+            </label>
+          ))}
+          {runKind === "mode" && (
+            <label>
+              {t("compute.modeIndex")}{" "}
+              <input type="number" min={0} step={1} value={modeIndex} disabled={busy} onChange={(e) => setModeIndex(Math.max(0, Math.floor(Number(e.target.value) || 0)))} style={{ width: "4em" }} />
+            </label>
+          )}
+          {runKind !== "plain" && <p className="note">{t("compute.saddleNote")}</p>}
+        </fieldset>
+        <fieldset className="choice" disabled={runKind !== "plain"}>
           <legend>{t("compute.tasks")}</legend>
           <label>
             <input type="checkbox" checked disabled />
@@ -193,6 +214,7 @@ export function ComputePanel(props: ComputePanelProps) {
           )}
 
           {result.ledger && <ComputedLedger ledger={result.ledger} methodLabel={methodLabel} charge={run.request?.molecule.charge ?? 0} />}
+          {result.barrier && <BarrierReport barrier={result.barrier} methodLabel={methodLabel} />}
           <StabilityReport result={result} methodLabel={methodLabel} />
           {result.frequencies && (
             <details>

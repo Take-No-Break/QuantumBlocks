@@ -6066,6 +6066,474 @@
     "python": "tools/data-pipeline/src/quantumblocks_data/slater.py#zeff"
    },
    "test_vectors": []
+  },
+  {
+   "id": "lifetime.eyring_rate",
+   "name": "Eyring rate constant k",
+   "description": "Unimolecular rate constant from a Gibbs free-energy barrier (transition-state theory), used for the lifetime class of the stability report (SPEC §4.6, ADR 0010). Transmission coefficient κ = 1 in QuantumBlocks results, no tunnelling correction. Constants are the exact 2019 SI values (k_B, h) and R = k_B·N_A. H. Eyring, J. Chem. Phys. 3, 107 (1935).",
+   "latex": "k = \\kappa\\,\\frac{k_\\mathrm{B} T}{h}\\,\\exp\\!\\left(-\\frac{\\Delta G^{\\ddagger}}{R T}\\right)",
+   "expr": [
+    "Multiply",
+    [
+     "Divide",
+     [
+      "Multiply",
+      "kappa",
+      1.380649e-23,
+      "T"
+     ],
+     6.62607015e-34
+    ],
+    [
+     "Exp",
+     [
+      "Negate",
+      [
+       "Divide",
+       [
+        "Multiply",
+        1000,
+        "dG"
+       ],
+       [
+        "Multiply",
+        8.31446261815324,
+        "T"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "dG",
+     "meaning": "Gibbs free-energy barrier ΔG‡",
+     "unit": "kJ/mol"
+    },
+    {
+     "symbol": "T",
+     "meaning": "temperature",
+     "unit": "K"
+    },
+    {
+     "symbol": "kappa",
+     "meaning": "transmission coefficient κ",
+     "unit": "1"
+    },
+    {
+     "symbol": "k",
+     "meaning": "rate constant",
+     "unit": "s^-1"
+    }
+   ],
+   "parameters": {
+    "k_B": 1.380649e-23,
+    "h": 6.62607015e-34,
+    "R": 8.31446261815324,
+    "kappa": 1,
+    "temperature_K": 298.15
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/lifetime.ts#eyringRate",
+    "python": "services/compute/src/quantumblocks_compute/lifetime.py#eyring_rate"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "dG": 20,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 1947213896.933835,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 24.2,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 357771296.6890945,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 50,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 10805.405028484503,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 80,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 0.05996094112385297,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 100,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 0.000018794035125515943,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 150,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 3.268880299886981e-14,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 80,
+      "T": 373.15,
+      "kappa": 1
+     },
+     "expected": 49.237146852266,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    },
+    {
+     "inputs": {
+      "dG": 80,
+      "T": 298.15,
+      "kappa": 0.5
+     },
+     "expected": 0.029980470561926487,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#eyringRate"
+    }
+   ]
+  },
+  {
+   "id": "lifetime.half_life",
+   "name": "Half-life t½ of a first-order decay",
+   "description": "t½ = ln 2 / k with k from lifetime.eyring_rate. The expression includes the Eyring rate, so it takes the same inputs.",
+   "latex": "t_{1/2} = \\frac{\\ln 2}{k}",
+   "expr": [
+    "Divide",
+    0.6931471805599453,
+    [
+     "Multiply",
+     [
+      "Divide",
+      [
+       "Multiply",
+       "kappa",
+       1.380649e-23,
+       "T"
+      ],
+      6.62607015e-34
+     ],
+     [
+      "Exp",
+      [
+       "Negate",
+       [
+        "Divide",
+        [
+         "Multiply",
+         1000,
+         "dG"
+        ],
+        [
+         "Multiply",
+         8.31446261815324,
+         "T"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "dG",
+     "meaning": "Gibbs free-energy barrier ΔG‡",
+     "unit": "kJ/mol"
+    },
+    {
+     "symbol": "T",
+     "meaning": "temperature",
+     "unit": "K"
+    },
+    {
+     "symbol": "kappa",
+     "meaning": "transmission coefficient κ",
+     "unit": "1"
+    },
+    {
+     "symbol": "t_half",
+     "meaning": "half-life",
+     "unit": "s"
+    }
+   ],
+   "parameters": {
+    "ln2": 0.6931471805599453
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/lifetime.ts#halfLife",
+    "python": "services/compute/src/quantumblocks_compute/lifetime.py#half_life"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "dG": 20,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 3.5596869026633594e-10,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 24.2,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 1.9374029917282452e-9,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 50,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 0.00006414819053360016,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 80,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 11.559978338702317,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 100,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 36881.23257888807,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 150,
+      "T": 298.15,
+      "kappa": 1
+     },
+     "expected": 21204422217109.34,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 80,
+      "T": 373.15,
+      "kappa": 1
+     },
+     "expected": 0.014077728399651272,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    },
+    {
+     "inputs": {
+      "dG": 80,
+      "T": 298.15,
+      "kappa": 0.5
+     },
+     "expected": 23.119956677404634,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#halfLife"
+    }
+   ]
+  },
+  {
+   "id": "lifetime.uncertainty_factor",
+   "name": "Lifetime uncertainty factor for a barrier error δ",
+   "description": "A barrier error of ±δ changes k and t½ by this factor. For δ = 10 kJ/mol at 298.15 K it is about 56 (SPEC §4.6: \"about 50\"); the reported half-life range is [t½ / f, t½ · f].",
+   "latex": "f = \\exp\\!\\left(\\frac{\\delta}{R T}\\right)",
+   "expr": [
+    "Exp",
+    [
+     "Divide",
+     [
+      "Multiply",
+      1000,
+      "delta"
+     ],
+     [
+      "Multiply",
+      8.31446261815324,
+      "T"
+     ]
+    ]
+   ],
+   "variables": [
+    {
+     "symbol": "delta",
+     "meaning": "barrier uncertainty δ",
+     "unit": "kJ/mol"
+    },
+    {
+     "symbol": "T",
+     "meaning": "temperature",
+     "unit": "K"
+    },
+    {
+     "symbol": "f",
+     "meaning": "factor",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "delta_kj_per_mol": 10,
+    "temperature_K": 298.15
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/lifetime.ts#uncertaintyFactor",
+    "python": "services/compute/src/quantumblocks_compute/lifetime.py#uncertainty_factor"
+   },
+   "test_vectors": [
+    {
+     "inputs": {
+      "delta": 10,
+      "T": 298.15
+     },
+     "expected": 56.4838385860927,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#uncertaintyFactor"
+    },
+    {
+     "inputs": {
+      "delta": 5,
+      "T": 298.15
+     },
+     "expected": 7.515573071036746,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#uncertaintyFactor"
+    },
+    {
+     "inputs": {
+      "delta": 10,
+      "T": 373.15
+     },
+     "expected": 25.10742809178425,
+     "tolerance": {
+      "relative": 1e-10
+     },
+     "source": "packages/core/src/lifetime.ts#uncertaintyFactor"
+    }
+   ]
+  },
+  {
+   "id": "lifetime.class",
+   "name": "Lifetime class (order of magnitude)",
+   "description": "The only form in which QuantumBlocks shows a computed lifetime. It is valid for the searched pathway only: a faster channel that was not searched makes the real lifetime shorter.",
+   "latex": "d = \\lfloor \\log_{10} t_{1/2} \\rfloor",
+   "definition": "decade d = floor(log10(t½ / s)), so 10^d ≤ t½ < 10^(d+1) s. band: the first of sub-millisecond (t½ < 0.001 s), milliseconds-to-seconds (t½ < 1 s), seconds-to-hours (t½ < 3600 s), hours-to-years (t½ < 31557600 s), years-or-longer (t½ < ∞). One year is the Julian year, 31557600 s.",
+   "variables": [
+    {
+     "symbol": "t_half",
+     "meaning": "half-life",
+     "unit": "s"
+    },
+    {
+     "symbol": "d",
+     "meaning": "decade",
+     "unit": "1"
+    }
+   ],
+   "parameters": {
+    "bands": [
+     {
+      "band": "sub-millisecond",
+      "below_s": 0.001
+     },
+     {
+      "band": "milliseconds-to-seconds",
+      "below_s": 1
+     },
+     {
+      "band": "seconds-to-hours",
+      "below_s": 3600
+     },
+     {
+      "band": "hours-to-years",
+      "below_s": 31557600
+     },
+     {
+      "band": "years-or-longer",
+      "below_s": null
+     }
+    ]
+   },
+   "reference_implementation": {
+    "typescript": "packages/core/src/lifetime.ts#lifetimeClass",
+    "python": "services/compute/src/quantumblocks_compute/lifetime.py#lifetime_class"
+   },
+   "test_vectors": []
   }
  ]
 }

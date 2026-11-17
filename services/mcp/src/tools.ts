@@ -556,6 +556,8 @@ export function computeSummary(m: BuiltMolecule, result: Json | null) {
       : null,
     ledger: r.ledger ? { ...r.ledger, unit: "kJ/mol", sign: "positive = energy put in; negative = energy released", process: "free neutral ground-state atoms → the molecule, same method throughout" } : null,
     stability: r.stability ?? null,
+    // Barrier search (ADR 0010): saddle point, endpoints, barriers and the lifetime class.
+    barrier: r.barrier ?? null,
     timing_s: r.timing_s ?? null,
   };
 }
@@ -596,7 +598,7 @@ async function attachJob(ctx: ToolContext, m: BuiltMolecule, jobId: string, wait
 export const compute = define({
   name: "compute",
   title: "Compute molecule (Tier B)",
-  description: `Run a quantum-chemical calculation of a built molecule on the local QuantumBlocks compute service (PySCF; QB_COMPUTE_URL, default http://127.0.0.1:8765) and wait for it up to timeout_s. Returns status, total energy, the computed geometry with bond lengths and angles, HOMO and LUMO (hartree and eV), harmonic frequencies, the computed energy ledger and the stability report, each labelled with the method. The full result is stored with the molecule for export. If the wait ends first, the job keeps running: call compute again with job_id to keep waiting. If the service is not running, the result says how to start it (${SERVE_COMMAND}).`,
+  description: `Run a quantum-chemical calculation of a built molecule on the local QuantumBlocks compute service (PySCF; QB_COMPUTE_URL, default http://127.0.0.1:8765) and wait for it up to timeout_s. Returns status, total energy, the computed geometry with bond lengths and angles, HOMO and LUMO (hartree and eV), harmonic frequencies, the computed energy ledger and the stability report, each labelled with the method. With "saddle" it runs a barrier search and also returns "barrier" (saddle point, endpoints, barriers, lifetime class). The full result is stored with the molecule for export. If the wait ends first, the job keeps running: call compute again with job_id to keep waiting. If the service is not running, the result says how to start it (${SERVE_COMMAND}).`,
   inputSchema: z.object({
     ...moleculeRefShape,
     method: z.string().default(DEFAULT_METHOD).describe('Method id from the service catalog, e.g. "b3lyp/def2-svp" (default), "hf/def2-svp", "b3lyp/def2-tzvp", "gfn2-xtb" (xTB needs Linux/WSL); the service lists them at GET /methods'),
@@ -606,6 +608,13 @@ export const compute = define({
         frequencies: z.boolean().default(false).describe("Harmonic frequencies, needed for minimum/saddle and zero-point energy (default false; slower)"),
       })
       .default({ optimize: true, frequencies: false }),
+    saddle: z
+      .object({
+        start: z.enum(["guess", "mode"]).default("guess").describe('"guess": the molecule is a transition-state guess (for example planar NH3); "mode": optimize to a minimum first, then follow one vibrational mode uphill'),
+        mode: z.number().int().min(0).default(0).describe("With start \"mode\": the vibrational mode to follow, 0 = lowest"),
+      })
+      .optional()
+      .describe("Barrier search instead of a plain calculation (ADR 0010): finds a first-order saddle point, verifies it (one imaginary mode, downhill runs to both sides), and returns barriers (ΔE‡, ΔE‡+ZPE, ΔG‡ at 298.15 K) and the Eyring half-life class for each side, valid for this pathway only. tasks are ignored. Several Hessians: slower than a plain calculation."),
     timeout_s: z.number().min(0).max(3600).default(300).describe("How long this call waits for the job, in seconds (default 300). Raise the MCP client's tool timeout to match."),
     time_limit_s: z.number().min(1).max(86400).default(600).describe("Time limit of the job on the service, in seconds (default 600)"),
     job_id: z.string().optional().describe("Keep waiting for (or attach) an existing job of this molecule instead of starting a new one"),
@@ -640,6 +649,7 @@ export const compute = define({
         tasks: { optimize: args.tasks.optimize, frequencies: args.tasks.frequencies, ledger: true },
         atom_multiplicities: atomMultiplicities,
         time_limit_s: args.time_limit_s,
+        ...(args.saddle ? { saddle: args.saddle } : {}),
       }, options.signal);
       // Known to the session at once, even if this call is cancelled while it waits.
       m.latestJob = { job_id: jobId, method: args.method, state: "queued", finished: false };

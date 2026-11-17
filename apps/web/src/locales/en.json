@@ -405,7 +405,8 @@
       "optimize": "geometry optimization",
       "hessian": "Hessian",
       "frequencies": "frequencies",
-      "orbitals": "orbital analysis"
+      "orbitals": "orbital analysis",
+      "saddle": "transition-state search"
     },
     "step": "step {{step}}",
     "optimizeStep": "optimization step {{step}}",
@@ -524,7 +525,48 @@
       "virtual": "{{labels}}: an empty (virtual) orbital, so its shape is only indicative."
     },
     "renderError": "This part could not be displayed (the computed result may have an unexpected shape). The rest of the app still works.",
-    "renderRetry": "Try displaying it again"
+    "renderRetry": "Try displaying it again",
+    "runKind": "Calculation type",
+    "runKindOption": {
+      "plain": "Plain calculation",
+      "guess": "Barrier search: use this structure as the transition-state guess",
+      "mode": "Barrier search: follow a vibrational mode from the minimum"
+    },
+    "modeIndex": "Mode to follow (0 = lowest frequency)",
+    "saddleNote": "Searches a transition state (saddle point), checks it by going downhill to both sides, then gives the barriers and the lifetime class. It computes several Hessians, so it takes longer than a plain calculation.",
+    "barrier": {
+      "title": "Barrier and lifetime (transition-state search)",
+      "verified": "Verified transition state (one imaginary mode, minima on both sides)",
+      "notVerified": "Not verified (see the issues below)",
+      "start": "Start",
+      "startKind": {
+        "guess": "Input structure used as the transition-state guess",
+        "mode": "Vibrational mode followed from the minimum"
+      },
+      "followed": "mode {{index}} ({{wavenumber}} cm⁻¹)",
+      "saddle": "Saddle point",
+      "imaginary": "imaginary frequency {{value}}i cm⁻¹ ({{count}} imaginary mode(s))",
+      "noImaginary": "{{count}} imaginary mode(s)",
+      "geometryNote": "The computed structure is the saddle point (transition state).",
+      "fromStart": "Barrier from the start minimum",
+      "side": "Minimum on the {{side}} side",
+      "sameAsStart": "the start minimum",
+      "bondsHere": "bonds only on this side: {{bonds}}",
+      "noEndpoint": "This side did not end in a converged minimum, so no barrier is given.",
+      "electronic": "Barrier ΔE‡ (electronic)",
+      "zpe": "Barrier ΔE‡ + ZPE",
+      "gibbs": "Barrier ΔG‡ (298.15 K)",
+      "lifetime": "Half-life class (Eyring)",
+      "range": "±10 kJ/mol range: {{low}} to {{high}} s (factor of about {{factor}})",
+      "band": {
+        "sub-millisecond": "under 1 millisecond",
+        "milliseconds-to-seconds": "milliseconds to seconds",
+        "seconds-to-hours": "seconds to hours",
+        "hours-to-years": "hours to years",
+        "years-or-longer": "a year or longer"
+      },
+      "warning": "The lifetime is an order of magnitude only. A barrier error of ±10 kJ/mol changes it by a factor of about 56 at 298 K. It is valid for this pathway only: a faster decomposition channel that was not searched makes the real lifetime shorter (transmission coefficient 1, no tunnelling)."
+    }
   },
   "export": {
     "open": "Export (bundle for AI)",

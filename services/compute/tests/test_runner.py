@@ -14,7 +14,7 @@ from quantumblocks_compute.orbitals import orbital_grid
 SVP = "b3lyp/def2-svp"
 RESULT_KEYS = {
     "schema", "status", "messages", "method", "program", "input", "geometry", "scf", "orbitals",
-    "frequencies", "ledger", "stability", "timing_s",
+    "frequencies", "ledger", "stability", "barrier", "timing_s",
 }
 
 

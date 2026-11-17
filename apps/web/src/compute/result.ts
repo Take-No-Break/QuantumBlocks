@@ -2,7 +2,7 @@
 // results"), and placeholder results for cancelled, timed-out or crashed jobs carry only
 // {schema, status, messages, program, input}. The normalizer keeps a section only when its shape is
 // usable, so the views can rely on the types instead of re-checking the service's output.
-import type { ComputeResult, OrbitalRef, ResultStatus } from "./types.js";
+import type { BarrierValues, ComputeResult, LifetimeSummary, OrbitalRef, ResultStatus } from "./types.js";
 
 type Rec = Record<string, unknown>;
 
@@ -130,6 +130,63 @@ function stability(value: unknown): ComputeResult["stability"] {
   };
 }
 
+function lifetimeSummary(value: unknown): LifetimeSummary | null {
+  const l = record(value);
+  if (!l) return null;
+  const cls = record(l.class);
+  const range = Array.isArray(l.half_life_range_s) && l.half_life_range_s.length === 2 && l.half_life_range_s.every(isNumber) ? (l.half_life_range_s as [number, number]) : null;
+  return {
+    half_life_s: isNumber(l.half_life_s) ? l.half_life_s : null,
+    half_life_range_s: range,
+    class: cls && typeof cls.band === "string" ? { decade: isNumber(cls.decade) ? cls.decade : null, band: cls.band } : null,
+    uncertainty_factor: isNumber(l.uncertainty_factor) ? l.uncertainty_factor : Number.NaN,
+    warning: typeof l.warning === "string" ? l.warning : "",
+  };
+}
+
+function barrierValues(value: unknown): BarrierValues | null {
+  const b = record(value);
+  if (!b) return null;
+  const num = (v: unknown) => (isNumber(v) ? v : null);
+  return {
+    electronic_kj_per_mol: num(b.electronic_kj_per_mol),
+    electronic_zpe_kj_per_mol: num(b.electronic_zpe_kj_per_mol),
+    gibbs_kj_per_mol: num(b.gibbs_kj_per_mol),
+    lifetime: lifetimeSummary(b.lifetime),
+  };
+}
+
+function barrier(value: unknown): ComputeResult["barrier"] {
+  const b = record(value);
+  if (!b) return undefined;
+  const search = record(b.search);
+  const ts = record(b.transition_state);
+  const mode = record(b.followed_mode);
+  const fromStart = barrierValues(b.from_start);
+  return {
+    start: b.start === "mode" ? "mode" : "guess",
+    followed_mode: mode && isNumber(mode.index) && isNumber(mode.wavenumber_cm1) ? { index: mode.index, wavenumber_cm1: mode.wavenumber_cm1 } : null,
+    search: search ? { converged: search.converged === true, steps: isNumber(search.steps) ? search.steps : 0, stop_reason: typeof search.stop_reason === "string" ? search.stop_reason : null } : null,
+    transition_state: ts ? { imaginary_count: isNumber(ts.imaginary_count) ? ts.imaginary_count : 0, imaginary_wavenumber_cm1: isNumber(ts.imaginary_wavenumber_cm1) ? ts.imaginary_wavenumber_cm1 : null } : null,
+    endpoints: (Array.isArray(b.endpoints) ? b.endpoints : [])
+      .map(record)
+      .filter((e): e is Rec => !!e)
+      .map((e) => ({
+        side: typeof e.side === "string" ? e.side : "?",
+        converged: e.converged === true,
+        dissociated: e.dissociated === true,
+        imaginary_count: isNumber(e.imaginary_count) ? e.imaginary_count : null,
+        bonds_only_here: strings(e.bonds_only_here),
+        same_as_start: typeof e.same_as_start === "boolean" ? e.same_as_start : null,
+        barrier: barrierValues(e.barrier),
+      })),
+    lifetime: lifetimeSummary(b.lifetime),
+    ...(fromStart ? { from_start: fromStart } : {}),
+    verified: b.verified === true,
+    issues: strings(b.issues),
+  };
+}
+
 function timing(value: unknown): ComputeResult["timing_s"] {
   const t = record(value);
   if (!t) return undefined;
@@ -152,6 +209,7 @@ export function normalizeResult(value: unknown): ComputeResult | undefined {
     frequencies: frequencies(r.frequencies),
     ledger: ledger(r.ledger),
     stability: stability(r.stability),
+    barrier: barrier(r.barrier),
     timing_s: timing(r.timing_s),
   };
   const out: Rec = {

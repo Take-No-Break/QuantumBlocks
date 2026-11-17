@@ -18,13 +18,17 @@ import {
   CORNER_X_EXPR,
   CORNER_Y_EXPR,
   DENSITY_EXPR,
+  EYRING_RATE_EXPR,
+  HALF_LIFE_EXPR,
   LAGUERRE_EXPR,
   MEAN_RADIUS_EXPR,
   PROBABILITY_RADIUS_EXPR,
   PSI_EXPR,
   RADIAL_EXPR,
   SHELL_RADIUS_EXPR,
+  UNCERTAINTY_FACTOR_EXPR,
 } from "./formula-expressions.js";
+import { eyringRate, halfLife, LIFETIME_BANDS, uncertaintyFactor } from "../lifetime.js";
 
 export const FORMULAS_SCHEMA = "quantumblocks/formulas/1";
 /** Relative tolerance of every test vector: |actual − expected| ≤ 1e-10 · |expected|. */
@@ -46,7 +50,11 @@ export type FormulaId =
   | "glyph.corner_y"
   | "glyph.probability_radius"
   | "glyph.shell_radius"
-  | "zeff.slater";
+  | "zeff.slater"
+  | "lifetime.eyring_rate"
+  | "lifetime.half_life"
+  | "lifetime.uncertainty_factor"
+  | "lifetime.class";
 
 export interface FormulaVariable {
   readonly symbol: string;
@@ -398,6 +406,37 @@ function contextSummary(context: FormulaContext): Record<string, unknown> {
   }
 }
 
+const TS_LIFETIME = "packages/core/src/lifetime.ts";
+const PY_LIFETIME = "services/compute/src/quantumblocks_compute/lifetime.py";
+
+/** (ΔG‡ kJ/mol, T K, κ) cases for the Eyring vectors. */
+export const EYRING_CASES: readonly (readonly [number, number, number])[] = [
+  [20, 298.15, 1],
+  [24.2, 298.15, 1],
+  [50, 298.15, 1],
+  [80, 298.15, 1],
+  [100, 298.15, 1],
+  [150, 298.15, 1],
+  [80, 373.15, 1],
+  [80, 298.15, 0.5],
+];
+
+function eyringVectors(): FormulaTestVector[] {
+  return EYRING_CASES.map(([dG, T, kappa]) => vector({ dG, T, kappa }, eyringRate(dG, T, kappa), `${TS_LIFETIME}#eyringRate`));
+}
+
+function halfLifeVectors(): FormulaTestVector[] {
+  return EYRING_CASES.map(([dG, T, kappa]) => vector({ dG, T, kappa }, halfLife(eyringRate(dG, T, kappa)), `${TS_LIFETIME}#halfLife`));
+}
+
+function uncertaintyVectors(): FormulaTestVector[] {
+  return [
+    [10, 298.15],
+    [5, 298.15],
+    [10, 373.15],
+  ].map(([delta, T]) => vector({ delta: delta!, T: T! }, uncertaintyFactor(delta!, T!), `${TS_LIFETIME}#uncertaintyFactor`));
+}
+
 // ---------------------------------------------------------------- variables
 
 const V = (symbol: string, meaning: string, unit: string): FormulaVariable => ({ symbol, meaning, unit });
@@ -545,6 +584,51 @@ export function buildFormulas(context: FormulaContext): FormulasFile {
       variables: [V("Z", "atomic number", "1"), V("S", "screening constant", "1"), ORBITAL_VARS.zeff],
       parameters: zeffParameters(context),
       reference_implementation: { typescript: null, python: "tools/data-pipeline/src/quantumblocks_data/slater.py#zeff" },
+      test_vectors: [],
+    },
+    {
+      id: "lifetime.eyring_rate",
+      name: "Eyring rate constant k",
+      description:
+        "Unimolecular rate constant from a Gibbs free-energy barrier (transition-state theory), used for the lifetime class of the stability report (SPEC §4.6, ADR 0010). Transmission coefficient κ = 1 in QuantumBlocks results, no tunnelling correction. Constants are the exact 2019 SI values (k_B, h) and R = k_B·N_A. H. Eyring, J. Chem. Phys. 3, 107 (1935).",
+      latex: "k = \\kappa\\,\\frac{k_\\mathrm{B} T}{h}\\,\\exp\\!\\left(-\\frac{\\Delta G^{\\ddagger}}{R T}\\right)",
+      expr: EYRING_RATE_EXPR,
+      variables: [V("dG", "Gibbs free-energy barrier ΔG‡", "kJ/mol"), V("T", "temperature", "K"), V("kappa", "transmission coefficient κ", "1"), V("k", "rate constant", "s^-1")],
+      parameters: { k_B: 1.380649e-23, h: 6.62607015e-34, R: 8.31446261815324, kappa: 1, temperature_K: 298.15 },
+      reference_implementation: { typescript: `${TS_LIFETIME}#eyringRate`, python: `${PY_LIFETIME}#eyring_rate` },
+      test_vectors: eyringVectors(),
+    },
+    {
+      id: "lifetime.half_life",
+      name: "Half-life t½ of a first-order decay",
+      description: "t½ = ln 2 / k with k from lifetime.eyring_rate. The expression includes the Eyring rate, so it takes the same inputs.",
+      latex: "t_{1/2} = \\frac{\\ln 2}{k}",
+      expr: HALF_LIFE_EXPR,
+      variables: [V("dG", "Gibbs free-energy barrier ΔG‡", "kJ/mol"), V("T", "temperature", "K"), V("kappa", "transmission coefficient κ", "1"), V("t_half", "half-life", "s")],
+      parameters: { ln2: 0.6931471805599453 },
+      reference_implementation: { typescript: `${TS_LIFETIME}#halfLife`, python: `${PY_LIFETIME}#half_life` },
+      test_vectors: halfLifeVectors(),
+    },
+    {
+      id: "lifetime.uncertainty_factor",
+      name: "Lifetime uncertainty factor for a barrier error δ",
+      description: "A barrier error of ±δ changes k and t½ by this factor. For δ = 10 kJ/mol at 298.15 K it is about 56 (SPEC §4.6: \"about 50\"); the reported half-life range is [t½ / f, t½ · f].",
+      latex: "f = \\exp\\!\\left(\\frac{\\delta}{R T}\\right)",
+      expr: UNCERTAINTY_FACTOR_EXPR,
+      variables: [V("delta", "barrier uncertainty δ", "kJ/mol"), V("T", "temperature", "K"), V("f", "factor", "1")],
+      parameters: { delta_kj_per_mol: 10, temperature_K: 298.15 },
+      reference_implementation: { typescript: `${TS_LIFETIME}#uncertaintyFactor`, python: `${PY_LIFETIME}#uncertainty_factor` },
+      test_vectors: uncertaintyVectors(),
+    },
+    {
+      id: "lifetime.class",
+      name: "Lifetime class (order of magnitude)",
+      description: "The only form in which QuantumBlocks shows a computed lifetime. It is valid for the searched pathway only: a faster channel that was not searched makes the real lifetime shorter.",
+      latex: "d = \\lfloor \\log_{10} t_{1/2} \\rfloor",
+      definition: `decade d = floor(log10(t½ / s)), so 10^d ≤ t½ < 10^(d+1) s. band: the first of ${LIFETIME_BANDS.map((b) => `${b.band} (t½ < ${Number.isFinite(b.below) ? `${b.below} s` : "∞"})`).join(", ")}. One year is the Julian year, 31557600 s.`,
+      variables: [V("t_half", "half-life", "s"), V("d", "decade", "1")],
+      parameters: { bands: LIFETIME_BANDS.map((b) => ({ band: b.band, below_s: Number.isFinite(b.below) ? b.below : null })) },
+      reference_implementation: { typescript: `${TS_LIFETIME}#lifetimeClass`, python: `${PY_LIFETIME}#lifetime_class` },
       test_vectors: [],
     },
   ];

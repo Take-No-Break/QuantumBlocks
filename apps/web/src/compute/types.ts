@@ -18,6 +18,13 @@ export interface JobTasks {
   readonly ledger: boolean;
 }
 
+/** Barrier search (ADR 0010). "guess": the molecule is a transition-state guess; "mode": optimize,
+ * then follow vibrational mode `mode` (0 = lowest) uphill. */
+export interface JobSaddle {
+  readonly start: "guess" | "mode";
+  readonly mode: number;
+}
+
 export interface JobRequest {
   readonly kind: "molecule" | "atom";
   readonly molecule: {
@@ -30,6 +37,45 @@ export interface JobRequest {
   /** Ground-state multiplicity of each element, from data/elements (the ledger needs it). */
   readonly atom_multiplicities: Readonly<Record<string, number>>;
   readonly time_limit_s: number;
+  readonly saddle?: JobSaddle;
+}
+
+export interface LifetimeSummary {
+  readonly half_life_s: number | null;
+  readonly half_life_range_s: readonly [number, number] | null;
+  readonly class: { readonly decade: number | null; readonly band: string } | null;
+  readonly uncertainty_factor: number;
+  readonly warning: string;
+}
+
+export interface BarrierValues {
+  readonly electronic_kj_per_mol: number | null;
+  readonly electronic_zpe_kj_per_mol: number | null;
+  readonly gibbs_kj_per_mol: number | null;
+  readonly lifetime: LifetimeSummary | null;
+}
+
+export interface BarrierEndpoint {
+  readonly side: string;
+  readonly converged: boolean;
+  readonly dissociated: boolean;
+  readonly imaginary_count: number | null;
+  readonly bonds_only_here: readonly string[];
+  readonly same_as_start: boolean | null;
+  readonly barrier: BarrierValues | null;
+}
+
+/** `barrier` section of a barrier-search result (ADR 0010). */
+export interface BarrierResult {
+  readonly start: "guess" | "mode";
+  readonly followed_mode: { readonly index: number; readonly wavenumber_cm1: number } | null;
+  readonly search: { readonly converged: boolean; readonly steps: number; readonly stop_reason: string | null } | null;
+  readonly transition_state: { readonly imaginary_count: number; readonly imaginary_wavenumber_cm1: number | null } | null;
+  readonly endpoints: readonly BarrierEndpoint[];
+  readonly lifetime: LifetimeSummary | null;
+  readonly from_start?: BarrierValues;
+  readonly verified: boolean;
+  readonly issues: readonly string[];
 }
 
 export type ResultStatus =
@@ -114,6 +160,7 @@ export interface ComputeResult {
     readonly gap_eV?: number | null;
     readonly warnings: readonly string[];
   };
+  readonly barrier?: BarrierResult;
   readonly timing_s?: Readonly<Record<string, number>>;
 }
 

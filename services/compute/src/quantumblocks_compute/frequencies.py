@@ -107,6 +107,7 @@ def analyze(mol, hessian, e_tot: float, temperature: float = TEMPERATURE_K) -> d
     th = thermo.thermo(model, res["freq_au"], temperature, PRESSURE_PA)
     zpe = float(th["ZPE"][0])
     h_corr = float(th["H_tot"][0] - th["E0"][0])
+    g_corr = float(th["G_tot"][0] - th["E0"][0])
     wn = signed_wavenumbers(res["freq_wavenumber"])
     # Cartesian displacement of the most imaginary mode (scaled so the largest component is 1),
     # used by the runner for one restart along that mode. Removed before the result is returned.
@@ -124,9 +125,23 @@ def analyze(mol, hessian, e_tot: float, temperature: float = TEMPERATURE_K) -> d
         "zpe_hartree": zpe,
         "thermal_enthalpy_correction_hartree": h_corr,
         "thermal_enthalpy_beyond_zpe_hartree": h_corr - zpe,
+        # RRHO Gibbs free-energy correction G - E (298.15 K, 1 atm); imaginary modes are left out.
+        "gibbs_correction_hartree": g_corr,
         "temperature_K": float(temperature),
         "harmonic": True,
     }
+
+
+def normal_modes(mol, hessian) -> tuple[np.ndarray, np.ndarray]:
+    """Signed wavenumbers (cm^-1, imaginary negative) and Cartesian normal modes (k, natm, 3),
+    sorted from the lowest; translations and rotations are projected out."""
+    from pyscf.hessian import thermo
+
+    res = thermo.harmonic_analysis(mol, np.asarray(hessian), imaginary_freq=True)
+    wn = signed_wavenumbers(res["freq_wavenumber"])
+    modes = np.asarray(res["norm_mode"], dtype=float).reshape(len(wn), -1, 3)
+    order = np.argsort(wn)
+    return wn[order], modes[order]
 
 
 def compute_pyscf(mf) -> dict:

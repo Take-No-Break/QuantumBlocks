@@ -9,3 +9,4 @@ export * from "./builder-tools.js";
 export * from "./ledger.js";
 export * from "./mathjson.js";
 export * from "./export/index.js";
+export * from "./lifetime.js";

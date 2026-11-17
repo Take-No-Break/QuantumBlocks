@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { polygonVertices, probabilityCircleRadius, schematicShellRadii } from "../glyph.js";
 import { evaluateMathJson, freeSymbols, MATHJSON_OPERATORS, RESERVED_SYMBOLS } from "../mathjson.js";
+import { eyringRate, halfLife, uncertaintyFactor } from "../lifetime.js";
 import { laguerre, meanRadius, radial, realSphericalHarmonic } from "../orbital.js";
 import { buildFormulas, DENSITY_CASES, formulasJsonText, PSI_CASES, RADIAL_CASES, type Formula, type FormulaId, type TierACase } from "./formulas.js";
 import { bySymbol, EXPORT_SCHEMA_ID, exportAjv, readJson, repoRoot } from "./test-fixtures.js";
@@ -34,10 +35,13 @@ const IMPLEMENTATIONS: Partial<Record<FormulaId, (v: Record<string, number>) => 
   "glyph.corner_y": (v) => polygonVertices(v.N!, v.R!, { x: 0, y: v.cy! })[v.k!]!.y,
   "glyph.probability_radius": (v) => probabilityCircleRadius(v.N!, v.R!),
   "glyph.shell_radius": (v) => schematicShellRadii(v.n!, v.R!)[v.shell! - 1]!,
+  "lifetime.eyring_rate": (v) => eyringRate(v.dG!, v.T!, v.kappa!),
+  "lifetime.half_life": (v) => halfLife(eyringRate(v.dG!, v.T!, v.kappa!)),
+  "lifetime.uncertainty_factor": (v) => uncertaintyFactor(v.delta!, v.T!),
 };
 
 describe("formulas.json content", () => {
-  it("has exactly the formula ids of ADR 0008", () => {
+  it("has exactly the formula ids of ADR 0008 and ADR 0010", () => {
     expect(generic.formulas.map((f) => f.id).sort()).toEqual(
       [
         "glyph.corner_x",
@@ -51,6 +55,10 @@ describe("formulas.json content", () => {
         "orbital.psi",
         "orbital.radial",
         "zeff.slater",
+        "lifetime.eyring_rate",
+        "lifetime.half_life",
+        "lifetime.uncertainty_factor",
+        "lifetime.class",
       ].sort(),
     );
   });
@@ -81,8 +89,9 @@ describe("formulas.json content", () => {
     }
   });
 
-  it("only zeff.slater lacks an expr, and orbital.isosurface and zeff.slater carry a definition", () => {
-    expect(generic.formulas.filter((f) => !f.expr).map((f) => f.id)).toEqual(["zeff.slater"]);
+  it("only zeff.slater and lifetime.class lack an expr, and the definitions are present", () => {
+    expect(generic.formulas.filter((f) => !f.expr).map((f) => f.id)).toEqual(["zeff.slater", "lifetime.class"]);
+    expect(formula("lifetime.class").definition).toMatch(/floor\(log10/);
     expect(formula("orbital.isosurface").definition).toMatch(/90|fraction/);
     expect(formula("zeff.slater").definition).toMatch(/0\.35/);
   });
