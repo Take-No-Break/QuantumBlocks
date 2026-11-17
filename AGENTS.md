@@ -6,6 +6,8 @@ This file is read by Codex / GPT and by human contributors. Claude reads `CLAUDE
 
 QuantumBlocks — browser-based quantum-chemistry calculator. The source of truth for scope and requirements is [docs/SPEC.md](docs/SPEC.md). If code and spec disagree, raise it; do not silently change either.
 
+Setup and the pull-request workflow are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 To *use* QuantumBlocks as an AI agent (export bundles, MCP server, CLI), read [docs/AI_AGENTS.md](docs/AI_AGENTS.md).
 
 ## Rules

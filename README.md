@@ -15,6 +15,7 @@ Run it locally: `npm install`, then `npm run dev` and open http://localhost:5173
 |---|---|
 | [docs/SPEC.md](docs/SPEC.md) | Product specification, phases, acceptance criteria |
 | [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Every library, dataset and method used, with license and citation |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Setup from a fresh clone, tests and the pull-request workflow |
 | [AGENTS.md](AGENTS.md) | Conventions for AI agents (Codex / GPT) and contributors |
 | [docs/AI_AGENTS.md](docs/AI_AGENTS.md) | For AI agents using QuantumBlocks: export bundles, the MCP server and the CLI |
 | [CLAUDE.md](CLAUDE.md) | Conventions for Claude |
