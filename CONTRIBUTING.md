@@ -76,6 +76,7 @@ python -m venv .venv
 6. UI text goes through i18n keys, in both `apps/web/src/locales/ja.json` and `en.json`; a test checks that the keys match. Code, comments, docs and commit messages are in English.
 7. Run the checks of sections 2 and 3, then open a pull request against `main`. Its description says what changed, how it was checked, and what is not done. CI runs the same checks on Linux and Windows.
 8. A pull request is merged when CI passes and the review is done (an independent review at phase ends; see SPEC §13).
+   With the label `auto-merge`, a pull request that the owner opened from a branch of this repository is merged by the CI job "Auto-merge" as soon as every check passes (a merge commit; nothing is merged if new commits arrived during the run).
 
 ## 6. Owner data
 

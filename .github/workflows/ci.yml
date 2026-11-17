@@ -69,3 +69,34 @@ jobs:
       - run: python -m pytest -v
       - name: Python license audit
         run: python -m piplicenses --from=mixed --partial-match --fail-on="GNU General Public License;GNU Affero General Public License;AGPL"
+
+  # Auto-merge without GitHub's auto-merge feature, which a private repository on the Free plan
+  # does not have (owner's decision, 2026-11-17). A pull request is merged (merge commit) when
+  # every job above passed, it comes from a branch of this repository, it was opened by the
+  # repository owner, and it carries the label "auto-merge" at the time the job runs.
+  # --match-head-commit refuses the merge if new commits arrived after this CI run started.
+  automerge:
+    name: Auto-merge (label "auto-merge")
+    needs: [web, data, compute]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge when labelled
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          labels=$(gh pr view "$PR" --repo "$REPO" --json labels --jq '.labels[].name')
+          if ! printf '%s\n' "$labels" | grep -qx 'auto-merge'; then
+            echo "No auto-merge label; leaving PR #$PR open."
+            exit 0
+          fi
+          gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA"
