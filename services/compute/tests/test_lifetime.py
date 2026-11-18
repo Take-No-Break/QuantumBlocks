@@ -72,3 +72,12 @@ def test_subnormal_rate_gives_the_longest_class_not_an_error():
     s = lifetime_summary(1840.0)
     assert s["rate_per_s"] > 0
     assert s["half_life_s"] is None and s["class"] == {"decade": None, "band": "years-or-longer"}
+
+
+def test_finite_half_life_in_the_last_decade_does_not_overflow():
+    # GPT review round 2: t_half in decade 308 made the boundary check compute 10.0 ** 309.
+    s = lifetime_summary(1833.0)
+    assert s["class"]["decade"] == 308 and s["class"]["band"] == "years-or-longer"
+    assert lifetime_class(1.5e308) == {"decade": 308, "band": "years-or-longer"}
+    for barrier in range(1800, 1900, 3):  # every barrier near the double range gives a class
+        assert lifetime_summary(float(barrier))["class"]["band"] == "years-or-longer"
