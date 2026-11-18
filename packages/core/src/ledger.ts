@@ -25,6 +25,19 @@
 import type { AtomInfo, Molecule } from "./molecule.js";
 import { fragments, validBonds } from "./molecule.js";
 
+/**
+ * Successive ionization energies (eV) for the ledger: stage 1, 2, 3, … without gaps. The data has
+ * no record for some stages (for example Mt starts at stage 5, Rf–Hs stop after a gap), so only the
+ * contiguous run from stage 1 is returned; a later stage after a gap is never used as an earlier
+ * one. Fixed after the GPT review of Phase 3.
+ */
+export function successiveIonizationEnergies(records: readonly { readonly stage: number; readonly value: number }[]): number[] {
+  const byStage = new Map(records.map((r) => [r.stage, r.value]));
+  const out: number[] = [];
+  for (let stage = 1; byStage.has(stage); stage++) out.push(byStage.get(stage)!);
+  return out;
+}
+
 /** 1 eV in kJ/mol: e · N_A, exact in the 2019 SI. */
 export const EV_TO_KJ_PER_MOL = 96.485332123310018;
 
