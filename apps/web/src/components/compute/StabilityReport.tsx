@@ -5,7 +5,10 @@ import type { ComputeResult } from "../../compute/types.js";
 /** ⟨S²⟩ − S(S+1) above this is flagged as strong spin contamination (ADR 0007). */
 export const SPIN_CONTAMINATION = 0.1;
 
-function YesNo({ value, yes, no }: { value: boolean; yes: string; no: string }) {
+/** null means "not computed": shown neutrally, never as a negative result (GPT review, Phase 4). */
+function YesNo({ value, yes, no }: { value: boolean | null; yes: string; no: string }) {
+  const { t } = useTranslation();
+  if (value === null) return <span className="muted">— {t("compute.stability.notComputed")}</span>;
   return <span className={value ? "check-ok" : "check-bad"}>{value ? `✓ ${yes}` : `✗ ${no}`}</span>;
 }
 

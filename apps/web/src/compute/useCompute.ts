@@ -66,6 +66,8 @@ export interface ComputeRun<Context = unknown> {
   /** Final job state from the service ("done", "failed", "cancelled", …). */
   readonly finalState: string | undefined;
   readonly result: ComputeResult | undefined;
+  /** The service holds a wavefunction for this job (orbital surfaces can be requested). */
+  readonly hasWavefunction: boolean | undefined;
   readonly error: string | undefined;
   readonly startedAt: number | undefined;
   readonly finishedAt: number | undefined;
@@ -81,6 +83,7 @@ const idle: ComputeRun<never> = {
   events: [],
   finalState: undefined,
   result: undefined,
+  hasWavefunction: undefined,
   error: undefined,
   startedAt: undefined,
   finishedAt: undefined,
@@ -121,6 +124,7 @@ export function useCompute<Context = unknown>() {
           phase: "finished",
           finalState: status.state,
           result: status.result ?? undefined,
+          hasWavefunction: status.has_wavefunction,
           error: status.error ?? undefined,
           finishedAt: Date.now(),
           cancelling: false,

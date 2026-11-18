@@ -481,8 +481,8 @@ export interface ComputeResultInput {
   readonly frequencies?: { readonly imaginary_count: number; readonly wavenumbers_cm1?: readonly number[] } | null;
   readonly ledger?: { readonly entries: readonly { readonly kind: string; readonly value_kJ: number; readonly detail?: string }[]; readonly total_kJ: number; readonly closure_error_kJ?: number } | null;
   readonly stability?: {
-    readonly bound?: boolean;
-    readonly survives_optimization?: boolean;
+    readonly bound?: boolean | null;
+    readonly survives_optimization?: boolean | null;
     readonly minimum?: string;
     readonly imaginary_count?: number;
     readonly gap_eV?: number | null;

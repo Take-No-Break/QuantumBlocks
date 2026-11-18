@@ -32,7 +32,8 @@ export function MoDiagram({
 }: {
   diagram: Diagram;
   selected: SelectedOrbital | undefined;
-  onSelect: (orbital: SelectedOrbital | undefined) => void;
+  /** Absent when the service has no wavefunction for this result: levels are then not selectable. */
+  onSelect?: ((orbital: SelectedOrbital | undefined) => void) | undefined;
   showAll: boolean;
   onShowAll: (showAll: boolean) => void;
 }) {
@@ -80,22 +81,27 @@ export function MoDiagram({
                 character: level.label && !(level.homo && level.label === "HOMO") && !(level.lumo && level.label === "LUMO") ? ` (${level.label})` : "",
                 frontier: level.homo ? " HOMO" : level.lumo ? " LUMO" : "",
               });
-              const activate = () => onSelect(isSelected ? undefined : { spin: level.spin, index: level.index });
+              const activate = () => onSelect?.(isSelected ? undefined : { spin: level.spin, index: level.index });
+              const interactive = onSelect !== undefined;
               return (
                 <g
                   key={`${level.spin}${level.index}`}
-                  role="button"
-                  tabIndex={0}
+                  {...(interactive
+                    ? {
+                        role: "button",
+                        tabIndex: 0,
+                        "aria-pressed": isSelected,
+                        onClick: activate,
+                        onKeyDown: (e: React.KeyboardEvent) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            activate();
+                          }
+                        },
+                      }
+                    : { role: "img" })}
                   aria-label={label}
-                  aria-pressed={isSelected}
-                  className={`mo-level${occupied ? " occupied" : " virtual"}${isSelected ? " selected" : ""}`}
-                  onClick={activate}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      activate();
-                    }
-                  }}
+                  className={`mo-level${occupied ? " occupied" : " virtual"}${isSelected ? " selected" : ""}${interactive ? "" : " static"}`}
                 >
                   <title>{label}</title>
                   <rect x={x - 2} y={y - 6} width={LEVEL_W + 4} height={12} className="mo-hit" />

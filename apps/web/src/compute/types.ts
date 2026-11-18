@@ -131,7 +131,7 @@ export interface ComputeResult {
     readonly cycles: number;
     readonly s2: number;
     readonly s2_ideal: number;
-    readonly stable: boolean;
+    readonly stable: boolean | null;
     readonly restricted: boolean;
   };
   readonly orbitals?: {
@@ -153,8 +153,9 @@ export interface ComputeResult {
     readonly atoms: readonly { readonly symbol: string; readonly multiplicity: number; readonly energy_hartree: number }[];
   };
   readonly stability?: {
-    readonly bound: boolean;
-    readonly survives_optimization: boolean;
+    /** null: not computed (for example a single point without a ledger). */
+    readonly bound: boolean | null;
+    readonly survives_optimization: boolean | null;
     readonly minimum: "minimum" | "saddle" | "not-computed";
     readonly imaginary_count: number;
     readonly gap_eV?: number | null;
@@ -188,6 +189,8 @@ export interface JobStatus {
   readonly progress: readonly ProgressEvent[];
   readonly result?: ComputeResult | null;
   readonly error?: string | null;
+  /** The service keeps a wavefunction for orbital grids (false for xTB and unconverged SCF). */
+  readonly has_wavefunction?: boolean;
 }
 
 export interface MethodInfo {

@@ -463,7 +463,8 @@
       "clear": "Remove the isosurface",
       "loadingSurface": "Fetching the orbital values from the compute service…",
       "surfaceError": "Could not build the isosurface: {{error}}",
-      "surfaceNote": "Isosurface: the |ψ| value whose inside holds 90 % of Σ|ψ|² on the grid (chosen as for Tier A). Orange is ψ > 0; blue with mesh lines is ψ < 0."
+      "surfaceNote": "Isosurface: the |ψ| value whose inside holds 90 % of Σ|ψ|² on the grid (chosen as for Tier A). Orange is ψ > 0; blue with mesh lines is ψ < 0.",
+      "noSurface": "This result has no wavefunction (GFN2-xTB, or an SCF that did not converge), so orbital surfaces cannot be shown; only the energy levels are drawn."
     },
     "ledger": {
       "title": "Computed energy ledger",

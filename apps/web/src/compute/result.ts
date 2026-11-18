@@ -62,7 +62,7 @@ function scf(value: unknown): ComputeResult["scf"] {
     cycles: isNumber(s.cycles) ? s.cycles : 0,
     s2: isNumber(s.s2) ? s.s2 : 0,
     s2_ideal: isNumber(s.s2_ideal) ? s.s2_ideal : 0,
-    stable: s.stable === true,
+    stable: typeof s.stable === "boolean" ? s.stable : null,
     restricted: s.restricted !== false,
   };
 }
@@ -121,8 +121,8 @@ function stability(value: unknown): ComputeResult["stability"] {
   if (!s) return undefined;
   const minimum = s.minimum === "minimum" || s.minimum === "saddle" ? s.minimum : "not-computed";
   return {
-    bound: s.bound === true,
-    survives_optimization: s.survives_optimization === true,
+    bound: typeof s.bound === "boolean" ? s.bound : null,
+    survives_optimization: typeof s.survives_optimization === "boolean" ? s.survives_optimization : null,
     minimum,
     imaginary_count: isNumber(s.imaginary_count) ? s.imaginary_count : 0,
     gap_eV: isNumber(s.gap_eV) ? s.gap_eV : null,
