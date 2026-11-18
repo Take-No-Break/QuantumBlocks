@@ -3,7 +3,8 @@
     "title": "QuantumBlocks",
     "subtitle": "量子の組み合わせ電卓",
     "loading": "元素データを読み込んでいます…",
-    "loadError": "元素データを読み込めませんでした：{{error}}"
+    "loadError": "元素データを読み込めませんでした：{{error}}",
+    "retry": "もう一度読み込む"
   },
   "mode": {
     "label": "モード",

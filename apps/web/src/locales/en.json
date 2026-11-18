@@ -3,7 +3,8 @@
     "title": "QuantumBlocks",
     "subtitle": "quantum combination calculator",
     "loading": "Loading element data…",
-    "loadError": "Could not load element data: {{error}}"
+    "loadError": "Could not load element data: {{error}}",
+    "retry": "Try again"
   },
   "mode": {
     "label": "Mode",

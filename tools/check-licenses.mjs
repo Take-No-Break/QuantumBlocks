@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import checker from "license-checker";
+import { licenseAllowed as spdxAllowed } from "./spdx-allowed.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -31,14 +32,7 @@ const ALLOWED = new Set([
 ]);
 
 function licenseAllowed(expression) {
-  const tokens = String(expression)
-    .replace(/[()*]/g, " ")
-    .split(/\s+/)
-    .filter((t) => t && t !== "AND" && t !== "OR");
-  if (tokens.length === 0) return false;
-  return / OR /.test(String(expression))
-    ? tokens.some((t) => ALLOWED.has(t))
-    : tokens.every((t) => ALLOWED.has(t));
+  return spdxAllowed(expression, ALLOWED);
 }
 
 function npmManifests() {

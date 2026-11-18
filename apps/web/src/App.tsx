@@ -41,7 +41,11 @@ function defaultLabels(element: ElementRecord): Set<string> {
 export function App() {
   const { t } = useTranslation();
   const [z, setZ] = useState(DEFAULT_Z);
-  const [element, setElement] = useState<ElementRecord | undefined>();
+  // The last record that loaded. It is shown only while it is the selected element: after a failed
+  // load the previous element must not stay on screen under the new selection (GPT review, P0-2).
+  const [loaded, setLoaded] = useState<ElementRecord | undefined>();
+  const [attempt, setAttempt] = useState(0);
+  const element = loaded?.Z === z ? loaded : undefined;
   const [error, setError] = useState<string | undefined>();
   const [visible, setVisible] = useState<ReadonlySet<string>>(new Set());
   const [settings, setSettings] = useState<ViewSettings>({ view: "split", glyphMode: "valence", sizeMode: "schematic", fraction: 0.9 });
@@ -59,7 +63,7 @@ export function App() {
     loadElement(z).then(
       (record) => {
         if (!current) return;
-        setElement(record);
+        setLoaded(record);
         setVisible(defaultLabels(record));
       },
       (reason: unknown) => current && setError(String(reason)),
@@ -67,7 +71,7 @@ export function App() {
     return () => {
       current = false;
     };
-  }, [z]);
+  }, [z, attempt]);
 
   const shownOrbitals = useMemo(() => element?.orbitals.filter((o) => visible.has(o.label)) ?? [], [element, visible]);
   const tierBSelected = mode === "element" && tier === "B" && service.online === true;
@@ -159,7 +163,16 @@ export function App() {
         </>
       ) : (
         <main className="viewport loading" aria-live="polite">
-          {error ? t("app.loadError", { error }) : t("app.loading")}
+          {error ? (
+            <>
+              <p role="alert">{t("app.loadError", { error })}</p>
+              <button type="button" onClick={() => setAttempt((n) => n + 1)}>
+                {t("app.retry")}
+              </button>
+            </>
+          ) : (
+            t("app.loading")
+          )}
         </main>
       )}
 
