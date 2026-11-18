@@ -1,5 +1,5 @@
 // Unit tests of the shared tool implementations (in process; the compute service is faked).
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -517,6 +517,23 @@ describe("export with a hung compute service (real HTTP)", () => {
       await expect(writeBundle(bundle, out, "directory", late)).rejects.toMatchObject({ code: "cancelled" });
       expect(existsSync(join(out, "cancel-me")), String(checksBeforeAbort)).toBe(false);
     }
+  });
+
+  it("a cancel during a name-collision retry writes no ZIP under the next name (GPT review of Phase 5, round 2)", async () => {
+    const bundle = { id: "taken", files: [{ name: "README.md", content: "a", mediaType: "text/markdown" }] } as unknown as Parameters<typeof writeBundle>[0];
+    const out = join(scratch, "zip-collision");
+    await writeBundle(bundle, out, "zip"); // taken.zip now exists
+    // Checks: before mkdir, after mkdir, before the ZIP write, before attempt 1 (taken.zip, EEXIST);
+    // the cancel lands before attempt 2.
+    let reads = 0;
+    const late = { get aborted() { return ++reads > 4; } } as unknown as AbortSignal;
+    await expect(writeBundle(bundle, out, "zip", late)).rejects.toMatchObject({ code: "cancelled" });
+    expect(existsSync(join(out, "taken-2.zip"))).toBe(false);
+    mkdirSync(join(out, "taken"), { recursive: true }); // directory name taken as well
+    let dirReads = 0;
+    const lateDir = { get aborted() { return ++dirReads > 3; } } as unknown as AbortSignal;
+    await expect(writeBundle(bundle, out, "directory", lateDir)).rejects.toMatchObject({ code: "cancelled" });
+    expect(existsSync(join(out, "taken-2"))).toBe(false);
   });
 });
 

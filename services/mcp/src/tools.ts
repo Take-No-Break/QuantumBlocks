@@ -723,8 +723,9 @@ function errorCode(error: unknown): string | undefined {
 }
 
 /** Creates `<base>`, `<base>-2`, … (a new directory, never an existing one). */
-async function newDirectory(parent: string, base: string): Promise<string> {
+async function newDirectory(parent: string, base: string, signal?: AbortSignal): Promise<string> {
   for (let k = 1; k < 10000; k++) {
+    throwIfCancelled(signal); // also between name-collision retries (GPT review of Phase 5, round 2)
     const name = k === 1 ? base : `${base}-${k}`;
     const path = join(parent, name);
     try {
@@ -738,8 +739,9 @@ async function newDirectory(parent: string, base: string): Promise<string> {
 }
 
 /** Writes `<stem><ext>`, `<stem>-2<ext>`, … with exclusive create (never overwrites). */
-async function newFile(parent: string, stem: string, ext: string, content: Uint8Array | string): Promise<string> {
+async function newFile(parent: string, stem: string, ext: string, content: Uint8Array | string, signal?: AbortSignal): Promise<string> {
   for (let k = 1; k < 10000; k++) {
+    throwIfCancelled(signal); // a cancel during an EEXIST retry must not write the next name
     const path = join(parent, `${k === 1 ? stem : `${stem}-${k}`}${ext}`);
     try {
       await writeFile(path, content, { flag: "wx" });
@@ -781,10 +783,10 @@ export async function writeBundle(
   if (packaging === "zip") {
     const zip = writeZip(bundle.files.map((f) => ({ name: `${bundle.id}/${f.name}`, content: f.content })));
     throwIfCancelled(signal);
-    const path = await newFile(outputDir, bundle.id, ".zip", zip);
+    const path = await newFile(outputDir, bundle.id, ".zip", zip, signal);
     return { path, files: [{ name: relative(outputDir, path), path, bytes: zip.byteLength, media_type: "application/zip" }] };
   }
-  const dir = await newDirectory(outputDir, bundle.id);
+  const dir = await newDirectory(outputDir, bundle.id, signal);
   const files: WrittenFile[] = [];
   const rollBack = async () => {
     for (const w of files) await unlink(w.path).catch(() => undefined);
