@@ -34,4 +34,4 @@ Phase 6 is split into four sub-phases. Each has its own branch, pull request and
 
 - Each sub-phase can be reviewed and merged on its own; Phase 6 is complete when all four have passed their gates.
 - 6d cannot finish without the owner; the other three do not wait for it.
-- The GPT review remains pending for every sub-phase until GPT is available (SPEC §13).
+- The GPT review of Phase 6 was approved in round 3 on 2026-11-18 (`docs/reviews/gpt-reviews-2026-11-18.md`).
