@@ -142,4 +142,20 @@ describe("MathJSON subset evaluator", () => {
     expect([...freeSymbols(expr)].sort()).toEqual(["k", "x"]);
     expect([...freeSymbols(["Which", ["Equal", "m", 0], "a", "True", "b"])].sort()).toEqual(["a", "b", "m"]);
   });
+
+  it("never loops on huge bounds or arguments (GPT review of Phase 5)", () => {
+    expect(() => ev(["Sum", 1, ["Limits", "q", 9007199254740992, 9007199254740992]])).toThrow(/safe integers/);
+    expect(() => ev(["Product", 1, ["Limits", "q", 9007199254740992, 9007199254740992]])).toThrow(/safe integers/);
+    expect(() => ev(["Sum", 1, ["Limits", "q", 0, 1_000_000]])).toThrow(/more than 1000000 terms/);
+    expect(ev(["Sum", 1, ["Limits", "q", 1, 1_000_000]])).toBe(1_000_000);
+    expect(() => ev(["Factorial", 1e15])).toThrow(/not finite/);
+    expect(() => ev(["Binomial", 1e15, 5e14])).toThrow(/not finite/);
+  });
+
+  it("computes binomials whose value fits a double without overflowing on the way", () => {
+    const value = ev(["Binomial", 1024, 512]);
+    expect(value / 4.481254552098971e306).toBeCloseTo(1, 12);
+    expect(ev(["Binomial", 52, 5])).toBe(2598960);
+    expect(() => ev(["Binomial", 1100, 550])).toThrow(/not finite/); // ~1e330: too large, reported
+  });
 });

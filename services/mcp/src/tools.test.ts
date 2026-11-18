@@ -285,6 +285,22 @@ describe("compute (fake service)", () => {
     expect((await callError(ctx, "compute", { molecule_id: nh3.molecule_id, job_id: "job-1" })).code).toBe("job-mismatch");
   });
 
+  it("refuses a job with the same atoms but another charge or multiplicity (GPT review of Phase 5)", async () => {
+    const charged: Fetch = async (input) =>
+      String(input).endsWith("/jobs/job-1")
+        ? json({ id: "job-1", state: "done", progress: [], result: { ...fakeH2OResult(), input: { molecule: { charge: 1, multiplicity: 2 } } } })
+        : json({ detail: "not found" }, 404);
+    const ctx = context(charged);
+    const error = await callError(ctx, "compute", { molecule: { template: "H2O" }, job_id: "job-1" });
+    expect(error.code).toBe("job-mismatch");
+    expect(error.message).toMatch(/charge 1 and multiplicity 2/);
+    const same: Fetch = async (input) =>
+      String(input).endsWith("/jobs/job-1")
+        ? json({ id: "job-1", state: "done", progress: [], result: { ...fakeH2OResult(), input: { molecule: { charge: 0, multiplicity: 1 } } } })
+        : json({ detail: "not found" }, 404);
+    expect(await call(context(same), "compute", { molecule: { template: "H2O" }, job_id: "job-1" })).toMatchObject({ finished: true, state: "done" });
+  });
+
   it("maps HTTP 404 to job-not-found", async () => {
     const ctx = context(fakeService(0).fetcher);
     expect((await callError(ctx, "compute", { molecule: { template: "H2O" }, job_id: "unknown" })).code).toBe("job-not-found");
@@ -476,6 +492,31 @@ describe("export with a hung compute service (real HTTP)", () => {
     const error = await callError(context(), "export", { target: "O", formats: ["json"], output_dir: out }, { signal: controller.signal });
     expect(error.code).toBe("cancelled");
     expect(existsSync(out)).toBe(false);
+  });
+
+  it("a cancelled export writes nothing, also when the cancel arrives during writing (GPT review of Phase 5)", async () => {
+    const bundle = {
+      id: "cancel-me",
+      files: [
+        { name: "README.md", content: "a", mediaType: "text/markdown" },
+        { name: "data.json", content: "{}", mediaType: "application/json" },
+        { name: "more.txt", content: "b", mediaType: "text/plain" },
+      ],
+    } as unknown as Parameters<typeof writeBundle>[0];
+    const before = join(scratch, "cancel-before");
+    const aborted = AbortSignal.abort();
+    await expect(writeBundle(bundle, before, "directory", aborted)).rejects.toMatchObject({ code: "cancelled" });
+    expect(existsSync(join(before, "cancel-me"))).toBe(false);
+    await expect(writeBundle(bundle, before, "zip", aborted)).rejects.toMatchObject({ code: "cancelled" });
+    expect(existsSync(join(before, "cancel-me.zip"))).toBe(false);
+    // A signal that turns aborted after a few checks: the cancel lands while files are written.
+    for (const checksBeforeAbort of [2, 3, 4]) {
+      let reads = 0;
+      const late = { get aborted() { return ++reads > checksBeforeAbort; } } as unknown as AbortSignal;
+      const out = join(scratch, `cancel-late-${checksBeforeAbort}`);
+      await expect(writeBundle(bundle, out, "directory", late)).rejects.toMatchObject({ code: "cancelled" });
+      expect(existsSync(join(out, "cancel-me")), String(checksBeforeAbort)).toBe(false);
+    }
   });
 });
 

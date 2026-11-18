@@ -128,7 +128,7 @@ Stored with expected answers in `tests/ai-acceptance/questions.json`.
 - It refuses to overwrite: a numbered suffix is added instead.
 - It never deletes anything.
 - Fetching the Molden and cube files from the compute service has an overall time budget of 45 s. If it runs out, or the service cannot be reached, the bundle is written without those files and the result says so in `warnings`.
-- A cancelled export writes nothing.
+- A cancelled export writes nothing. Cancellation is checked after every asynchronous step up to the commit point (the single ZIP write, or the last file of a directory bundle). If it arrives while a directory bundle is being written, the files and the directory created by that call are removed again; files that existed before are never touched.
 
 **Errors.** Every failure is a tool result with `isError` and `{error: {code, message}}`; the server never crashes. Codes include:
 - `invalid-input`: the arguments do not match the schema. The server validates them itself, so this shape also holds for schema errors.

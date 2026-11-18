@@ -368,3 +368,24 @@ def test_javascript_object_member_names_are_ordinary_symbols(name: str) -> None:
     assert evaluate(["Sqrt", name], {name: 36}) == 6.0
     assert evaluate(["Sum", name, ["Limits", name, 1, 3]]) == 6.0
     assert free_symbols(["Add", name, "x"]) == {name, "x"}
+
+
+def test_huge_bounds_and_arguments_never_loop():
+    # GPT review of Phase 5: the same limits as mathjson.ts.
+    big = 9007199254740992
+    for op in ("Sum", "Product"):
+        with pytest.raises(MathJSONError, match="safe integers"):
+            evaluate([op, 1, ["Limits", "q", big, big]])
+    with pytest.raises(MathJSONError, match="more than 1000000 terms"):
+        evaluate(["Sum", 1, ["Limits", "q", 0, 1_000_000]])
+    with pytest.raises(MathJSONError):
+        evaluate(["Factorial", 1e15])
+    with pytest.raises(MathJSONError):
+        evaluate(["Binomial", 1e15, 5e14])
+
+
+def test_binomial_matches_the_typescript_algorithm():
+    assert evaluate(["Binomial", 1024, 512]) == pytest.approx(4.481254552098971e306, rel=1e-12)
+    assert evaluate(["Binomial", 52, 5]) == 2598960
+    with pytest.raises(MathJSONError):
+        evaluate(["Binomial", 1100, 550])  # ~1e330: too large, reported as in mathjson.ts
