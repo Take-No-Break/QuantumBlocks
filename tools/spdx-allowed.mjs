@@ -62,7 +62,10 @@ export function licenseAllowed(expression, allowed) {
     // An exception ("WITH LLVM-exception") only adds permissions; the base license decides.
     if (peek() === "WITH") {
       next();
-      if (next() === undefined) throw new Error("malformed SPDX expression");
+      const exception = next();
+      if (exception === undefined || ["(", ")", "AND", "OR", "WITH"].includes(exception)) {
+        throw new Error("malformed SPDX expression");
+      }
     }
     return allowed.has(token);
   }

@@ -30,6 +30,6 @@ describe("SPDX license gate", () => {
   });
 
   it("rejects empty and malformed expressions", () => {
-    for (const bad of ["", "(", "MIT AND", "OR MIT", "(MIT", "MIT)", "MIT WITH", "UNKNOWN"]) expect(ok(bad), bad).toBe(false);
+    for (const bad of ["", "(", "MIT AND", "OR MIT", "(MIT", "MIT)", "MIT WITH", "MIT WITH AND", "MIT WITH (", "UNKNOWN"]) expect(ok(bad), bad).toBe(false);
   });
 });
