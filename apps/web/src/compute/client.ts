@@ -22,7 +22,13 @@ export function computeEnabled(env: Readonly<Record<string, unknown>> = import.m
 /** Optional http(s) link shown in a shared copy for people who want to run calculations themselves. */
 export function projectUrl(env: Readonly<Record<string, unknown>> = import.meta.env): string | undefined {
   const value = typeof env.VITE_PROJECT_URL === "string" ? env.VITE_PROJECT_URL.trim() : "";
-  return /^https?:\/\/\S+$/i.test(value) ? value : undefined;
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname !== "" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export const COMPUTE_ENABLED = computeEnabled();
@@ -144,9 +150,12 @@ export class ComputeClient {
   constructor(
     readonly baseUrl: string = computeBaseUrl(),
     private readonly fetcher: Fetch = (...args) => fetch(...args),
+    /** False in a shared copy: every request fails without touching the network. */
+    readonly enabled: boolean = COMPUTE_ENABLED,
   ) {}
 
   private async request(path: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<unknown> {
+    if (!this.enabled) throw new ComputeError("Calculations are not available in a shared copy");
     const { timeoutMs = 15000, ...rest } = init;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);

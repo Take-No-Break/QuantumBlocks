@@ -96,6 +96,23 @@ describe("response parsing", () => {
     expect(projectUrl({ VITE_PROJECT_URL: " https://github.com/example/repo " })).toBe("https://github.com/example/repo");
     expect(projectUrl({ VITE_PROJECT_URL: "javascript:alert(1)" })).toBeUndefined();
     expect(projectUrl({ VITE_PROJECT_URL: "https://a b" })).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: "https://#" })).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: "ftp://example.com" })).toBeUndefined();
+  });
+
+  it("never touches the network when disabled (shared copy)", async () => {
+    let calls = 0;
+    const client = new ComputeClient("http://127.0.0.1:8765", (() => {
+      calls++;
+      return Promise.reject(new Error("must not be called"));
+    }) as typeof fetch, false);
+    await expect(client.health()).rejects.toThrow(/shared copy/);
+    await expect(client.methods()).rejects.toThrow(/shared copy/);
+    await expect(client.submit({} as never)).rejects.toThrow(/shared copy/);
+    await expect(client.status("1")).rejects.toThrow(/shared copy/);
+    await expect(client.cancel("1")).rejects.toThrow(/shared copy/);
+    await expect(client.orbitalGrid("1", { index: 0, spin: 0, size: 8 } as never)).rejects.toThrow(/shared copy/);
+    expect(calls).toBe(0);
   });
 });
 

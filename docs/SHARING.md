@@ -26,10 +26,15 @@ it unset while the repository is private, because other people cannot open it.
 
 ## How it works
 
-1. `npm run build` for the web app with `VITE_COMPUTE_URL=off`, into `apps/web/dist-share/`.
-2. `vite preview` serves that folder on `127.0.0.1:4173` only. Nothing listens on your network, and no firewall change
-   is needed.
-3. `cloudflared tunnel --url http://127.0.0.1:4173` opens an outbound connection to Cloudflare and prints a random
+`share-quantumblocks.cmd` runs [tools/share.ps1](../tools/share.ps1):
+
+1. If anything already listens on port 4173, it stops. The tunnel must never reach another program.
+2. `npm run build` for the web app with `VITE_COMPUTE_URL=off`, into `apps/web/dist-share/`.
+   The build also gets a fresh random `share-token.txt`.
+3. `vite preview` serves that folder on `127.0.0.1:4173` only. Nothing listens on your network, and no firewall change
+   is needed. The script waits until the preview answers with this run's token. Only then has it proved that its own
+   server is the one answering.
+4. `cloudflared tunnel --url http://127.0.0.1:4173` opens an outbound connection to Cloudflare and prints a random
    `https://….trycloudflare.com` address. The preview server accepts only that host name (`preview.allowedHosts` in
    `apps/web/vite.config.ts`).
 
