@@ -1,0 +1,153 @@
+References of the dyall-v2z basis set (Tier C, ADR 0011), per element group.
+Generated on 2026-11-18 with basis_set_exchange 0.12 (BSD-3-Clause): basis_set_exchange.get_references('dyall-v2z', fmt='txt').
+PySCF 2.15 bundles the basis data itself; this file lists whom to cite. "dyallXXXXa" (Sc-Zn, Fr, Ra) is listed by the BSE as unpublished.
+
+
+ If you downloaded data from the basis set
+ exchange or used the basis set exchange python library, please cite:
+
+pritchard2019a
+    Pritchard, Benjamin P., Altarawy, Doaa, Didier, Brett, Gibsom, Tara
+            D., Windus, Theresa L.
+    A New Basis Set Exchange: An Open, Up-to-date Resource for the
+            Molecular Sciences Community
+    J. Chem. Inf. Model. 59, 4814-4820 (2019)
+    10.1021/acs.jcim.9b00725
+
+feller1996a
+    Feller, David
+    The role of databases in support of computational chemistry
+            calculations
+    J. Comput. Chem. 17, 1571-1586 (1996)
+    10.1002/(SICI)1096-987X(199610)17:13<1571::AID-JCC9>3.0.CO;2-P
+
+schuchardt2007a
+    Schuchardt, Karen L., Didier, Brett T., Elsethagen, Todd, Sun, Lisong,
+            Gurumoorthi, Vidhya, Chase, Jared, Li, Jun, Windus, Theresa L.
+    Basis Set Exchange: A Community Database for Computational Sciences
+    J. Chem. Inf. Model. 47, 1045-1052 (2007)
+    10.1021/ci600510j
+
+
+ References for the basis set
+
+ H-Ar,Nh-Og
+     Dyall's valence 2-zeta primitive basis set
+         dyall2012a dyall2023b
+
+ K,Ca,Rb,Sr,Cs,Ba
+     Dyall's valence 2-zeta primitive basis set
+         dyall2009a dyall2023b
+
+ Sc-Zn,Fr,Ra
+     Dyall's valence 2-zeta primitive basis set
+         dyallXXXXa dyall2023b
+
+ Ga-Kr,In-Xe,Tl-Rn
+     Dyall's valence 2-zeta primitive basis set
+         dyall1998a dyall2006a dyall2023b
+
+ Y-Cd
+     Dyall's valence 2-zeta primitive basis set
+         dyall2007a dyall2023b
+
+ La-Yb
+     Dyall's valence 2-zeta primitive basis set
+         gomes2010a dyall2023b
+
+ Lu-Hg
+     Dyall's valence 2-zeta primitive basis set
+         dyall2004a dyall2010a dyall2023b
+
+ Ac-No
+     Dyall's valence 2-zeta primitive basis set
+         dyall2007b dyall2023b
+
+ Lr-Cn
+     Dyall's valence 2-zeta primitive basis set
+         dyall2011a dyall2023b
+
+
+
+dyall1998a
+    Dyall, Kenneth G.
+    Relativistic and nonrelativistic finite nucleus optimized double zeta
+            basis sets for the 4p, 5p and 6p elements
+    Theor. Chem. Acc. 99, 366--371 (1998)
+    10.1007/s002140050349
+
+dyall2004a
+    Dyall, Kenneth G.
+    Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets
+            for the 5d elements Hf–Hg
+    Theor. Chem. Acc. 112, 403--409 (2004)
+    10.1007/s00214-004-0607-y
+
+dyall2006a
+    Dyall, Kenneth G.
+    Relativistic Quadruple-Zeta and Revised Triple-Zeta and Double-Zeta
+            Basis Sets for the 4p, 5p, and 6p Elements
+    Theor. Chem. Acc. 115, 441--447 (2006)
+    10.1007/s00214-006-0126-0
+
+dyall2007a
+    Dyall, Kenneth G.
+    Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets
+            for the 4d elements Y–Cd
+    Theor. Chem. Acc. 117, 483--489 (2007)
+    10.1007/s00214-006-0174-5
+
+dyall2007b
+    Dyall, Kenneth G.
+    Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets
+            for the actinides Ac–Lr
+    Theor. Chem. Acc. 117, 491--500 (2007)
+    10.1007/s00214-006-0175-4
+
+dyall2009a
+    Dyall, Kenneth G.
+    Relativistic Double-Zeta, Triple-Zeta, and Quadruple-Zeta Basis Sets
+            for the 4s, 5s, 6s, and 7s Elements
+    J. Phys. Chem. A 113, 12638--12644 (2009)
+    10.1021/jp905057q
+
+dyall2010a
+    Dyall, Kenneth G.
+    Revised relativistic basis sets for the 5d elements Hf–Hg
+    Theor. Chem. Acc. 125, 97--100 (2010)
+    10.1007/s00214-009-0717-7
+
+dyall2011a
+    Dyall, Kenneth G.
+    Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets
+            for the 6d elements Rf–Cn
+    Theor. Chem. Acc. 129, 603--613 (2011)
+    10.1007/s00214-011-0906-z
+
+dyall2012a
+    Dyall, Kenneth G.
+    Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets
+            for the 7p elements, with atomic and molecular applications
+    Theor. Chem. Acc. 131, 1172 (2012)
+    10.1007/s00214-012-1172-4
+
+dyall2023b
+    Dyall, Kenneth G.
+    Dyall dz, tz, and qz basis sets for relativistic electronic structure
+            calculations
+    Zenodo (2023)
+    10.5281/zenodo.7574629
+
+dyallXXXXa
+    Dyall, K. G.
+    unpublished
+    As referenced in the original BSE
+
+gomes2010a
+    Gomes, André S. P., Dyall, Kenneth G., Visscher, Lucas
+    Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets
+            for the lanthanides La–Lu
+    Theor. Chem. Acc. 127, 369--381 (2010)
+    10.1007/s00214-009-0725-7
+
+

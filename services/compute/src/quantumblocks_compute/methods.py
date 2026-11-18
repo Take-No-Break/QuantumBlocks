@@ -4,8 +4,8 @@ Each method carries an English label, its accuracy tier (docs/SPEC.md §5), cita
 validation summary. The numbers in a validation summary are exactly the tolerances that
 tests/test_reference.py enforces against NIST CCCBDB; no uncertainty is quoted from memory.
 
-Citations were written from prior knowledge and have not yet been checked against the
-publications; every citation says so in its ``verification`` field.
+Every citation was checked against its Crossref record (authors, journal, volume, first page,
+year and DOI) on 2026-11-18; the ``verification`` field says so and ``doi`` gives the DOI.
 """
 
 from __future__ import annotations
@@ -23,60 +23,70 @@ PREDICTED_FROM_Z = 104
 #: def2 basis sets use the def2 effective core potentials from this atomic number on.
 ECP_FROM_Z = 37
 
-CITATION_UNVERIFIED = "from prior knowledge, re-check"
+CITATION_VERIFIED = "checked against Crossref, 2026-11-18"
 
 
 @dataclass(frozen=True)
 class Citation:
     key: str
     text: str
-    verification: str = CITATION_UNVERIFIED
+    doi: str | None = None
+    verification: str = CITATION_VERIFIED
 
     def as_dict(self) -> dict:
-        return {"key": self.key, "text": self.text, "verification": self.verification}
+        return {"key": self.key, "text": self.text, "doi": self.doi, "verification": self.verification}
 
 
 PYSCF = Citation(
     "pyscf",
     "Q. Sun et al., Recent developments in the PySCF program package, "
     "J. Chem. Phys. 153, 024109 (2020).",
+    doi="10.1063/5.0006074",
 )
 DEF2 = Citation(
     "def2",
     "F. Weigend, R. Ahlrichs, Balanced basis sets of split valence, triple zeta valence and "
     "quadruple zeta valence quality for H to Rn, Phys. Chem. Chem. Phys. 7, 3297 (2005).",
+    doi="10.1039/b508541a",
 )
 BECKE_1993 = Citation(
     "b3lyp-becke",
     "A. D. Becke, Density-functional thermochemistry. III. The role of exact exchange, "
     "J. Chem. Phys. 98, 5648 (1993).",
+    doi="10.1063/1.464913",
 )
 LYP_1988 = Citation(
     "b3lyp-lyp",
     "C. Lee, W. Yang, R. G. Parr, Development of the Colle-Salvetti correlation-energy formula "
     "into a functional of the electron density, Phys. Rev. B 37, 785 (1988).",
+    doi="10.1103/PhysRevB.37.785",
 )
 X2C_1E = Citation(
     "x2c-1e",
     "W. Liu, D. Peng, Exact two-component Hamiltonians revisited, J. Chem. Phys. 131, 031104 "
     "(2009); scalar (spin-free) one-electron X2C as implemented in PySCF.",
+    doi="10.1063/1.3159445",
 )
 DYALL = Citation(
     "dyall",
-    "K. G. Dyall, relativistic double-zeta basis sets (dyall.v2z) for the s, p, d and f elements, "
-    "Theor. Chem. Acc. (series of papers, 1998-2016), as distributed with PySCF 2.15; each element's "
-    "original reference is listed by the Basis Set Exchange.",
+    "K. G. Dyall, relativistic double-zeta basis sets (dyall-v2z), Theor. Chem. Acc. (1998-2016) and "
+    "Zenodo (2023), as distributed with PySCF 2.15; per-element references, generated with the Basis "
+    "Set Exchange library, are in docs/references/dyall-v2z.txt.",
+    doi="10.5281/zenodo.7574629",
+    verification="generated with basis_set_exchange 0.12, 2026-11-18",
 )
 MURA_KNOWLES = Citation(
     "mura-knowles",
     "M. E. Mura, P. J. Knowles, Improved radial grids for quadrature in molecular density-functional "
     "calculations, J. Chem. Phys. 104, 9848 (1996).",
+    doi="10.1063/1.471749",
 )
 GFN2 = Citation(
     "gfn2-xtb",
     "C. Bannwarth, S. Ehlert, S. Grimme, GFN2-xTB - An accurate and broadly parametrized "
     "self-consistent tight-binding quantum chemical method with multipole electrostatics and "
     "density-dependent dispersion contributions, J. Chem. Theory Comput. 15, 1652 (2019).",
+    doi="10.1021/acs.jctc.8b01176",
 )
 
 #: Tolerances against NIST CCCBDB that tests/test_reference.py enforces (ADR 0007,

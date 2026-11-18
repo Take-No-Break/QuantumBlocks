@@ -36,7 +36,7 @@ DATASETS = {
         "www.ciaaw.org.",
         "doi": "10.1515/pac-2019-0603",
         "terms": "No reuse terms stated on the CIAAW website; values are cited from the published report. "
-        "The report citation details are from prior knowledge and must be re-checked.",
+        "The report citation was checked against Crossref on 2026-11-18 (Pure Appl. Chem. 94, 573-600).",
         "used_for": "Standard and abridged atomic weights; IUPAC element names and symbols.",
     },
     "element-names-ja": {
