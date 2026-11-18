@@ -88,8 +88,9 @@ def lifetime_summary(barrier_kj_per_mol: float, temperature_k: float = STANDARD_
     }
     rate = eyring_rate(barrier_kj_per_mol, temperature_k)
     out["rate_per_s"] = rate
-    if rate > 0 and math.isfinite(rate):
-        t = half_life(rate)
+    # A positive subnormal rate (barriers near 1840 kJ/mol at 298 K) gives an infinite half-life.
+    t = half_life(rate) if rate > 0 and math.isfinite(rate) else math.inf
+    if math.isfinite(t):
         out["half_life_s"] = t
         out["half_life_range_s"] = [t / factor, t * factor]
         out["class"] = lifetime_class(t)

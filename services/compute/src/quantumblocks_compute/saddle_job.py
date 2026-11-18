@@ -187,6 +187,23 @@ def distance_rms(a, b) -> float:
     return float(np.sqrt(np.mean((da[iu] - db[iu]) ** 2)))
 
 
+def aligned_rmsd(a, b) -> float:
+    """RMSD (Å) after the best PROPER rotation and translation (Kabsch), atoms kept in order.
+
+    Two structures with identical interatomic distances are either the same structure (RMSD ~ 0)
+    or mirror images of each other with the atoms labelled (RMSD > 0), as the two minima of an
+    NH3 inversion are.
+    """
+    p = np.asarray(a, dtype=float).reshape(-1, 3)
+    q = np.asarray(b, dtype=float).reshape(-1, 3)
+    p = p - p.mean(axis=0)
+    q = q - q.mean(axis=0)
+    u, _, vt = np.linalg.svd(p.T @ q)
+    d = np.sign(np.linalg.det(u @ vt)) or 1.0
+    rotation = u @ np.diag([1.0, 1.0, d]) @ vt
+    return float(np.sqrt(np.mean(np.sum((p @ rotation - q) ** 2, axis=1))))
+
+
 def bond_set(symbols, positions) -> set[tuple[int, int]]:
     return {(i, j) for i, j, _ in bonds(symbols, positions)}
 
@@ -416,9 +433,24 @@ def run_saddle_job(job: JobInput, result: dict, emit: Progress):
             b = _barriers(ts, start_point)
             barrier["lifetime"] = b["lifetime"]
             barrier["from_start"] = b
-    barrier["verified"] = len(converged_ends) == 2 and (start_point is None or bool(barrier.get("from_start")))
+    same_basin = False
     if len(converged_ends) == 2 and not sets[0] ^ sets[1] and distance_rms(endpoints[0].positions_angstrom, endpoints[1].positions_angstrom) < SAME_STRUCTURE_RMS_A:
-        messages.append("Both sides end in the same structure (a degenerate rearrangement such as an inversion).")
+        if aligned_rmsd(endpoints[0].positions_angstrom, endpoints[1].positions_angstrom) < SAME_STRUCTURE_RMS_A:
+            # Superimposable by a proper rotation: both downhill runs fell back into one basin, so
+            # the stationary point does not connect two minima.
+            same_basin = True
+            issues.append(
+                "Both downhill runs returned to the same minimum (superimposable by a rotation): the "
+                "stationary point does not connect two distinct minima, so the barrier is not verified."
+            )
+        else:
+            messages.append(
+                "Both sides end in mirror-image structures with the atoms labelled (a degenerate "
+                "rearrangement such as an inversion)."
+            )
+    barrier["verified"] = (
+        len(converged_ends) == 2 and not same_basin and (start_point is None or bool(barrier.get("from_start")))
+    )
     result["status"] = "ok"
     return _finish_scf(engine, ts_pos, result)
 

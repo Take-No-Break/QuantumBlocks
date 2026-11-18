@@ -142,3 +142,15 @@ def test_vibrational_basis_dimensions_and_orthogonality():
     assert np.abs(v.T @ t).max() < 1e-10 and np.abs(v.T @ rot).max() < 1e-10
     linear = np.array([[0.0, 0.0, -2.2], [0.0, 0.0, 0.0], [0.0, 0.0, 2.2]])
     assert vibrational_basis(linear).shape == (9, 4)
+
+
+def test_higher_order_saddle_is_not_reported_as_converged():
+    # GPT review round 1: two negative curvatures must not count as a transition state.
+    h = np.diag([-1.0, -2.0, 3.0])
+
+    def eg(x):
+        return float(0.5 * x @ h @ x), h @ x
+
+    out = find_saddle(np.zeros(3), eg, lambda _x: h)
+    assert not out.converged
+    assert out.stop_reason == "higher-order-saddle"

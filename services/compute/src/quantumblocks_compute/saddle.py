@@ -52,7 +52,8 @@ class SaddleOutcome:
     energy: float
     converged: bool
     steps: int
-    #: None when converged; "max-steps", "no-negative-mode", "energy-failure" or "error".
+    #: None when converged; "max-steps", "no-negative-mode", "higher-order-saddle",
+    #: "energy-failure" or "error".
     stop_reason: str | None = None
     energies: list[float] = field(default_factory=list)
     #: Eigenvalues of the projected Hessian at the last exact or updated evaluation.
@@ -262,11 +263,19 @@ def find_saddle(
         outcome.exact_hessians += 1
         b = np.linalg.eigvalsh(0.5 * (hv + hv.T))
         outcome.hessian_eigenvalues = [float(e) for e in b]
-        if int(np.sum(b < 0)) == 0:
+        negative = int(np.sum(b < 0))
+        if negative == 0:
             outcome.converged = False
             outcome.stop_reason = "no-negative-mode"
             outcome.messages.append(
                 "The search converged to a stationary point without a negative curvature (a minimum), "
                 "not to a saddle point."
+            )
+        elif negative > 1:
+            outcome.converged = False
+            outcome.stop_reason = "higher-order-saddle"
+            outcome.messages.append(
+                f"The search converged to a stationary point with {negative} negative curvatures (a "
+                "higher-order saddle point), not to a transition state."
             )
     return outcome
