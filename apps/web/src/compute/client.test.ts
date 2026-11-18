@@ -1,6 +1,6 @@
 // Compute-service client: grid decoding, response parsing and request plumbing (ADR 0007).
 import { describe, expect, it } from "vitest";
-import { ComputeClient, ComputeError, computeBaseUrl, decodeFloat32, errorDetail, parseJobStatus, parseMethods, parseOrbitalGrid } from "./client.js";
+import { ComputeClient, ComputeError, computeBaseUrl, computeEnabled, decodeFloat32, projectUrl, errorDetail, parseJobStatus, parseMethods, parseOrbitalGrid } from "./client.js";
 
 /** base64 of little-endian float32 values, as the service encodes them (numpy "<f4"). */
 function encode(values: readonly number[]): string {
@@ -83,6 +83,19 @@ describe("response parsing", () => {
   it("takes the base URL from VITE_COMPUTE_URL", () => {
     expect(computeBaseUrl({})).toBe("http://127.0.0.1:8765");
     expect(computeBaseUrl({ VITE_COMPUTE_URL: " http://localhost:9000/ " })).toBe("http://localhost:9000");
+  });
+
+  it("disables the compute service only for VITE_COMPUTE_URL=off (shared copy)", () => {
+    expect(computeEnabled({})).toBe(true);
+    expect(computeEnabled({ VITE_COMPUTE_URL: "http://127.0.0.1:8765" })).toBe(true);
+    expect(computeEnabled({ VITE_COMPUTE_URL: " OFF " })).toBe(false);
+  });
+
+  it("accepts only an http(s) project link", () => {
+    expect(projectUrl({})).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: " https://github.com/example/repo " })).toBe("https://github.com/example/repo");
+    expect(projectUrl({ VITE_PROJECT_URL: "javascript:alert(1)" })).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: "https://a b" })).toBeUndefined();
   });
 });
 

@@ -362,6 +362,12 @@
     "checking": "Connecting to the compute service…",
     "offline": "The compute service (Tier B / C) is not reachable. To use computed features, run this command in services/compute. Tier A views and the builder work without it.",
     "recheck": "Check the connection again",
+    "shared": {
+      "intro": "This is a shared copy for viewing. Calculations (Tier B / C) are not available here, because they run on the computer of the person who uses them. The periodic table, Tier A orbitals and the molecule builder work as usual.",
+      "ownComputer": "To run calculations, install QuantumBlocks on your own computer and start its compute service.",
+      "ownAssistant": "AI assistants that support MCP (such as Claude Code or the Codex CLI) can connect to QuantumBlocks on your own computer and use the same data and calculations.",
+      "projectLink": "About QuantumBlocks and how to install it"
+    },
     "method": "Method",
     "methodOption": "{{label}} (Tier {{tier}})",
     "methodUnavailable": "{{label}} (Tier {{tier}}) — unavailable: {{reason}}",

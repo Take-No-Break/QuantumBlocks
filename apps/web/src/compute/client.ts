@@ -11,6 +11,22 @@ export function computeBaseUrl(env: Readonly<Record<string, unknown>> = import.m
   return (configured || DEFAULT_COMPUTE_URL).replace(/\/+$/, "");
 }
 
+/**
+ * False in a shared copy (`VITE_COMPUTE_URL=off`, see docs/SHARING.md): the app never contacts a
+ * compute service, because the viewer's computer has none and the host's must not be exposed.
+ */
+export function computeEnabled(env: Readonly<Record<string, unknown>> = import.meta.env): boolean {
+  return !(typeof env.VITE_COMPUTE_URL === "string" && env.VITE_COMPUTE_URL.trim().toLowerCase() === "off");
+}
+
+/** Optional http(s) link shown in a shared copy for people who want to run calculations themselves. */
+export function projectUrl(env: Readonly<Record<string, unknown>> = import.meta.env): string | undefined {
+  const value = typeof env.VITE_PROJECT_URL === "string" ? env.VITE_PROJECT_URL.trim() : "";
+  return /^https?:\/\/\S+$/i.test(value) ? value : undefined;
+}
+
+export const COMPUTE_ENABLED = computeEnabled();
+
 /** Command that starts the service; shown when it is offline. */
 export const SERVE_COMMAND = "python -m quantumblocks_compute serve";
 
