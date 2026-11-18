@@ -481,8 +481,8 @@ export interface ComputeResultInput {
   readonly frequencies?: { readonly imaginary_count: number; readonly wavenumbers_cm1?: readonly number[] } | null;
   readonly ledger?: { readonly entries: readonly { readonly kind: string; readonly value_kJ: number; readonly detail?: string }[]; readonly total_kJ: number; readonly closure_error_kJ?: number } | null;
   readonly stability?: {
-    readonly bound?: boolean;
-    readonly survives_optimization?: boolean;
+    readonly bound?: boolean | null;
+    readonly survives_optimization?: boolean | null;
     readonly minimum?: string;
     readonly imaginary_count?: number;
     readonly gap_eV?: number | null;
@@ -721,13 +721,14 @@ export function moleculeBundle(input: MoleculeBundleInput, options: MoleculeBund
   if (formats.has("sdf")) notes.push({ name: `${id}.sdf`, format: "MDL SDF (V2000)", description: "Connection table with Kekulé bond orders 1–3 (dative bonds as single bonds with formal charges in M  CHG), radicals in M  RAD, data items FORMULA, CHARGE, MULTIPLICITY, GEOMETRY_SOURCE." });
   if (molden !== undefined) notes.push({ name: `${id}.molden`, format: "Molden", description: `Molecular orbitals from the compute service (${methodLabel}, PySCF molden writer); bohr. ${serviceGeometryClause}` });
 
-  // Tier B method citations (compute result `method.citations`: key, text, verification).
+  // Tier B / C method citations (compute result `method.citations`: key, text, doi, verification).
+  const methodTier = compute?.method?.tier ?? "B";
   const methodCitations = (compute?.method?.citations ?? []).flatMap((c) => {
     if (typeof c !== "object" || c === null) return [];
-    const { key, text, verification } = c as { key?: unknown; text?: unknown; verification?: unknown };
+    const { key, text, verification, doi } = c as { key?: unknown; text?: unknown; verification?: unknown; doi?: unknown };
     if (typeof key !== "string" || typeof text !== "string") return [];
     const note = typeof verification === "string" && verification !== "" ? ` (${verification})` : "";
-    return [{ id: key, name: `${key} (Tier B method: ${methodLabel})`, citation: `${text}${note}`, doi: null }];
+    return [{ id: key, name: `${key} (Tier ${methodTier} method: ${methodLabel})`, citation: `${text}${note}`, doi: typeof doi === "string" && doi !== "" ? doi : null }];
   });
 
   const elementSources = input.elements.flatMap((e) => [...e.provenance.sources, ...e.effective_nuclear_charge.map((z) => z.method)]);

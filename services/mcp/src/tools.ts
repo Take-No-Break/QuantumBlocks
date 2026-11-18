@@ -7,7 +7,7 @@
  * never overwrites or deletes anything.
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rmdir, unlink, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import * as z from "zod";
 import {
@@ -573,6 +573,16 @@ function checkJobMatches(m: BuiltMolecule, result: Json | null | undefined, jobI
       `Job ${jobId} computed atoms ${theirs.join(" ")}, but molecule "${m.id}" has atoms ${ours.join(" ")} (order matters).`,
     );
   }
+  // Same atoms are not enough: H2+ (doublet) must not attach to neutral H2 (GPT review of Phase 5).
+  const input = ((result as { input?: { molecule?: { charge?: unknown; multiplicity?: unknown } } } | null | undefined)?.input?.molecule) ?? {};
+  const charge = typeof input.charge === "number" ? input.charge : 0;
+  const multiplicity = typeof input.multiplicity === "number" ? input.multiplicity : undefined;
+  if (charge !== m.account.charge || (multiplicity !== undefined && multiplicity !== m.account.multiplicity)) {
+    throw new ToolError(
+      "job-mismatch",
+      `Job ${jobId} computed charge ${charge} and multiplicity ${multiplicity ?? "?"}, but molecule "${m.id}" has charge ${m.account.charge} and multiplicity ${m.account.multiplicity}.`,
+    );
+  }
 }
 
 async function attachJob(ctx: ToolContext, m: BuiltMolecule, jobId: string, waitMs: number, signal: AbortSignal | undefined, method?: string, tasks?: { optimize: boolean; frequencies: boolean }) {
@@ -713,8 +723,9 @@ function errorCode(error: unknown): string | undefined {
 }
 
 /** Creates `<base>`, `<base>-2`, … (a new directory, never an existing one). */
-async function newDirectory(parent: string, base: string): Promise<string> {
+async function newDirectory(parent: string, base: string, signal?: AbortSignal): Promise<string> {
   for (let k = 1; k < 10000; k++) {
+    throwIfCancelled(signal); // also between name-collision retries (GPT review of Phase 5, round 2)
     const name = k === 1 ? base : `${base}-${k}`;
     const path = join(parent, name);
     try {
@@ -728,8 +739,9 @@ async function newDirectory(parent: string, base: string): Promise<string> {
 }
 
 /** Writes `<stem><ext>`, `<stem>-2<ext>`, … with exclusive create (never overwrites). */
-async function newFile(parent: string, stem: string, ext: string, content: Uint8Array | string): Promise<string> {
+async function newFile(parent: string, stem: string, ext: string, content: Uint8Array | string, signal?: AbortSignal): Promise<string> {
   for (let k = 1; k < 10000; k++) {
+    throwIfCancelled(signal); // a cancel during an EEXIST retry must not write the next name
     const path = join(parent, `${k === 1 ? stem : `${stem}-${k}`}${ext}`);
     try {
       await writeFile(path, content, { flag: "wx" });
@@ -746,22 +758,45 @@ function bytesOf(content: string | Uint8Array): number {
 }
 
 /** Writes a bundle inside outputDir, as a new directory or a new ZIP file. Never overwrites, never deletes. */
-export async function writeBundle(bundle: Bundle, outputDir: string, packaging: "directory" | "zip"): Promise<{ path: string; files: WrittenFile[] }> {
+/**
+ * Writes the bundle. Cancellation (ADR 0008, "a cancelled export writes nothing") is checked after
+ * every asynchronous step up to the commit point: the single ZIP write, or the last file of a
+ * directory bundle. If the call is cancelled while a directory bundle is being written, the files
+ * and the directory that THIS call created are removed again; nothing that existed before is ever
+ * touched. (GPT review of Phase 5: cancellation during mkdir used to be ignored.)
+ */
+export async function writeBundle(
+  bundle: Bundle,
+  outputDir: string,
+  packaging: "directory" | "zip",
+  signal?: AbortSignal,
+): Promise<{ path: string; files: WrittenFile[] }> {
   for (const f of bundle.files) {
     const problem = unsafeName(f.name);
     if (problem) throw new ToolError("internal", `Unsafe file name in bundle: ${JSON.stringify(f.name)} ${problem}.`);
   }
   const idProblem = unsafeName(bundle.id);
   if (idProblem) throw new ToolError("invalid-input", `Bundle id ${JSON.stringify(bundle.id)} ${idProblem}; it is used as a file name.`);
+  throwIfCancelled(signal);
   await mkdir(outputDir, { recursive: true });
+  throwIfCancelled(signal);
   if (packaging === "zip") {
     const zip = writeZip(bundle.files.map((f) => ({ name: `${bundle.id}/${f.name}`, content: f.content })));
-    const path = await newFile(outputDir, bundle.id, ".zip", zip);
+    throwIfCancelled(signal);
+    const path = await newFile(outputDir, bundle.id, ".zip", zip, signal);
     return { path, files: [{ name: relative(outputDir, path), path, bytes: zip.byteLength, media_type: "application/zip" }] };
   }
-  const dir = await newDirectory(outputDir, bundle.id);
+  const dir = await newDirectory(outputDir, bundle.id, signal);
   const files: WrittenFile[] = [];
+  const rollBack = async () => {
+    for (const w of files) await unlink(w.path).catch(() => undefined);
+    await rmdir(dir).catch(() => undefined); // only removes the directory if it is empty
+  };
   for (const f of bundle.files) {
+    if (signal?.aborted) {
+      await rollBack();
+      throwIfCancelled(signal);
+    }
     const path = join(dir, f.name);
     if (!isInside(dir, path)) throw new ToolError("internal", `Refusing to write outside ${dir}: ${f.name}`);
     try {
@@ -961,7 +996,7 @@ export const exportTool = define({
 
     // A call that the client cancelled (or gave up on) must not leave a bundle behind later.
     throwIfCancelled(options.signal);
-    const written = await writeBundle(bundle, outputDir, args.packaging);
+    const written = await writeBundle(bundle, outputDir, args.packaging, options.signal);
     return {
       kind,
       id: bundle.id,

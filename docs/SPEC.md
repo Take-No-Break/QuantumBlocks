@@ -403,7 +403,7 @@ Each phase ends with tests passing, a review (GPT review when available, see §1
 ## 13. Collaboration workflow
 
 - **Claude** — developer for the initial phases.
-- **GPT / Codex** — independent reviewer at the end of each phase and before pull requests (via the owner's `gpt-review` workflow). **Currently unavailable (no GPT tokens)**: until then, phases are verified by automated tests and owner review, and the GPT review is done retroactively once available.
+- **GPT / Codex** — independent reviewer at the end of each phase and before pull requests (via the owner's `gpt-review` workflow). It was unavailable while Phases 0–6 were built; all phases were then reviewed retroactively and approved on 2026-11-18 (`docs/reviews/gpt-reviews-2026-11-18.md`).
 - **T-san** — not a person: the owner's workspace application on the owner's PC, which runs the Claude CLI, the Codex / GPT CLI and the GitHub CLI with several accounts and models in one place (clarified by the owner, 2026-11-17). The two-AI development may later run there. It works through a GitHub account: with the owner's own account it already has access; with a separate account, that account is invited with **write** access (owner's decision, 2026-11-17; never admin). `CONTRIBUTING.md` describes setup and workflow, and `AGENTS.md` (for Codex / GPT) and `CLAUDE.md` (for Claude) describe the conventions so that any contributor or agent can pick up the work.
 - Work happens on feature branches with pull requests; `main` is always buildable.
 - Architectural decisions are recorded as short ADRs in `docs/decisions/`.

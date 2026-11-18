@@ -196,9 +196,10 @@ export function ComputePanel(props: ComputePanelProps) {
             <section aria-labelledby="mo-title">
               <h3 id="mo-title">{t("compute.mo.title")}</h3>
               <p className="note">{t("compute.methodTag", { method: methodLabel })}</p>
-              <p className="note">{t("compute.mo.hint")}</p>
+              {/* xTB results and unconverged SCF keep no wavefunction: no orbital surfaces (GPT review, Phase 4). */}
+              <p className="note">{run.hasWavefunction === false ? t("compute.mo.noSurface") : t("compute.mo.hint")}</p>
               <ErrorBoundary resetKey={diagram}>
-                <MoDiagram diagram={diagram} selected={view.selected} onSelect={view.select} showAll={showAll} onShowAll={setShowAll} />
+                <MoDiagram diagram={diagram} selected={view.selected} onSelect={run.hasWavefunction === false ? undefined : view.select} showAll={showAll} onShowAll={setShowAll} />
               </ErrorBoundary>
               {view.selected && (
                 <div className="row wrap">

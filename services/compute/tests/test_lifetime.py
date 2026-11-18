@@ -65,3 +65,19 @@ def test_summary_gives_range_and_warning():
     huge = lifetime_summary(5000.0)  # k underflows to 0
     assert huge["half_life_s"] is None and huge["class"]["band"] == "years-or-longer"
     assert math.isfinite(lifetime_summary(-5.0)["half_life_s"])
+
+
+def test_subnormal_rate_gives_the_longest_class_not_an_error():
+    # GPT review round 1: near 1840 kJ/mol the rate is a positive subnormal number and ln2/k = inf.
+    s = lifetime_summary(1840.0)
+    assert s["rate_per_s"] > 0
+    assert s["half_life_s"] is None and s["class"] == {"decade": None, "band": "years-or-longer"}
+
+
+def test_finite_half_life_in_the_last_decade_does_not_overflow():
+    # GPT review round 2: t_half in decade 308 made the boundary check compute 10.0 ** 309.
+    s = lifetime_summary(1833.0)
+    assert s["class"]["decade"] == 308 and s["class"]["band"] == "years-or-longer"
+    assert lifetime_class(1.5e308) == {"decade": 308, "band": "years-or-longer"}
+    for barrier in range(1800, 1900, 3):  # every barrier near the double range gives a class
+        assert lifetime_summary(float(barrier))["class"]["band"] == "years-or-longer"

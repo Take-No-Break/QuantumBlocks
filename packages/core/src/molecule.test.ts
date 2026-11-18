@@ -305,3 +305,13 @@ describe("core-ionized atoms (review follow-up)", () => {
     expect(account.issues.map((i) => i.kind)).toEqual(["charge-exceeds-valence"]);
   });
 });
+
+describe("successiveIonizationEnergies (GPT review of Phase 3)", () => {
+  it("keeps only the contiguous stages from 1, so a later stage never stands in for an earlier one", async () => {
+    const { successiveIonizationEnergies } = await import("./ledger.js");
+    expect(successiveIonizationEnergies([{ stage: 2, value: 20 }, { stage: 1, value: 10 }, { stage: 3, value: 30 }])).toEqual([10, 20, 30]);
+    expect(successiveIonizationEnergies([{ stage: 1, value: 10 }, { stage: 3, value: 50 }])).toEqual([10]); // stage 2 missing
+    expect(successiveIonizationEnergies([{ stage: 5, value: 50 }, { stage: 8, value: 80 }])).toEqual([]); // Mt-like: no stage 1
+    expect(successiveIonizationEnergies([])).toEqual([]);
+  });
+});

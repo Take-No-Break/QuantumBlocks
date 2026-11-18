@@ -66,6 +66,12 @@ describe("response parsing", () => {
     expect(() => parseJobStatus({ id: "abc" })).toThrow(ComputeError);
   });
 
+  it("carries has_wavefunction, which decides whether orbital surfaces can be requested", () => {
+    expect(parseJobStatus({ id: "x", state: "done", progress: [], result: null, has_wavefunction: false }).has_wavefunction).toBe(false);
+    expect(parseJobStatus({ id: "x", state: "done", progress: [], result: null, has_wavefunction: true }).has_wavefunction).toBe(true);
+    expect(parseJobStatus({ id: "x", state: "done", progress: [], result: null }).has_wavefunction).toBeUndefined();
+  });
+
   it("turns FastAPI error bodies into messages", () => {
     expect(errorDetail({ detail: "no job x" })).toBe("no job x");
     expect(errorDetail({ detail: [{ loc: ["body", "molecule", "multiplicity"], msg: "impossible" }, { loc: ["body"], msg: "bad" }] })).toBe(

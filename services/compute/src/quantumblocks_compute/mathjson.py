@@ -84,6 +84,25 @@ def _to_float(value: int | float, where: str) -> float:
     return result
 
 
+MAX_FACTORIAL = 170  # largest n with a finite n! in double precision
+MAX_ITERATIONS = 1_000_000  # most terms of a Sum or Product (same as mathjson.ts)
+MAX_SAFE_INTEGER = 2**53 - 1
+
+
+def _binomial(n: int, k: int) -> float:
+    """C(n, k) with the same multiplicative algorithm as mathjson.ts: divide before multiplying,
+    stop as soon as the value is no longer finite."""
+    if k > n:
+        return 0.0
+    kk = min(k, n - k)
+    result = 1.0
+    for j in range(1, kk + 1):
+        result = (result / j) * (n - kk + j)
+        if not math.isfinite(result):
+            return math.inf
+    return float(round(result)) if result < 2.0**53 else result
+
+
 def _integer(value: float, where: str) -> int:
     if not math.isfinite(value) or not float(value).is_integer():
         raise MathJSONError(f"{where}: expected an integer, got {value!r}")
@@ -199,7 +218,7 @@ def _apply(op: str, args: list, scope: dict[str, float]) -> float | bool:
         k = _integer(_num(args[1], scope, op), "Binomial k")
         if n < 0 or k < 0:
             raise MathJSONError(f"Binomial({n}, {k}): arguments must be non-negative")
-        return _to_float(math.comb(n, k), f"Binomial({n}, {k})")
+        return _finite(_binomial(n, k), f"Binomial({n}, {k})")
 
     _arity(op, args, 1)
     x = _num(args[0], scope, op)
@@ -224,10 +243,9 @@ def _apply(op: str, args: list, scope: dict[str, float]) -> float | bool:
         n = _integer(x, "Factorial")
         if n < 0:
             raise MathJSONError(f"Factorial of a negative integer {n}")
-        try:
-            return float(math.factorial(n))
-        except OverflowError:
-            raise MathJSONError(f"Factorial({n}) overflows a float") from None
+        if n > MAX_FACTORIAL:
+            raise MathJSONError(f"Factorial({n}) overflows a float")
+        return float(math.factorial(n))
     raise MathJSONError(f"unknown operator {op!r}")  # pragma: no cover (OPERATORS is checked first)
 
 
@@ -244,6 +262,11 @@ def _big_operator(op: str, args: list, scope: dict[str, float]) -> float:
         raise MathJSONError(f"{op}: {index!r} cannot be an index")
     lo = _integer(_num(lo_expr, scope, op), f"{op} lower bound")
     hi = _integer(_num(hi_expr, scope, op), f"{op} upper bound")
+    # Same limits as mathjson.ts (GPT review of Phase 5): safe integers and at most MAX_ITERATIONS terms.
+    if abs(lo) > MAX_SAFE_INTEGER or abs(hi) > MAX_SAFE_INTEGER:
+        raise MathJSONError(f"{op}: bounds must be safe integers (|v| <= 2^53 - 1), got {lo} and {hi}")
+    if hi - lo + 1 > MAX_ITERATIONS:
+        raise MathJSONError(f"{op}: more than {MAX_ITERATIONS} terms ({lo} to {hi})")
     inner = dict(scope)
     if op == "Sum":
         terms = []

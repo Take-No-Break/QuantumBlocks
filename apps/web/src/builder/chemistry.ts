@@ -1,5 +1,6 @@
 // Adapters from the generated datasets to the core builder functions.
 import type { AtomInfo, ElementRecord, LedgerTables, ThermochemistryData } from "@quantumblocks/core";
+import { successiveIonizationEnergies } from "@quantumblocks/core";
 import { useEffect, useState } from "react";
 import thermochemistryJson from "../../../../data/thermochemistry.json";
 import { loadElement } from "../data.js";
@@ -26,11 +27,7 @@ const bondTable = new Map(thermochemistry.bond_energies.map((b) => [`${b.a}|${b.
 export function ledgerTables(records: ReadonlyMap<number, ElementRecord>): LedgerTables {
   return {
     ionizationEnergies: (Z) =>
-      records
-        .get(Z)
-        ?.energies.ionization_eV.slice()
-        .sort((a, b) => a.stage - b.stage)
-        .map((e) => e.value),
+      ((r) => (r ? successiveIonizationEnergies(r.energies.ionization_eV) : undefined))(records.get(Z)),
     electronAffinity: (Z) => records.get(Z)?.energies.electron_affinity_eV?.value,
     bondEnergy: (a, b, order) => bondTable.get(`${a}|${b}|${order}`),
   };

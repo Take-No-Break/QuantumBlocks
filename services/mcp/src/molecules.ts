@@ -14,6 +14,7 @@ import {
   molecularFormula,
   moleculeFromTemplate,
   proposeBonds,
+  successiveIonizationEnergies,
   TEMPLATES,
   type AtomInfo,
   type ElementRecord,
@@ -74,11 +75,7 @@ export function ledgerTables(data: DataStore, records: ReadonlyMap<number, Eleme
   const bondTable = new Map(data.thermochemistry().bond_energies.map((b) => [`${b.a}|${b.b}|${b.order}`, b]));
   return {
     ionizationEnergies: (Z) =>
-      records
-        .get(Z)
-        ?.energies.ionization_eV.slice()
-        .sort((a, b) => a.stage - b.stage)
-        .map((e) => e.value),
+      ((r) => (r ? successiveIonizationEnergies(r.energies.ionization_eV) : undefined))(records.get(Z)),
     electronAffinity: (Z) => records.get(Z)?.energies.electron_affinity_eV?.value,
     bondEnergy: (a, b, order) => bondTable.get(`${a}|${b}|${order}`),
   };

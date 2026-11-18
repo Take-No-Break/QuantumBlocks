@@ -6,3 +6,4 @@ tools/data-pipeline/sources/*.csv -text
 tools/data-pipeline/sources/*.txt -text
 tools/data-pipeline/sources/*.html -text
 tools/data-pipeline/sources/*.tsv -text
+*.cmd text eol=crlf

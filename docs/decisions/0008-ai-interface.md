@@ -102,7 +102,7 @@ Stored with expected answers in `tests/ai-acceptance/questions.json`.
 
 **Who runs it.**
 - Claude: Phase 5 runs it with fresh Claude agents.
-- GPT: needs the owner's `gpt-review` setup. It is recorded as **pending** while GPT is unavailable.
+- GPT: the Codex CLI with the owner's ChatGPT sign-in, in an isolated sandbox without network access (12/12 on 2026-11-18).
 
 ### MCP server (`services/mcp`)
 
@@ -128,7 +128,7 @@ Stored with expected answers in `tests/ai-acceptance/questions.json`.
 - It refuses to overwrite: a numbered suffix is added instead.
 - It never deletes anything.
 - Fetching the Molden and cube files from the compute service has an overall time budget of 45 s. If it runs out, or the service cannot be reached, the bundle is written without those files and the result says so in `warnings`.
-- A cancelled export writes nothing.
+- A cancelled export writes nothing. Cancellation is checked after every asynchronous step up to the commit point (the single ZIP write, or the last file of a directory bundle). If it arrives while a directory bundle is being written, the files and the directory created by that call are removed again; files that existed before are never touched.
 
 **Errors.** Every failure is a tool result with `isError` and `{error: {code, message}}`; the server never crashes. Codes include:
 - `invalid-input`: the arguments do not match the schema. The server validates them itself, so this shape also holds for schema errors.
@@ -157,4 +157,4 @@ It is linked from README.md and AGENTS.md.
 
 - **New npm dependencies**, in `services/mcp` only: `@modelcontextprotocol/server`, `@modelcontextprotocol/client` (dev) and `zod`. The root `workspaces` gains `services/mcp`, and `tools/check-licenses.mjs` scans it.
 - **Spec change.** The `definition` field extends SPEC §6.4.
-- **Pending.** The GPT half of the acceptance test stays pending until GPT is available.
+- **GPT half done (2026-11-18).** Given only the O and H2O bundles, GPT answered 12/12 correctly (`docs/reviews/gpt-reviews-2026-11-18.md`).

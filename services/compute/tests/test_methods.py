@@ -37,10 +37,11 @@ def test_catalog_entries_are_complete_and_json_serializable() -> None:
         assert (m["reason"] is None) == m["available"]
 
 
-def test_every_citation_is_marked_for_re_checking() -> None:
+def test_every_citation_is_verified_and_has_a_doi() -> None:
     for m in methods.catalog():
         for c in m["citations"]:
-            assert c["verification"] == "from prior knowledge, re-check"
+            assert c["verification"].startswith(("checked against Crossref", "generated with basis_set_exchange"))
+            assert c["doi"] and c["doi"].startswith("10.")
             assert c["text"]
 
 

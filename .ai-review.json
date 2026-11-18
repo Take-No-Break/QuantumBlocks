@@ -1,0 +1,3 @@
+{
+  "extraExcludes": ["tools/data-pipeline/sources/**", "packages/core/test-vectors/**"]
+}

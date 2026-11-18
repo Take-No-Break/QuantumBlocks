@@ -82,4 +82,22 @@ describe("normalizeResult", () => {
     expect(r.barrier?.transition_state?.imaginary_wavenumber_cm1).toBe(-830.5);
     expect(normalizeResult({ schema: "quantumblocks/compute-result/1", status: "ok", messages: [] })!.barrier).toBeUndefined();
   });
+
+  it("keeps 'not computed' (null) stability values instead of turning them into negative results", () => {
+    // GPT review of Phase 4: a single point without a ledger has bound/survives null, and an
+    // unavailable SCF stability check has stable null.
+    const r = normalizeResult({
+      schema: "quantumblocks/compute-result/1",
+      status: "ok",
+      messages: [],
+      scf: { energy_hartree: -1.1, converged: true, cycles: 5, s2: 0, s2_ideal: 0, stable: null, restricted: true },
+      stability: { bound: null, survives_optimization: null, minimum: "not-computed", imaginary_count: 0, warnings: [] },
+    })!;
+    expect(r.stability?.bound).toBeNull();
+    expect(r.stability?.survives_optimization).toBeNull();
+    expect(r.scf?.stable).toBeNull();
+    const yes = normalizeResult({ schema: "quantumblocks/compute-result/1", status: "ok", messages: [], stability: { bound: true, survives_optimization: false, warnings: [] } })!;
+    expect(yes.stability?.bound).toBe(true);
+    expect(yes.stability?.survives_optimization).toBe(false);
+  });
 });

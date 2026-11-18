@@ -27,7 +27,7 @@ Options checked on PyPI (2026-11-17):
    - It uses the exact Hessian at the start and Bofill updates between steps. The exact Hessian is recomputed when the update degrades: the wrong number of negative eigenvalues, or a rising energy.
    - It uses a trust radius on the step.
    - It works with every method of the service: analytic Hessian for PySCF, finite-difference Hessian for xTB.
-   - Cited methods: J. Baker, J. Comput. Chem. 7, 385 (1986) for P-RFO, and J. M. Bofill, J. Comput. Chem. 15, 1 (1994) for the Hessian update. Both citations come from prior knowledge and are re-checked before use (register §6).
+   - Cited methods: J. Baker, J. Comput. Chem. 7, 385 (1986) for P-RFO, and J. M. Bofill, J. Comput. Chem. 15, 1 (1994) for the Hessian update. Both citations were checked against Crossref on 2026-11-18 (register §6).
 2. **Two ways to start:**
    - **From a guess structure.** The builder geometry is taken as the transition-state guess, for example planar NH₃.
    - **From a minimum along a chosen vibrational mode** (mode following). The user picks one of the computed normal modes.

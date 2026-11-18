@@ -54,9 +54,14 @@ def lifetime_class(half_life_s: float) -> dict:
     if not (half_life_s > 0) or not math.isfinite(half_life_s):
         raise ValueError(f"half-life must be a positive finite number, got {half_life_s}")
     decade = math.floor(math.log10(half_life_s))
-    if 10.0**decade > half_life_s:
+
+    def power(k: int) -> float:
+        # 10.0 ** 309 raises OverflowError in Python; beyond the double range it is infinite.
+        return math.inf if k > 308 else 10.0**k
+
+    if power(decade) > half_life_s:
         decade -= 1
-    elif 10.0 ** (decade + 1) <= half_life_s:
+    elif power(decade + 1) <= half_life_s:
         decade += 1
     band = next(name for name, below in LIFETIME_BANDS if half_life_s < below)
     return {"decade": int(decade), "band": band}
@@ -88,8 +93,9 @@ def lifetime_summary(barrier_kj_per_mol: float, temperature_k: float = STANDARD_
     }
     rate = eyring_rate(barrier_kj_per_mol, temperature_k)
     out["rate_per_s"] = rate
-    if rate > 0 and math.isfinite(rate):
-        t = half_life(rate)
+    # A positive subnormal rate (barriers near 1840 kJ/mol at 298 K) gives an infinite half-life.
+    t = half_life(rate) if rate > 0 and math.isfinite(rate) else math.inf
+    if math.isfinite(t):
         out["half_life_s"] = t
         out["half_life_range_s"] = [t / factor, t * factor]
         out["class"] = lifetime_class(t)

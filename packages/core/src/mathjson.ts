@@ -108,19 +108,33 @@ function compensatedSum(values: Iterable<number>): number {
 }
 
 /** Exact for n ≤ 22 (n! < 2^53 · small factor); a correctly growing double beyond. */
+/** Largest n with a finite n! in double precision; larger n is "not finite" without looping. */
+export const MAX_FACTORIAL = 170;
+/** Most terms a Sum or Product may have, and the bound range that is accepted (both evaluators). */
+export const MAX_ITERATIONS = 1_000_000;
+
 function factorialOf(n: number): number {
+  if (n > MAX_FACTORIAL) return Infinity;
   let f = 1;
   for (let k = 2; k <= n; k++) f *= k;
   return f;
 }
 
+/**
+ * C(n, k) by the multiplicative formula, dividing before multiplying so that no intermediate value
+ * overflows when the result is finite (C(1024, 512) ~ 4.48e306). It stops as soon as the value is
+ * no longer finite, so huge n cannot loop for long. The Python evaluator uses the same algorithm
+ * (GPT review of Phase 5).
+ */
 function binomialOf(n: number, k: number): number {
   if (k > n) return 0;
   const kk = Math.min(k, n - k);
   let result = 1;
-  // Multiplicative formula; every intermediate value is an integer.
-  for (let j = 1; j <= kk; j++) result = (result * (n - kk + j)) / j;
-  return Math.round(result);
+  for (let j = 1; j <= kk; j++) {
+    result = (result / j) * (n - kk + j);
+    if (!Number.isFinite(result)) return Infinity;
+  }
+  return result < 2 ** 53 ? Math.round(result) : result;
 }
 
 /**
@@ -271,6 +285,10 @@ function bigOperator(op: "Sum" | "Product", args: readonly unknown[], scope: Sco
   if (CONSTANTS.has(index) || index === TRUE) throw new MathJsonError(`${op}: ${JSON.stringify(index)} cannot be an index`);
   const lo = integer(num(loExpr, scope, op), `${op} lower bound`);
   const hi = integer(num(hiExpr, scope, op), `${op} upper bound`);
+  // Bounds beyond 2^53 cannot be stepped by 1 (v + 1 === v), and long loops would block the
+  // caller: both evaluators reject them (GPT review of Phase 5).
+  if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(hi)) throw new MathJsonError(`${op}: bounds must be safe integers (|v| <= 2^53 - 1), got ${lo} and ${hi}`);
+  if (hi - lo + 1 > MAX_ITERATIONS) throw new MathJsonError(`${op}: more than ${MAX_ITERATIONS} terms (${lo} to ${hi})`);
   const inner = new Map(scope);
   if (op === "Sum") {
     const terms: number[] = [];

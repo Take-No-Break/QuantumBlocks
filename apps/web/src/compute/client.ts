@@ -116,6 +116,7 @@ export function parseJobStatus(body: unknown): JobStatus {
     state: b.state,
     progress: events as ProgressEvent[],
     result: normalizeResult(b.result) ?? null,
+    ...(typeof b.has_wavefunction === "boolean" ? { has_wavefunction: b.has_wavefunction } : {}),
   } as JobStatus;
 }
 

@@ -4,12 +4,12 @@ Reference values and tolerances were fixed in this file BEFORE the tests were fi
 
 NH3 inversion, classical (electronic) barrier 1773 ± 13 cm^-1 = 21.21 kJ/mol:
   R. Al Derzi, T. Furtenbacher, J. Tennyson, S. N. Yurchenko, A. G. Császár,
-  J. Quant. Spectrosc. Radiat. Transf. 161, 117 (2015) (MARVEL analysis of 14NH3; the value is
-  read from the authors' preprint; citation details from a web search, re-check).
+  J. Quant. Spectrosc. Radiat. Transf. 161, 117 (2015), doi:10.1016/j.jqsrt.2015.03.034 (MARVEL
+  analysis of 14NH3; the value is read from the authors' preprint; citation checked on Crossref).
 HCN -> HNC, classical barrier 16 809.4 cm^-1 = 201.08 kJ/mol above HCN and isomerization energy
   5312.8 cm^-1 = 63.55 kJ/mol: V. Yu. Makhnev, A. A. Kyuberis, N. F. Zobov, L. Lodi, J. Tennyson,
-  O. L. Polyansky, J. Phys. Chem. A 122, 1326 (2018) (high-accuracy ab initio surface; citation
-  details from a web search, re-check).
+  O. L. Polyansky, J. Phys. Chem. A 122, 1326 (2018), doi:10.1021/acs.jpca.7b10483 (high-accuracy
+  ab initio surface; citation checked on Crossref).
 
 The method under test is B3LYP/def2-SVP (the service default), not the reference level, so the
 tolerances allow for the functional and basis error:
