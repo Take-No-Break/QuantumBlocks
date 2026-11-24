@@ -56,7 +56,7 @@ GPT added a caveat, which is correct. The formula uses neutral-atom masses: the 
 Claude then quantified the caveat from the QuantumBlocks ionization energies (`nist-asd`, all stages, in `compute.py`):
 - B_e(C) = 1030.11 eV (the sum of carbon's 6 ionization energies) and B_e(H) = 13.598 eV.
 - The correction is B_e(C) − 6 B_e(H) = 948.5 eV.
-- **The nuclear binding energy of ¹²C is 92.1608 MeV.** This changes the sixth significant figure only (92.1617 → 92.1608 MeV). The correction has not been cross-checked by GPT.
+- **The nuclear binding energy of ¹²C is 92.1608 MeV.** This changes the fifth significant figure (92.1617 → 92.1608 MeV), a relative change of 1.0 × 10⁻⁵. The correction has not been cross-checked by GPT.
 
 ## Conclusion
 
