@@ -310,6 +310,7 @@
         "N": { "type": "integer", "minimum": 0 },
         "mass_excess_keV": { "$ref": "#/$defs/measured" },
         "atomic_mass_u": { "$ref": "#/$defs/measured" },
+        "binding_energy_per_nucleon_keV": { "$ref": "#/$defs/measured", "description": "AME2020 binding energy per nucleon B/A from atomic masses: (Z M(1H) + N M(n) - M(A,Z)) c^2 / A, electron binding not removed" },
         "half_life": { "$ref": "#/$defs/halfLife" },
         "spin_parity": { "type": "string", "description": "As written by NUBASE2020: * measured, # systematics, ( ) uncertain" },
         "decay_modes": { "type": "array", "items": { "$ref": "#/$defs/decayMode" } },

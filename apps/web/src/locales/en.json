@@ -76,7 +76,8 @@
       "block": "Block (s/p/d/f)",
       "category": "Category",
       "stability": "Stable isotope",
-      "quality": "Configuration data quality"
+      "quality": "Configuration data quality",
+      "binding": "Nuclear binding energy per nucleon"
     },
     "value": {
       "block": {
@@ -104,8 +105,17 @@
         "evaluated": "Evaluated (NIST)",
         "theoretical": "* Theoretical (NIST)",
         "predicted": "* Predicted (rule-based)"
+      },
+      "binding": {
+        "0to6": "below 6 MeV",
+        "6to7_5": "6–7.5 MeV",
+        "7_5to8": "7.5–8 MeV",
+        "8to8_5": "8–8.5 MeV",
+        "8_5to8_7": "8.5–8.7 MeV",
+        "8_7up": "8.7 MeV and above (most tightly bound)"
       }
     },
+    "binding": {"hover": "Binding energy {{value}} MeV per nucleon ({{nuclide}}, {{basis}}, AME2020)", "estimated": "estimate", "basis": {"most-abundant": "most abundant isotope", "longest-lived": "longest-lived nuclide"}, "note": "* AME2020 estimate, not a measurement. Values come from atomic masses; the electrons' binding energy is not removed."},
     "builderHint": "Builder: click an element, or drag it onto the molecule view, to add an atom.",
     "elementHint": "Click an element to show its orbitals and data."
   },
@@ -173,6 +183,8 @@
     "nuclide": "Nuclide",
     "abundance": "Abundance %",
     "halfLife": "Half-life",
+    "binding": "B/A (MeV)",
+    "bindingTitle": "Nuclear binding energy per nucleon (MeV), AME2020, from atomic masses. # marks an estimate",
     "spinParity": "Spin, parity",
     "decay": "Decay modes",
     "all": "All nuclides ({{count}})",

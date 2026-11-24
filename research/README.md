@@ -50,3 +50,4 @@ These extend the scientific-honesty rule in [AGENTS.md](../AGENTS.md).
 | Study | Question | Status |
 |---|---|---|
 | [2026-11-24-atomic-weight-scale](2026-11-24-atomic-weight-scale/README.md) | Why does a "hydrogen = 1" scale differ from the carbon-12 scale by about 0.8 %? | cross-checked (Claude, GPT) |
+| [2026-11-24-binding-energy-per-nucleon](2026-11-24-binding-energy-per-nucleon/README.md) | How tightly is each nucleus bound, per nucleon, across the periodic table? | cross-checked (Claude, GPT) |

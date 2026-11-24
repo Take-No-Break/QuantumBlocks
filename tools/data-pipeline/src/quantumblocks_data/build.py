@@ -124,6 +124,13 @@ def _isotopes(z: int, states: list[nubase.NuclearState], masses: dict[tuple[int,
                 "atomic_mass_u": None
                 if mass is None
                 else {"value": mass.value_u, "uncertainty": mass.uncertainty_u, "status": mass.status},
+                "binding_energy_per_nucleon_keV": None
+                if mass is None or mass.binding_per_nucleon_keV is None
+                else {
+                    "value": mass.binding_per_nucleon_keV,
+                    "uncertainty": mass.binding_per_nucleon_uncertainty_keV,
+                    "status": mass.binding_status,
+                },
                 "half_life": _half_life(ground.half_life),
                 "spin_parity": ground.spin_parity,
                 "decay_modes": _decay_modes(ground.decay_modes),
@@ -337,6 +344,45 @@ def build_elements(
     return elements, stats
 
 
+def representative_nuclide(element: dict[str, Any]) -> dict[str, Any] | None:
+    """The nuclide that stands for an element in per-element nuclear properties.
+
+    The most abundant natural isotope; for elements without one, the longest-lived nuclide among
+    those with a measured half-life (all, if none is measured; stable counts as infinitely long, a
+    half-life given only as a limit counts at the limit). None if that
+    nuclide has no AME2020 binding energy, so no other nuclide is silently substituted.
+    """
+    nuclides = element["isotopes"]["nuclides"]
+    natural = [n for n in nuclides if n.get("natural_abundance_percent")]
+    if natural:
+        chosen = max(natural, key=lambda n: n["natural_abundance_percent"]["value"])
+        basis = "most-abundant"
+    else:
+
+        def lifetime(n: dict[str, Any]) -> float:
+            h = n["half_life"]
+            return float("inf") if h["kind"] == "stable" else (h.get("seconds") or 0.0)
+
+        timed = [n for n in nuclides if lifetime(n) > 0]
+        # Prefer half-lives that were measured over NUBASE estimates ("#").
+        measured = [n for n in timed if n["half_life"].get("status") == "measured"]
+        timed = measured or timed
+        if not timed:
+            return None
+        chosen = max(timed, key=lifetime)
+        basis = "longest-lived"
+    binding = chosen.get("binding_energy_per_nucleon_keV")
+    if binding is None:
+        return None
+    return {
+        "A": chosen["A"],
+        "nuclide": f"{chosen['A']}{element['symbol']}",
+        "basis": basis,
+        "binding_energy_per_nucleon_keV": binding,
+        "source": "ame2020",
+    }
+
+
 def index_entry(element: dict[str, Any]) -> dict[str, Any]:
     weight = element["standard_atomic_weight"]
     return _clean(
@@ -350,6 +396,7 @@ def index_entry(element: dict[str, Any]) -> dict[str, Any]:
             "configuration_status": element["ground_state"]["status"],
             "abridged_atomic_weight": weight.get("abridged"),
             "has_stable_isotope": element["isotopes"]["has_stable_isotope"],
+            "representative_nuclide": representative_nuclide(element),
             "valence_electrons": element["glyph"]["valence_electrons"],
             "valence_capacity": element["glyph"]["valence_capacity"],
             "file": f"elements/{element['Z']:03d}-{element['symbol']}.json",

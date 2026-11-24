@@ -40,6 +40,14 @@ function halfLifeText(h: HalfLife, t: (key: string) => string): string {
   }
 }
 
+/** B/A in MeV (AME2020); estimates carry "#", as in the AME table. */
+function bindingText(nuclide: Nuclide): string {
+  const b = nuclide.binding_energy_per_nucleon_keV;
+  if (!b) return "—";
+  const mev = b.value / 1000;
+  return b.status === "systematics" ? `${mev.toFixed(2)}#` : mev.toFixed(3);
+}
+
 function NuclideRow({ nuclide, symbol }: { nuclide: Nuclide; symbol: string }) {
   const { t } = useTranslation();
   const abundance = nuclide.natural_abundance_percent;
@@ -51,6 +59,7 @@ function NuclideRow({ nuclide, symbol }: { nuclide: Nuclide; symbol: string }) {
       </th>
       <td>{abundance ? `${abundance.value}${abundance.uncertainty !== undefined ? ` ± ${abundance.uncertainty}` : ""}` : "—"}</td>
       <td>{halfLifeText(nuclide.half_life, t)}</td>
+      <td>{bindingText(nuclide)}</td>
       <td>{nuclide.spin_parity ?? "—"}</td>
       <td>{nuclide.decay_modes?.map((d) => d.raw).join("; ") || "—"}</td>
     </tr>
@@ -67,6 +76,9 @@ function NuclideTable({ nuclides, symbol }: { nuclides: readonly Nuclide[]; symb
             <th scope="col">{t("isotopes.nuclide")}</th>
             <th scope="col">{t("isotopes.abundance")}</th>
             <th scope="col">{t("isotopes.halfLife")}</th>
+            <th scope="col">
+              <abbr title={t("isotopes.bindingTitle")}>{t("isotopes.binding")}</abbr>
+            </th>
             <th scope="col">{t("isotopes.spinParity")}</th>
             <th scope="col">{t("isotopes.decay")}</th>
           </tr>

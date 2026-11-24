@@ -124,3 +124,17 @@ def test_iron_has_all_26_successive_ionization_energies(elements):
     fe = elements[25]
     stages = [ie["stage"] for ie in fe["energies"]["ionization_eV"]]
     assert stages == list(range(1, 27))
+
+
+def test_representative_nuclides(rendered):
+    index = {e["symbol"]: e for e in json.loads(rendered["elements.json"])["elements"]}
+    assert all("representative_nuclide" in e for e in index.values())
+    fe = index["Fe"]["representative_nuclide"]
+    assert (fe["nuclide"], fe["basis"], fe["binding_energy_per_nucleon_keV"]["value"]) == ("56Fe", "most-abundant", 8790.3563)
+    assert (index["H"]["representative_nuclide"]["nuclide"], index["U"]["representative_nuclide"]["nuclide"]) == ("1H", "238U")
+    # No natural isotope: the longest-lived nuclide with a measured half-life.
+    assert index["Tc"]["representative_nuclide"]["nuclide"] == "97Tc"
+    assert index["Pm"]["representative_nuclide"]["basis"] == "longest-lived"
+    # Superheavy values are AME2020 estimates and keep that status.
+    assert index["Og"]["representative_nuclide"]["binding_energy_per_nucleon_keV"]["status"] == "systematics"
+    assert index["Fm"]["representative_nuclide"]["binding_energy_per_nucleon_keV"]["status"] == "measured"

@@ -27,7 +27,7 @@ DATASETS = {
         "M. Wang, W. J. Huang, F. G. Kondev, G. Audi and S. Naimi, Chin. Phys. C 45, 030003 (2021).",
         "doi": "10.1088/1674-1137/abddaf",
         "terms": "CC BY 3.0; keep attribution to the authors, title, journal citation and DOI.",
-        "used_for": "Atomic masses of nuclear ground states.",
+        "used_for": "Atomic masses of nuclear ground states (measured and estimated); binding energy per nucleon B/A as tabulated by AME2020.",
     },
     "ciaaw": {
         "name": "IUPAC/CIAAW standard atomic weights",
@@ -89,6 +89,13 @@ METHODS = {
     "hund-rule": {
         "name": "Hund's first rule within each subshell",
         "citation": "Assignment of (n, l, ml, ms) to electrons, made by this pipeline from the configuration.",
+        "doi": None,
+    },
+    "representative-nuclide": {
+        "name": "Representative nuclide of an element",
+        "citation": "Rule of this pipeline for per-element nuclear values in data/elements.json: the most "
+        "abundant natural isotope; otherwise the longest-lived nuclide with a measured half-life (NUBASE2020), "
+        "or the longest-lived of all if none is measured. Not a literature convention.",
         "doi": None,
     },
     "average-bond-energies": {

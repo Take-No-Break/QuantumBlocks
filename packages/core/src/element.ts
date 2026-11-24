@@ -197,6 +197,8 @@ export interface Nuclide {
   readonly N: number;
   readonly mass_excess_keV?: MeasuredValue;
   readonly atomic_mass_u?: MeasuredValue;
+  /** AME2020 binding energy per nucleon B/A from atomic masses (electron binding not removed). */
+  readonly binding_energy_per_nucleon_keV?: MeasuredValue;
   readonly half_life: HalfLife;
   readonly spin_parity?: string;
   readonly decay_modes?: readonly DecayMode[];
@@ -250,6 +252,15 @@ export interface ElementRecord {
   readonly provenance: { readonly generated_by: string; readonly sources: readonly SourceId[] };
 }
 
+export interface RepresentativeNuclide {
+  readonly A: number;
+  readonly nuclide: string;
+  /** Most abundant natural isotope, or the longest-lived nuclide for elements without one. */
+  readonly basis: "most-abundant" | "longest-lived";
+  readonly binding_energy_per_nucleon_keV: MeasuredValue;
+  readonly source: "ame2020";
+}
+
 export interface ElementIndexEntry {
   readonly Z: number;
   readonly symbol: string;
@@ -260,6 +271,8 @@ export interface ElementIndexEntry {
   readonly configuration_status: ConfigurationStatus;
   readonly abridged_atomic_weight?: AbridgedWeight;
   readonly has_stable_isotope: boolean;
+  /** Nuclide that stands for the element in per-element nuclear values (method representative-nuclide). */
+  readonly representative_nuclide?: RepresentativeNuclide;
   readonly valence_electrons: number;
   readonly valence_capacity: 2 | 8 | 18 | 32;
   readonly file: string;

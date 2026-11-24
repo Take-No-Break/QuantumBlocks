@@ -76,7 +76,8 @@
       "block": "ブロック（s/p/d/f）",
       "category": "分類",
       "stability": "安定同位体の有無",
-      "quality": "電子配置データの確かさ"
+      "quality": "電子配置データの確かさ",
+      "binding": "原子核の結合エネルギー（核子1個あたり）"
     },
     "value": {
       "block": {
@@ -104,8 +105,17 @@
         "evaluated": "評価値（NIST）",
         "theoretical": "* 理論値（NIST）",
         "predicted": "* 予測（規則による）"
+      },
+      "binding": {
+        "0to6": "6 MeV 未満",
+        "6to7_5": "6〜7.5 MeV",
+        "7_5to8": "7.5〜8 MeV",
+        "8to8_5": "8〜8.5 MeV",
+        "8_5to8_7": "8.5〜8.7 MeV",
+        "8_7up": "8.7 MeV 以上（最も強く結合）"
       }
     },
+    "binding": {"hover": "結合エネルギー {{value}} MeV/核子（{{nuclide}}、{{basis}}、AME2020）", "estimated": "推定値", "basis": {"most-abundant": "最も多い同位体", "longest-lived": "最も長寿命の核種"}, "note": "* は AME2020 の推定値（測定値ではない）。原子の質量から求めた値で、電子の結合エネルギーは差し引いていません。"},
     "builderHint": "組み立て中：元素をクリックまたは分子の表示へドラッグすると、原子を追加します。",
     "elementHint": "元素をクリックすると、その元素の軌道とデータを表示します。"
   },
@@ -173,6 +183,8 @@
     "nuclide": "核種",
     "abundance": "存在比 %",
     "halfLife": "半減期",
+    "binding": "結合E/核子 (MeV)",
+    "bindingTitle": "原子核の結合エネルギー（核子1個あたり、MeV）。AME2020、原子の質量から。# は推定値",
     "spinParity": "スピン・パリティ",
     "decay": "崩壊様式",
     "all": "すべての核種（{{count}} 個）",

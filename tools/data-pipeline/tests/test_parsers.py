@@ -102,6 +102,27 @@ def test_ame_masses():
     assert masses[(12, 6)].value_u == 12.0  # carbon-12 defines the atomic mass unit
     assert masses[(1, 1)].value_u == pytest.approx(1.007825031898)
     assert masses[(16, 8)].status == "measured"
+    # Every record is parsed, including the shorter lines of estimated ("#") entries.
+    assert len(masses) == 3558
+    assert sum(m.status == "systematics" for m in masses.values()) == 1008
+    estimated = masses[(294, 118)]
+    assert (estimated.value_u, estimated.status) == (294.213979, "systematics")
+
+
+def test_ame_binding_energy_per_nucleon():
+    masses = ame.parse(read("mass_1.mas20.txt"))
+    fe56, ni62, c12, h1 = masses[(56, 26)], masses[(62, 28)], masses[(12, 6)], masses[(1, 1)]
+    assert (fe56.binding_per_nucleon_keV, fe56.binding_per_nucleon_uncertainty_keV) == (8790.3563, 0.0048)
+    assert ni62.binding_per_nucleon_keV == 8794.5555  # the largest B/A of all nuclides
+    assert c12.binding_per_nucleon_keV == 7680.1446 and c12.binding_status == "measured"
+    assert h1.binding_per_nucleon_keV == 0.0
+    assert masses[(294, 118)].binding_status == "systematics"
+    measured = [m for m in masses.values() if m.binding_status == "measured"]
+    assert max(measured, key=lambda m: m.binding_per_nucleon_keV) is ni62
+    # AME tabulates B/A from atomic masses: B = Z M(1H) + N M(n) - M(A, Z), here via mass excesses.
+    # Mass excesses (keV) of 1H, n and 56Fe from the same file.
+    delta_h, delta_n, delta_fe = 7288.971064, 8071.31806, -60607.163
+    assert (26 * delta_h + 30 * delta_n - delta_fe) / 56 == pytest.approx(fe56.binding_per_nucleon_keV, abs=1e-4)
 
 
 def test_ciaaw_weights():

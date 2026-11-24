@@ -372,6 +372,8 @@
         "A": 73,
         "N": 35,
         "mass_excess_keV": {"value": -31950.0, "uncertainty": 400.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 72.9657, "uncertainty": 0.00043, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8102.0, "uncertainty": 5.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 25.3, "unit": "ms", "uncertainty": 1.4, "status": "measured", "seconds": 0.0253},
         "spin_parity": "(5/2-)",
         "decay_modes": [
@@ -385,6 +387,8 @@
         "A": 74,
         "N": 36,
         "mass_excess_keV": {"value": -40830.0, "uncertainty": 100.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 73.95617, "uncertainty": 0.000107, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8221.0, "uncertainty": 1.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 27.6, "unit": "ms", "uncertainty": 2.6, "status": "measured", "seconds": 0.0276},
         "spin_parity": "0+",
         "decay_modes": [
@@ -399,6 +403,7 @@
         "N": 37,
         "mass_excess_keV": {"value": -46620.0, "uncertainty": 220.0, "status": "measured"},
         "atomic_mass_u": {"value": 74.949952767, "uncertainty": 0.000236183, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8296.5116, "uncertainty": 2.9334, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 85.2, "unit": "ms", "uncertainty": 2.3, "status": "measured", "seconds": 0.0852},
         "spin_parity": "(3/2-)",
         "decay_modes": [
@@ -413,6 +418,7 @@
         "N": 38,
         "mass_excess_keV": {"value": -54250.0, "uncertainty": 30.0, "status": "measured"},
         "atomic_mass_u": {"value": 75.94176276, "uncertainty": 3.7e-05, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8393.9294, "uncertainty": 0.4535, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 7.89, "unit": "s", "uncertainty": 0.07, "status": "measured", "seconds": 7.89},
         "spin_parity": "0+",
         "decay_modes": [
@@ -427,6 +433,7 @@
         "N": 39,
         "mass_excess_keV": {"value": -57803.0, "uncertainty": 8.0, "status": "measured"},
         "atomic_mass_u": {"value": 76.937945454, "uncertainty": 8.5e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8435.9188, "uncertainty": 0.1028, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 9.0, "unit": "s", "uncertainty": 0.2, "status": "measured", "seconds": 9.0},
         "spin_parity": "5/2+*",
         "decay_modes": [
@@ -441,6 +448,7 @@
         "N": 40,
         "mass_excess_keV": {"value": -63174.0, "uncertainty": 7.0, "status": "measured"},
         "atomic_mass_u": {"value": 77.932179979, "uncertainty": 8e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8500.0971, "uncertainty": 0.0955, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 156.1, "unit": "s", "uncertainty": 2.7, "status": "measured", "seconds": 156.1},
         "spin_parity": "0+",
         "decay_modes": [
@@ -454,6 +462,7 @@
         "N": 41,
         "mass_excess_keV": {"value": -65480.0, "uncertainty": 7.0, "status": "measured"},
         "atomic_mass_u": {"value": 78.929704692, "uncertainty": 7.967e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8523.8558, "uncertainty": 0.0939, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 2.25, "unit": "m", "uncertainty": 0.1, "status": "measured", "seconds": 135.0},
         "spin_parity": "3/2-*",
         "decay_modes": [
@@ -467,6 +476,7 @@
         "N": 42,
         "mass_excess_keV": {"value": -70311.0, "uncertainty": 3.0, "status": "measured"},
         "atomic_mass_u": {"value": 79.924517538, "uncertainty": 3.718e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8578.5966, "uncertainty": 0.0433, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 106.3, "unit": "m", "uncertainty": 1.5, "status": "measured", "seconds": 6378.0},
         "spin_parity": "0+",
         "decay_modes": [
@@ -480,6 +490,7 @@
         "N": 43,
         "mass_excess_keV": {"value": -71528.0, "uncertainty": 3.0, "status": "measured"},
         "atomic_mass_u": {"value": 80.923211393, "uncertainty": 3.358e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8587.3545, "uncertainty": 0.0386, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 22.3, "unit": "m", "uncertainty": 0.4, "status": "measured", "seconds": 1338.0},
         "spin_parity": "1/2-*",
         "decay_modes": [
@@ -516,6 +527,7 @@
         "N": 44,
         "mass_excess_keV": {"value": -76010.0, "uncertainty": 6.0, "status": "measured"},
         "atomic_mass_u": {"value": 81.918399845, "uncertainty": 6.432e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8635.719, "uncertainty": 0.0731, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 25.35, "unit": "d", "uncertainty": 0.03, "status": "measured", "seconds": 2190240.0},
         "spin_parity": "0+",
         "decay_modes": [
@@ -529,6 +541,7 @@
         "N": 45,
         "mass_excess_keV": {"value": -76798.0, "uncertainty": 7.0, "status": "measured"},
         "atomic_mass_u": {"value": 82.917554372, "uncertainty": 7.336e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8638.4076, "uncertainty": 0.0823, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 32.41, "unit": "h", "uncertainty": 0.03, "status": "measured", "seconds": 116676.0},
         "spin_parity": "7/2+*",
         "decay_modes": [
@@ -554,6 +567,7 @@
         "N": 46,
         "mass_excess_keV": {"value": -80649.6, "uncertainty": 1.2, "status": "measured"},
         "atomic_mass_u": {"value": 83.913419118, "uncertainty": 1.334e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8677.5132, "uncertainty": 0.0148, "status": "measured"},
         "half_life": {"kind": "stable"},
         "spin_parity": "0+",
         "decay_modes": [
@@ -568,6 +582,7 @@
         "N": 47,
         "mass_excess_keV": {"value": -81103.3, "uncertainty": 2.8, "status": "measured"},
         "atomic_mass_u": {"value": 84.912932041, "uncertainty": 3.02e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8675.7193, "uncertainty": 0.0331, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 64.846, "unit": "d", "uncertainty": 0.006, "status": "measured", "seconds": 5602690.0},
         "spin_parity": "9/2+*",
         "decay_modes": [
@@ -594,6 +609,7 @@
         "N": 48,
         "mass_excess_keV": {"value": -84523.1, "uncertainty": 0.005, "status": "measured"},
         "atomic_mass_u": {"value": 85.90926072473, "uncertainty": 5.63e-09, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8708.4566, "uncertainty": 0.0003, "status": "measured"},
         "half_life": {"kind": "stable"},
         "spin_parity": "0+",
         "decay_modes": [],
@@ -618,6 +634,7 @@
         "N": 49,
         "mass_excess_keV": {"value": -84880.076, "uncertainty": 0.005, "status": "measured"},
         "atomic_mass_u": {"value": 86.90887749454, "uncertainty": 5.5e-09, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8705.2363, "uncertainty": 0.0003, "status": "measured"},
         "half_life": {"kind": "stable"},
         "spin_parity": "9/2+*",
         "decay_modes": [],
@@ -643,6 +660,7 @@
         "N": 50,
         "mass_excess_keV": {"value": -87921.629, "uncertainty": 0.006, "status": "measured"},
         "atomic_mass_u": {"value": 87.905612253, "uncertainty": 6e-09, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8732.5958, "uncertainty": 0.0003, "status": "measured"},
         "half_life": {"kind": "stable"},
         "spin_parity": "0+",
         "decay_modes": [],
@@ -655,6 +673,7 @@
         "N": 51,
         "mass_excess_keV": {"value": -86209.03, "uncertainty": 0.09, "status": "measured"},
         "atomic_mass_u": {"value": 88.907450808, "uncertainty": 9.8e-08, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8705.923, "uncertainty": 0.0011, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 50.563, "unit": "d", "uncertainty": 0.025, "status": "measured", "seconds": 4368640.0},
         "spin_parity": "5/2+*",
         "decay_modes": [
@@ -668,6 +687,7 @@
         "N": 52,
         "mass_excess_keV": {"value": -85950.9, "uncertainty": 1.4, "status": "measured"},
         "atomic_mass_u": {"value": 89.90772787, "uncertainty": 1.555e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8696.0043, "uncertainty": 0.0161, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 28.91, "unit": "y", "uncertainty": 0.03, "status": "measured", "seconds": 912311000.0},
         "spin_parity": "0+",
         "decay_modes": [
@@ -681,6 +701,7 @@
         "N": 53,
         "mass_excess_keV": {"value": -83652.0, "uncertainty": 5.0, "status": "measured"},
         "atomic_mass_u": {"value": 90.910195942, "uncertainty": 5.853e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8663.8759, "uncertainty": 0.0599, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 9.65, "unit": "h", "uncertainty": 0.06, "status": "measured", "seconds": 34740.0},
         "spin_parity": "5/2+*",
         "decay_modes": [
@@ -694,6 +715,7 @@
         "N": 54,
         "mass_excess_keV": {"value": -82867.0, "uncertainty": 3.0, "status": "measured"},
         "atomic_mass_u": {"value": 91.911038222, "uncertainty": 3.675e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8648.907, "uncertainty": 0.0372, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 2.611, "unit": "h", "uncertainty": 0.017, "status": "measured", "seconds": 9399.6},
         "spin_parity": "0+",
         "decay_modes": [
@@ -707,6 +729,7 @@
         "N": 55,
         "mass_excess_keV": {"value": -80086.0, "uncertainty": 8.0, "status": "measured"},
         "atomic_mass_u": {"value": 92.914024314, "uncertainty": 8.109e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8612.7875, "uncertainty": 0.0812, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 7.43, "unit": "m", "uncertainty": 0.03, "status": "measured", "seconds": 445.8},
         "spin_parity": "5/2+*",
         "decay_modes": [
@@ -720,6 +743,7 @@
         "N": 56,
         "mass_excess_keV": {"value": -78845.7, "uncertainty": 1.7, "status": "measured"},
         "atomic_mass_u": {"value": 93.915355641, "uncertainty": 1.785e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8593.8344, "uncertainty": 0.0177, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 75.3, "unit": "s", "uncertainty": 0.2, "status": "measured", "seconds": 75.3},
         "spin_parity": "0+",
         "decay_modes": [
@@ -733,6 +757,7 @@
         "N": 57,
         "mass_excess_keV": {"value": -75117.0, "uncertainty": 6.0, "status": "measured"},
         "atomic_mass_u": {"value": 94.919358282, "uncertainty": 6.237e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8549.0875, "uncertainty": 0.0612, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 23.9, "unit": "s", "uncertainty": 0.14, "status": "measured", "seconds": 23.9},
         "spin_parity": "1/2+*",
         "decay_modes": [
@@ -746,6 +771,7 @@
         "N": 58,
         "mass_excess_keV": {"value": -72918.0, "uncertainty": 8.0, "status": "measured"},
         "atomic_mass_u": {"value": 95.921719045, "uncertainty": 9.089e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8521.2041, "uncertainty": 0.0882, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 1.059, "unit": "s", "uncertainty": 0.008, "status": "measured", "seconds": 1.059},
         "spin_parity": "0+",
         "decay_modes": [
@@ -760,6 +786,7 @@
         "N": 59,
         "mass_excess_keV": {"value": -68581.0, "uncertainty": 3.0, "status": "measured"},
         "atomic_mass_u": {"value": 96.926375621, "uncertainty": 3.633e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8471.8489, "uncertainty": 0.0349, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 432.0, "unit": "ms", "uncertainty": 4.0, "status": "measured", "seconds": 0.432},
         "spin_parity": "1/2+*",
         "decay_modes": [
@@ -797,6 +824,7 @@
         "N": 60,
         "mass_excess_keV": {"value": -66422.0, "uncertainty": 3.0, "status": "measured"},
         "atomic_mass_u": {"value": 97.928692636, "uncertainty": 3.463e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8445.7385, "uncertainty": 0.0329, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 653.0, "unit": "ms", "uncertainty": 2.0, "status": "measured", "seconds": 0.653},
         "spin_parity": "0+",
         "decay_modes": [
@@ -811,6 +839,7 @@
         "N": 61,
         "mass_excess_keV": {"value": -62519.0, "uncertainty": 5.0, "status": "measured"},
         "atomic_mass_u": {"value": 98.932883604, "uncertainty": 5.085e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8402.5235, "uncertainty": 0.0479, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 269.2, "unit": "ms", "uncertainty": 1.0, "status": "measured", "seconds": 0.2692},
         "spin_parity": "3/2+*",
         "decay_modes": [
@@ -825,6 +854,7 @@
         "N": 62,
         "mass_excess_keV": {"value": -59818.0, "uncertainty": 7.0, "status": "measured"},
         "atomic_mass_u": {"value": 99.93578327, "uncertainty": 7.426e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8372.2012, "uncertainty": 0.0692, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 202.1, "unit": "ms", "uncertainty": 1.7, "status": "measured", "seconds": 0.2021},
         "spin_parity": "0+",
         "decay_modes": [
@@ -851,6 +881,7 @@
         "N": 63,
         "mass_excess_keV": {"value": -55325.0, "uncertainty": 8.0, "status": "measured"},
         "atomic_mass_u": {"value": 100.940606264, "uncertainty": 9.103e-06, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8324.7411, "uncertainty": 0.084, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 113.7, "unit": "ms", "uncertainty": 1.7, "status": "measured", "seconds": 0.1137},
         "spin_parity": "(5/2-)",
         "decay_modes": [
@@ -865,6 +896,7 @@
         "N": 64,
         "mass_excess_keV": {"value": -52160.0, "uncertainty": 70.0, "status": "measured"},
         "atomic_mass_u": {"value": 101.944004679, "uncertainty": 7.2e-05, "status": "measured"},
+        "binding_energy_per_nucleon_keV": {"value": 8291.2213, "uncertainty": 0.6575, "status": "measured"},
         "half_life": {"kind": "radioactive", "value": 69.0, "unit": "ms", "uncertainty": 6.0, "status": "measured", "seconds": 0.069},
         "spin_parity": "0+",
         "decay_modes": [
@@ -878,6 +910,8 @@
         "A": 103,
         "N": 65,
         "mass_excess_keV": {"value": -47280.0, "uncertainty": 200.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 102.949243, "uncertainty": 0.000215, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8242.0, "uncertainty": 2.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 53.0, "unit": "ms", "uncertainty": 10.0, "status": "measured", "seconds": 0.053},
         "spin_parity": "5/2+#",
         "decay_modes": [
@@ -892,6 +926,8 @@
         "A": 104,
         "N": 66,
         "mass_excess_keV": {"value": -43760.0, "uncertainty": 300.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 103.953022, "uncertainty": 0.000322, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8206.0, "uncertainty": 3.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 50.6, "unit": "ms", "uncertainty": 4.2, "status": "measured", "seconds": 0.0506},
         "spin_parity": "0+",
         "decay_modes": [
@@ -906,6 +942,8 @@
         "A": 105,
         "N": 67,
         "mass_excess_keV": {"value": -38190.0, "uncertainty": 500.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 104.959001, "uncertainty": 0.000537, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8152.0, "uncertainty": 5.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 39.0, "unit": "ms", "uncertainty": 5.0, "status": "measured", "seconds": 0.039},
         "spin_parity": "5/2+#",
         "decay_modes": [
@@ -920,6 +958,8 @@
         "A": 106,
         "N": 68,
         "mass_excess_keV": {"value": -34300.0, "uncertainty": 600.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 105.963177, "uncertainty": 0.000644, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8114.0, "uncertainty": 6.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 21.0, "unit": "ms", "uncertainty": 8.0, "status": "measured", "seconds": 0.021},
         "spin_parity": "0+",
         "decay_modes": [
@@ -934,6 +974,8 @@
         "A": 107,
         "N": 69,
         "mass_excess_keV": {"value": -28250.0, "uncertainty": 700.0, "status": "systematics"},
+        "atomic_mass_u": {"value": 106.969672, "uncertainty": 0.000751, "status": "systematics"},
+        "binding_energy_per_nucleon_keV": {"value": 8057.0, "uncertainty": 7.0, "status": "systematics"},
         "half_life": {"kind": "radioactive", "value": 25.0, "unit": "ms", "uncertainty_text": ">400ns", "status": "systematics", "seconds": 0.025},
         "spin_parity": "1/2+#",
         "decay_modes": [

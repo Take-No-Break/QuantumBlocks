@@ -31,6 +31,13 @@
   --c-evaluated: #e3e6ea;
   --c-theoretical: #f8e3a8;
   --c-predicted: #f6c9c9;
+  /* Nuclear binding energy per nucleon: one sequential hue, light (weak) to strong (tight). */
+  --c-bind-0: #f1f4f8;
+  --c-bind-1: #dbe6f3;
+  --c-bind-2: #bcd2ec;
+  --c-bind-3: #9cbde4;
+  --c-bind-4: #7aa6db;
+  --c-bind-5: #5a8fd2;
   font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
 }
 
@@ -63,6 +70,12 @@
     --c-evaluated: #3a3f47;
     --c-theoretical: #5a4a1f;
     --c-predicted: #5a2f33;
+    --c-bind-0: #1d2229;
+    --c-bind-1: #1f2c3d;
+    --c-bind-2: #22385a;
+    --c-bind-3: #264672;
+    --c-bind-4: #2b558c;
+    --c-bind-5: #3466a8;
   }
 }
 
@@ -658,6 +671,12 @@ details summary {
 .c-quality-evaluated { background: var(--c-evaluated); }
 .c-quality-theoretical { background: var(--c-theoretical); }
 .c-quality-predicted { background: var(--c-predicted); }
+.c-binding-0to6 { background: var(--c-bind-0); }
+.c-binding-6to7_5 { background: var(--c-bind-1); }
+.c-binding-7_5to8 { background: var(--c-bind-2); }
+.c-binding-8to8_5 { background: var(--c-bind-3); }
+.c-binding-8_5to8_7 { background: var(--c-bind-4); }
+.c-binding-8_7up { background: var(--c-bind-5); }
 
 @media (max-width: 1100px) {
   .app {
