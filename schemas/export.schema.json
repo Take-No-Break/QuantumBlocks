@@ -85,7 +85,7 @@
     "elementSummary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["symbol", "Z", "name_en", "configuration", "configuration_status", "configuration_source", "term_symbol", "term_source", "unpaired_electrons", "total_spin_S", "multiplicity", "spin_source", "valence_electrons", "valence_capacity", "valence_subshells", "glyph_corners", "empty_slots", "has_stable_isotope", "most_abundant_isotope"],
+      "required": ["symbol", "Z", "name_en", "configuration", "configuration_status", "configuration_source", "term_symbol", "term_source", "unpaired_electrons", "total_spin_S", "multiplicity", "spin_source", "valence_electrons", "valence_capacity", "valence_subshells", "glyph_corners", "empty_slots", "standard_atomic_weight", "atomic_weight_scale", "has_stable_isotope", "most_abundant_isotope"],
       "properties": {
         "symbol": { "type": "string" },
         "Z": { "type": "integer", "minimum": 1, "maximum": 118 },
@@ -109,6 +109,8 @@
           "properties": { "valence": { "type": "integer", "minimum": 0 }, "slots": { "type": "integer", "minimum": 1 } }
         },
         "empty_slots": { "type": "integer", "minimum": 0 },
+        "standard_atomic_weight": { "$ref": "element.schema.json#/properties/standard_atomic_weight" },
+        "atomic_weight_scale": { "const": "relative to m(12C)/12 (CIAAW standard atomic weight, dimensionless)" },
         "has_stable_isotope": { "type": "boolean" },
         "most_abundant_isotope": {
           "anyOf": [

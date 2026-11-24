@@ -124,17 +124,25 @@ claude mcp add quantumblocks --env QB_COMPUTE_URL=http://127.0.0.1:8765 -- node 
 codex mcp add quantumblocks --env QB_COMPUTE_URL=http://127.0.0.1:8765 -- node /absolute/path/to/QuantumBlocks/services/mcp/src/index.ts
 ```
 
-Then raise the tool timeout for compute in `~/.codex/config.toml` (the default is 60 s):
+Then raise the tool timeout for compute in `~/.codex/config.toml` (the default is 60 s). Give `QB_EXPORT_DIR` as an absolute path, so that exports land in the repository wherever Codex was started. On Windows, use single-quoted TOML strings for paths:
 
 ```toml
 [mcp_servers.quantumblocks]
 command = "node"
-args = ["/absolute/path/to/QuantumBlocks/services/mcp/src/index.ts"]
+args = ['D:\QuantumBlocks\services\mcp\src\index.ts']
 tool_timeout_sec = 600
+startup_timeout_sec = 30
 
 [mcp_servers.quantumblocks.env]
 QB_COMPUTE_URL = "http://127.0.0.1:8765"
+QB_EXPORT_DIR = 'D:\QuantumBlocks\quantumblocks-exports'
 ```
+
+`codex mcp list` shows the server once it is registered.
+
+**T3 Code** runs the Claude Code and Codex CLIs, so it uses the same registrations: `.mcp.json` for Claude when the thread runs in the repository folder, and `~/.codex/config.toml` for Codex.
+
+For studies that use these tools, see [research/README.md](../research/README.md).
 
 ## CLI
 

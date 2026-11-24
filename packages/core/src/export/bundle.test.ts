@@ -87,6 +87,8 @@ describe("element bundle: O", () => {
     expect(s.configuration).toBe("[He] 2s2 2p4");
     expect(s.term_symbol).toBe("3P2");
     expect(s.most_abundant_isotope).toMatchObject({ A: 16, stable: true });
+    expect(s.standard_atomic_weight).toMatchObject({ kind: "interval", lower: 15.99903, upper: 15.99977, source: "ciaaw" });
+    expect(s.atomic_weight_scale).toMatch(/12C/);
     expect(s.most_abundant_isotope.natural_abundance_percent).toBeGreaterThan(99.7);
     const px = data.orbitals.find((o: { label: string }) => o.label === "2p_x");
     expect(px).toMatchObject({ radial_nodes: 0, angular_nodes: 1, zeff: { value: 4.55, method: "slater-1930" } });
