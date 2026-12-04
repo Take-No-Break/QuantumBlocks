@@ -20,6 +20,7 @@ QuantumBlocks is a web app that runs on your own PC; it is not hosted on the int
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup from a fresh clone, tests and the pull-request workflow |
 | [AGENTS.md](AGENTS.md) | Conventions for AI agents (Codex / GPT) and contributors |
 | [docs/AI_AGENTS.md](docs/AI_AGENTS.md) | For AI agents using QuantumBlocks: export bundles, the MCP server and the CLI |
+| [research/](research/README.md) | Research workspace: studies done with QuantumBlocks by people and AI assistants (Claude, GPT), cross-checked |
 | [CLAUDE.md](CLAUDE.md) | Conventions for Claude |
 
 Usage: personal, non-commercial research. Code license: MIT ([LICENSE](LICENSE)); third-party data keeps its own terms. All third-party work is attributed in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).

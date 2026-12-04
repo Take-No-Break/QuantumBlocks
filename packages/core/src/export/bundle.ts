@@ -120,6 +120,9 @@ function fileLabel(label: string): string {
   return label.replace(/[_()]/g, "");
 }
 
+/** The scale of every standard atomic weight: carbon-12 = 12 exactly (not hydrogen = 1). */
+export const ATOMIC_WEIGHT_SCALE = "relative to m(12C)/12 (CIAAW standard atomic weight, dimensionless)";
+
 function elementSummary(element: ElementRecord, valence: GlyphLayout, slots: GlyphLayout) {
   const gs = element.ground_state;
   const natural = element.isotopes.nuclides
@@ -144,6 +147,10 @@ function elementSummary(element: ElementRecord, valence: GlyphLayout, slots: Gly
     valence_subshells: element.glyph.valence_subshells,
     glyph_corners: { valence: valence.corners.length, slots: slots.corners.length },
     empty_slots: slots.corners.filter((c) => c.spin === undefined).length,
+    // The CIAAW record as stored (value or interval, abridged value, notes, source): an interval is
+    // the natural variation of isotopic composition, not a measurement error.
+    standard_atomic_weight: element.standard_atomic_weight,
+    atomic_weight_scale: ATOMIC_WEIGHT_SCALE,
     has_stable_isotope: element.isotopes.has_stable_isotope,
     most_abundant_isotope: top
       ? {

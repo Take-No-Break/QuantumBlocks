@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "m(1H) / u": 1.007825031898,
+    "m(12C) / u": 12,
+    "m(56Fe) / u": 55.934935537,
+    "Ar(H) standard atomic weight": "[1.007 84, 1.008 11]",
+    "Ar(H) abridged": 1.008,
+    "sources": {
+      "masses": "ame2020",
+      "standard atomic weight": "ciaaw"
+    },
+    "m(n) / u (2022 CODATA)": 1.00866491606
+  },
+  "scale change": {
+    "factor 1/Ar(H) (natural hydrogen, abridged)": 0.9920634920634921,
+    "percent smaller on the H = 1 scale (natural H)": 0.7936507936507908,
+    "percent smaller on the 1H = 1 scale": 0.7764276189154984,
+    "12 x m(1H) / u": 12.093900382775999,
+    "12C on the 1H = 1 scale": 11.90682868573014,
+    "56Fe on the 1H = 1 scale": 55.500641248868156
+  },
+  "binding energy of 12C": {
+    "parts 6 m(1H) + 6 m(n) / u": 12.098939687748,
+    "mass defect / u": 0.09893968774800044,
+    "mass defect / percent of parts": 0.8177550289649909,
+    "binding energy / MeV": 92.16173576116033,
+    "binding energy per nucleon / MeV": 7.6801446467633605
+  },
+  "electron binding correction": {
+    "B_e(C), sum of 6 ionization energies / eV": 1030.1084987899999,
+    "B_e(H) / eV": 13.598434599702,
+    "B_e(C) - 6 B_e(H) / eV": 948.5178911917878,
+    "nuclear binding energy of 12C / MeV": 92.16078724326914,
+    "source": "nist-asd"
+  }
+}

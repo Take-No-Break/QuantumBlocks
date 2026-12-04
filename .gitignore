@@ -15,3 +15,7 @@ Thumbs.db
 *.egg-info/
 # Default output directory of the MCP server and CLI export tool (QB_EXPORT_DIR)
 /quantumblocks-exports/
+# Large export files in research studies (exported again from the recorded tool calls)
+/research/**/bundles/**/*.cube
+/research/**/bundles/**/*.glb
+/research/**/bundles/**/*.zip

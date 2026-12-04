@@ -8,7 +8,7 @@ QuantumBlocks — browser-based quantum-chemistry calculator. The source of trut
 
 Setup and the pull-request workflow are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-To *use* QuantumBlocks as an AI agent (export bundles, MCP server, CLI), read [docs/AI_AGENTS.md](docs/AI_AGENTS.md).
+To *use* QuantumBlocks as an AI agent (export bundles, MCP server, CLI), read [docs/AI_AGENTS.md](docs/AI_AGENTS.md). Research studies done with these tools live in [research/](research/README.md), with their own rules for sources, reproduction and cross-checks.
 
 ## Rules
 
