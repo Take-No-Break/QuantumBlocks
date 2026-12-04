@@ -11,6 +11,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 1.008, "uncertainty": 0.0002, "text": "1.0080 ± 0.0002"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 1,
+        "nuclide": "1H",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 0.0, "uncertainty": 0.0, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 2,
       "file": "elements/001-H.json"
@@ -25,6 +32,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 4.0026, "uncertainty": 0.0001, "text": "4.0026 ± 0.0001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 4,
+        "nuclide": "4He",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7073.9156, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 2,
       "file": "elements/002-He.json"
@@ -39,6 +53,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 6.94, "uncertainty": 0.06, "text": "6.94 ± 0.06"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 7,
+        "nuclide": "7Li",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 5606.4401, "uncertainty": 0.0006, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 8,
       "file": "elements/003-Li.json"
@@ -53,6 +74,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 9.0122, "uncertainty": 0.0001, "text": "9.0122 ± 0.0001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 9,
+        "nuclide": "9Be",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 6462.6693, "uncertainty": 0.0085, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 8,
       "file": "elements/004-Be.json"
@@ -67,6 +95,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 10.81, "uncertainty": 0.02, "text": "10.81 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 11,
+        "nuclide": "11B",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 6927.7323, "uncertainty": 0.0011, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 8,
       "file": "elements/005-B.json"
@@ -81,6 +116,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 12.011, "uncertainty": 0.002, "text": "12.011 ± 0.002"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 12,
+        "nuclide": "12C",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7680.1446, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 8,
       "file": "elements/006-C.json"
@@ -95,6 +137,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 14.007, "uncertainty": 0.001, "text": "14.007 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 14,
+        "nuclide": "14N",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7475.6148, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 8,
       "file": "elements/007-N.json"
@@ -109,6 +158,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 15.999, "uncertainty": 0.001, "text": "15.999 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 16,
+        "nuclide": "16O",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7976.2072, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 8,
       "file": "elements/008-O.json"
@@ -123,6 +179,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 18.998, "uncertainty": 0.001, "text": "18.998 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 19,
+        "nuclide": "19F",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7779.0192, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 8,
       "file": "elements/009-F.json"
@@ -137,6 +200,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 20.18, "uncertainty": 0.001, "text": "20.180 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 20,
+        "nuclide": "20Ne",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8032.2412, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 8,
       "file": "elements/010-Ne.json"
@@ -151,6 +221,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 22.99, "uncertainty": 0.001, "text": "22.990 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 23,
+        "nuclide": "23Na",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8111.4936, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 8,
       "file": "elements/011-Na.json"
@@ -165,6 +242,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 24.305, "uncertainty": 0.002, "text": "24.305 ± 0.002"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 24,
+        "nuclide": "24Mg",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8260.7103, "uncertainty": 0.0006, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 8,
       "file": "elements/012-Mg.json"
@@ -179,6 +263,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 26.982, "uncertainty": 0.001, "text": "26.982 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 27,
+        "nuclide": "27Al",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8331.5533, "uncertainty": 0.0018, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 8,
       "file": "elements/013-Al.json"
@@ -193,6 +284,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 28.085, "uncertainty": 0.001, "text": "28.085 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 28,
+        "nuclide": "28Si",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8447.7445, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 8,
       "file": "elements/014-Si.json"
@@ -207,6 +305,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 30.974, "uncertainty": 0.001, "text": "30.974 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 31,
+        "nuclide": "31P",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8481.1677, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 8,
       "file": "elements/015-P.json"
@@ -221,6 +326,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 32.06, "uncertainty": 0.02, "text": "32.06 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 32,
+        "nuclide": "32S",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8493.1301, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 8,
       "file": "elements/016-S.json"
@@ -235,6 +347,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 35.45, "uncertainty": 0.01, "text": "35.45 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 35,
+        "nuclide": "35Cl",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8520.279, "uncertainty": 0.001, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 8,
       "file": "elements/017-Cl.json"
@@ -249,6 +368,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 39.95, "uncertainty": 0.16, "text": "39.95 ± 0.16"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 40,
+        "nuclide": "40Ar",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8595.2594, "uncertainty": 0.0002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 8,
       "file": "elements/018-Ar.json"
@@ -263,6 +389,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 39.098, "uncertainty": 0.001, "text": "39.098 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 39,
+        "nuclide": "39K",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8557.0258, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 8,
       "file": "elements/019-K.json"
@@ -277,6 +410,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 40.078, "uncertainty": 0.004, "text": "40.078 ± 0.004"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 40,
+        "nuclide": "40Ca",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8551.3046, "uncertainty": 0.0006, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 8,
       "file": "elements/020-Ca.json"
@@ -291,6 +431,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 44.956, "uncertainty": 0.001, "text": "44.956 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 45,
+        "nuclide": "45Sc",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8618.941, "uncertainty": 0.0147, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 18,
       "file": "elements/021-Sc.json"
@@ -305,6 +452,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 47.867, "uncertainty": 0.001, "text": "47.867 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 48,
+        "nuclide": "48Ti",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8723.0122, "uncertainty": 0.0016, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 18,
       "file": "elements/022-Ti.json"
@@ -319,6 +473,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 50.942, "uncertainty": 0.001, "text": "50.942 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 51,
+        "nuclide": "51V",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8742.0852, "uncertainty": 0.0019, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 18,
       "file": "elements/023-V.json"
@@ -333,6 +494,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 51.996, "uncertainty": 0.001, "text": "51.996 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 52,
+        "nuclide": "52Cr",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8775.9946, "uncertainty": 0.0022, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 18,
       "file": "elements/024-Cr.json"
@@ -347,6 +515,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 54.938, "uncertainty": 0.001, "text": "54.938 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 55,
+        "nuclide": "55Mn",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8765.0247, "uncertainty": 0.0047, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 18,
       "file": "elements/025-Mn.json"
@@ -361,6 +536,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 55.845, "uncertainty": 0.002, "text": "55.845 ± 0.002"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 56,
+        "nuclide": "56Fe",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8790.3563, "uncertainty": 0.0048, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 18,
       "file": "elements/026-Fe.json"
@@ -375,6 +557,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 58.933, "uncertainty": 0.001, "text": "58.933 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 59,
+        "nuclide": "59Co",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8768.0379, "uncertainty": 0.0067, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 9,
       "valence_capacity": 18,
       "file": "elements/027-Co.json"
@@ -389,6 +578,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 58.693, "uncertainty": 0.001, "text": "58.693 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 58,
+        "nuclide": "58Ni",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8732.0621, "uncertainty": 0.006, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 10,
       "valence_capacity": 18,
       "file": "elements/028-Ni.json"
@@ -403,6 +599,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 63.546, "uncertainty": 0.003, "text": "63.546 ± 0.003"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 63,
+        "nuclide": "63Cu",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8752.1404, "uncertainty": 0.0068, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 11,
       "valence_capacity": 18,
       "file": "elements/029-Cu.json"
@@ -417,6 +620,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 65.38, "uncertainty": 0.02, "text": "65.38 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 64,
+        "nuclide": "64Zn",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8735.9057, "uncertainty": 0.0101, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 12,
       "valence_capacity": 18,
       "file": "elements/030-Zn.json"
@@ -431,6 +641,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 69.723, "uncertainty": 0.001, "text": "69.723 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 69,
+        "nuclide": "69Ga",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8724.5798, "uncertainty": 0.0174, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 8,
       "file": "elements/031-Ga.json"
@@ -445,6 +662,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 72.63, "uncertainty": 0.008, "text": "72.630 ± 0.008"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 74,
+        "nuclide": "74Ge",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8725.2011, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 8,
       "file": "elements/032-Ge.json"
@@ -459,6 +683,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 74.922, "uncertainty": 0.001, "text": "74.922 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 75,
+        "nuclide": "75As",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8700.8748, "uncertainty": 0.0118, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 8,
       "file": "elements/033-As.json"
@@ -473,6 +704,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 78.971, "uncertainty": 0.008, "text": "78.971 ± 0.008"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 80,
+        "nuclide": "80Se",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8710.8142, "uncertainty": 0.0118, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 8,
       "file": "elements/034-Se.json"
@@ -487,6 +725,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 79.904, "uncertainty": 0.003, "text": "79.904 ± 0.003"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 79,
+        "nuclide": "79Br",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8687.5956, "uncertainty": 0.0127, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 8,
       "file": "elements/035-Br.json"
@@ -501,6 +746,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 83.798, "uncertainty": 0.002, "text": "83.798 ± 0.002"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 84,
+        "nuclide": "84Kr",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8717.4473, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 8,
       "file": "elements/036-Kr.json"
@@ -515,6 +767,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 85.468, "uncertainty": 0.001, "text": "85.468 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 85,
+        "nuclide": "85Rb",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8697.4416, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 8,
       "file": "elements/037-Rb.json"
@@ -529,6 +788,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 87.62, "uncertainty": 0.01, "text": "87.62 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 88,
+        "nuclide": "88Sr",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8732.5958, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 8,
       "file": "elements/038-Sr.json"
@@ -543,6 +809,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 88.906, "uncertainty": 0.001, "text": "88.906 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 89,
+        "nuclide": "89Y",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8714.011, "uncertainty": 0.0038, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 18,
       "file": "elements/039-Y.json"
@@ -557,6 +830,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 91.222, "uncertainty": 0.003, "text": "91.222 ± 0.003"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 90,
+        "nuclide": "90Zr",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8709.9699, "uncertainty": 0.0013, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 18,
       "file": "elements/040-Zr.json"
@@ -571,6 +851,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 92.906, "uncertainty": 0.001, "text": "92.906 ± 0.001"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 93,
+        "nuclide": "93Nb",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8664.1849, "uncertainty": 0.016, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 18,
       "file": "elements/041-Nb.json"
@@ -585,6 +872,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 95.95, "uncertainty": 0.01, "text": "95.95 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 98,
+        "nuclide": "98Mo",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8635.1691, "uncertainty": 0.0018, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 18,
       "file": "elements/042-Mo.json"
@@ -598,6 +892,13 @@
       "configuration": "[Kr] 4d5 5s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 97,
+        "nuclide": "97Tc",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 8623.7254, "uncertainty": 0.0425, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 18,
       "file": "elements/043-Tc.json"
@@ -612,6 +913,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 101.07, "uncertainty": 0.02, "text": "101.07 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 102,
+        "nuclide": "102Ru",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8607.4275, "uncertainty": 0.0041, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 18,
       "file": "elements/044-Ru.json"
@@ -626,6 +934,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 102.91, "uncertainty": 0.01, "text": "102.91 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 103,
+        "nuclide": "103Rh",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8584.1927, "uncertainty": 0.0223, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 9,
       "valence_capacity": 18,
       "file": "elements/045-Rh.json"
@@ -640,6 +955,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 106.42, "uncertainty": 0.01, "text": "106.42 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 106,
+        "nuclide": "106Pd",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8579.9934, "uncertainty": 0.0104, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 10,
       "valence_capacity": 18,
       "file": "elements/046-Pd.json"
@@ -654,6 +976,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 107.87, "uncertainty": 0.01, "text": "107.87 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 107,
+        "nuclide": "107Ag",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8553.9012, "uncertainty": 0.0223, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 11,
       "valence_capacity": 18,
       "file": "elements/047-Ag.json"
@@ -668,6 +997,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 112.41, "uncertainty": 0.01, "text": "112.41 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 114,
+        "nuclide": "114Cd",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8531.5135, "uncertainty": 0.0024, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 12,
       "valence_capacity": 18,
       "file": "elements/048-Cd.json"
@@ -682,6 +1018,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 114.82, "uncertainty": 0.01, "text": "114.82 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 115,
+        "nuclide": "115In",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8516.5472, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 8,
       "file": "elements/049-In.json"
@@ -696,6 +1039,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 118.71, "uncertainty": 0.01, "text": "118.71 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 120,
+        "nuclide": "120Sn",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8504.488, "uncertainty": 0.0077, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 8,
       "file": "elements/050-Sn.json"
@@ -710,6 +1060,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 121.76, "uncertainty": 0.01, "text": "121.76 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 121,
+        "nuclide": "121Sb",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8482.0574, "uncertainty": 0.0207, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 8,
       "file": "elements/051-Sb.json"
@@ -724,6 +1081,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 127.6, "uncertainty": 0.03, "text": "127.60 ± 0.03"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 130,
+        "nuclide": "130Te",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8430.3251, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 8,
       "file": "elements/052-Te.json"
@@ -738,6 +1102,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 126.9, "uncertainty": 0.01, "text": "126.90 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 127,
+        "nuclide": "127I",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8445.482, "uncertainty": 0.0285, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 8,
       "file": "elements/053-I.json"
@@ -752,6 +1123,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 131.29, "uncertainty": 0.01, "text": "131.29 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 132,
+        "nuclide": "132Xe",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8427.6229, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 8,
       "file": "elements/054-Xe.json"
@@ -766,6 +1144,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 132.91, "uncertainty": 0.01, "text": "132.91 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 133,
+        "nuclide": "133Cs",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8409.9786, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 8,
       "file": "elements/055-Cs.json"
@@ -780,6 +1165,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 137.33, "uncertainty": 0.01, "text": "137.33 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 138,
+        "nuclide": "138Ba",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8393.4222, "uncertainty": 0.0018, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 8,
       "file": "elements/056-Ba.json"
@@ -794,6 +1186,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 138.91, "uncertainty": 0.01, "text": "138.91 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 139,
+        "nuclide": "139La",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8377.9987, "uncertainty": 0.0044, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 32,
       "file": "elements/057-La.json"
@@ -808,6 +1207,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 140.12, "uncertainty": 0.01, "text": "140.12 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 140,
+        "nuclide": "140Ce",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8376.3045, "uncertainty": 0.0094, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 32,
       "file": "elements/058-Ce.json"
@@ -822,6 +1228,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 140.91, "uncertainty": 0.01, "text": "140.91 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 141,
+        "nuclide": "141Pr",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8353.9852, "uncertainty": 0.0106, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 32,
       "file": "elements/059-Pr.json"
@@ -836,6 +1249,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 144.24, "uncertainty": 0.01, "text": "144.24 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 142,
+        "nuclide": "142Nd",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8346.031, "uncertainty": 0.0088, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 32,
       "file": "elements/060-Nd.json"
@@ -849,6 +1269,13 @@
       "configuration": "[Xe] 4f5 6s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 145,
+        "nuclide": "145Pm",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 8302.6583, "uncertainty": 0.0193, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 32,
       "file": "elements/061-Pm.json"
@@ -863,6 +1290,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 150.36, "uncertainty": 0.02, "text": "150.36 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 152,
+        "nuclide": "152Sm",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8244.0645, "uncertainty": 0.0067, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 32,
       "file": "elements/062-Sm.json"
@@ -877,6 +1311,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 151.96, "uncertainty": 0.01, "text": "151.96 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 153,
+        "nuclide": "153Eu",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8228.7011, "uncertainty": 0.0077, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 9,
       "valence_capacity": 32,
       "file": "elements/063-Eu.json"
@@ -891,6 +1332,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 157.25, "uncertainty": 0.01, "text": "157.25 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 158,
+        "nuclide": "158Gd",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8201.8229, "uncertainty": 0.0062, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 10,
       "valence_capacity": 32,
       "file": "elements/064-Gd.json"
@@ -905,6 +1353,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 158.93, "uncertainty": 0.01, "text": "158.93 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 159,
+        "nuclide": "159Tb",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8188.8025, "uncertainty": 0.0069, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 11,
       "valence_capacity": 32,
       "file": "elements/065-Tb.json"
@@ -919,6 +1374,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 162.5, "uncertainty": 0.01, "text": "162.50 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 164,
+        "nuclide": "164Dy",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8158.7129, "uncertainty": 0.0042, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 12,
       "valence_capacity": 32,
       "file": "elements/066-Dy.json"
@@ -933,6 +1395,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 164.93, "uncertainty": 0.01, "text": "164.93 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 165,
+        "nuclide": "165Ho",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8146.9591, "uncertainty": 0.0048, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 13,
       "valence_capacity": 32,
       "file": "elements/067-Ho.json"
@@ -947,6 +1416,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 167.26, "uncertainty": 0.01, "text": "167.26 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 166,
+        "nuclide": "166Er",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8141.9479, "uncertainty": 0.002, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 14,
       "valence_capacity": 32,
       "file": "elements/068-Er.json"
@@ -961,6 +1437,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 168.93, "uncertainty": 0.01, "text": "168.93 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 169,
+        "nuclide": "169Tm",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8114.4702, "uncertainty": 0.0044, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 15,
       "valence_capacity": 32,
       "file": "elements/069-Tm.json"
@@ -975,6 +1458,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 173.05, "uncertainty": 0.02, "text": "173.05 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 174,
+        "nuclide": "174Yb",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8083.8481, "uncertainty": 0.0003, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 16,
       "valence_capacity": 32,
       "file": "elements/070-Yb.json"
@@ -989,6 +1479,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 174.97, "uncertainty": 0.01, "text": "174.97 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 175,
+        "nuclide": "175Lu",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8069.1412, "uncertainty": 0.0069, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 18,
       "file": "elements/071-Lu.json"
@@ -1003,6 +1500,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 178.49, "uncertainty": 0.01, "text": "178.49 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 180,
+        "nuclide": "180Hf",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8034.9319, "uncertainty": 0.0079, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 18,
       "file": "elements/072-Hf.json"
@@ -1017,6 +1521,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 180.95, "uncertainty": 0.01, "text": "180.95 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 181,
+        "nuclide": "181Ta",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8023.405, "uncertainty": 0.0087, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 18,
       "file": "elements/073-Ta.json"
@@ -1031,6 +1542,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 183.84, "uncertainty": 0.01, "text": "183.84 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 184,
+        "nuclide": "184W",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 8005.0777, "uncertainty": 0.004, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 18,
       "file": "elements/074-W.json"
@@ -1045,6 +1563,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 186.21, "uncertainty": 0.01, "text": "186.21 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 187,
+        "nuclide": "187Re",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7977.9519, "uncertainty": 0.0039, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 18,
       "file": "elements/075-Re.json"
@@ -1059,6 +1584,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 190.23, "uncertainty": 0.03, "text": "190.23 ± 0.03"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 192,
+        "nuclide": "192Os",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7948.526, "uncertainty": 0.0121, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 18,
       "file": "elements/076-Os.json"
@@ -1073,6 +1605,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 192.22, "uncertainty": 0.01, "text": "192.22 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 193,
+        "nuclide": "193Ir",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7938.1346, "uncertainty": 0.0069, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 9,
       "valence_capacity": 18,
       "file": "elements/077-Ir.json"
@@ -1087,6 +1626,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 195.08, "uncertainty": 0.02, "text": "195.08 ± 0.02"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 195,
+        "nuclide": "195Pt",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7926.553, "uncertainty": 0.0026, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 10,
       "valence_capacity": 18,
       "file": "elements/078-Pt.json"
@@ -1101,6 +1647,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 196.97, "uncertainty": 0.01, "text": "196.97 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 197,
+        "nuclide": "197Au",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7915.6548, "uncertainty": 0.0028, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 11,
       "valence_capacity": 18,
       "file": "elements/079-Au.json"
@@ -1115,6 +1668,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 200.59, "uncertainty": 0.01, "text": "200.59 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 202,
+        "nuclide": "202Hg",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7896.8505, "uncertainty": 0.0035, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 12,
       "valence_capacity": 18,
       "file": "elements/080-Hg.json"
@@ -1129,6 +1689,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 204.38, "uncertainty": 0.01, "text": "204.38 ± 0.01"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 205,
+        "nuclide": "205Tl",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7878.3946, "uncertainty": 0.006, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 8,
       "file": "elements/081-Tl.json"
@@ -1143,6 +1710,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 207.2, "uncertainty": 1.1, "text": "207.2 ± 1.1"},
       "has_stable_isotope": true,
+      "representative_nuclide": {
+        "A": 208,
+        "nuclide": "208Pb",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7867.453, "uncertainty": 0.0055, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 8,
       "file": "elements/082-Pb.json"
@@ -1157,6 +1731,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 208.98, "uncertainty": 0.01, "text": "208.98 ± 0.01"},
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 209,
+        "nuclide": "209Bi",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7847.9869, "uncertainty": 0.0065, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 8,
       "file": "elements/083-Bi.json"
@@ -1170,6 +1751,13 @@
       "configuration": "[Xe] 4f14 5d10 6s2 6p4",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 209,
+        "nuclide": "209Po",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7835.1882, "uncertainty": 0.0085, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 8,
       "file": "elements/084-Po.json"
@@ -1183,6 +1771,13 @@
       "configuration": "[Xe] 4f14 5d10 6s2 6p5",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 210,
+        "nuclide": "210At",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7811.6638, "uncertainty": 0.0366, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 8,
       "file": "elements/085-At.json"
@@ -1196,6 +1791,13 @@
       "configuration": "[Xe] 4f14 5d10 6s2 6p6",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 222,
+        "nuclide": "222Rn",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7694.4991, "uncertainty": 0.0088, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 8,
       "file": "elements/086-Rn.json"
@@ -1209,6 +1811,13 @@
       "configuration": "[Rn] 7s1",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 223,
+        "nuclide": "223Fr",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7683.6655, "uncertainty": 0.0087, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 1,
       "valence_capacity": 8,
       "file": "elements/087-Fr.json"
@@ -1222,6 +1831,13 @@
       "configuration": "[Rn] 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 226,
+        "nuclide": "226Ra",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7661.9636, "uncertainty": 0.0085, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 2,
       "valence_capacity": 8,
       "file": "elements/088-Ra.json"
@@ -1235,6 +1851,13 @@
       "configuration": "[Rn] 6d1 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 227,
+        "nuclide": "227Ac",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7650.7084, "uncertainty": 0.0085, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 32,
       "file": "elements/089-Ac.json"
@@ -1249,6 +1872,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 232.04, "uncertainty": 0.01, "text": "232.04 ± 0.01"},
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 232,
+        "nuclide": "232Th",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7615.0338, "uncertainty": 0.0061, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 32,
       "file": "elements/090-Th.json"
@@ -1263,6 +1893,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 231.04, "uncertainty": 0.01, "text": "231.04 ± 0.01"},
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 231,
+        "nuclide": "231Pa",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7618.4267, "uncertainty": 0.0077, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 32,
       "file": "elements/091-Pa.json"
@@ -1277,6 +1914,13 @@
       "configuration_status": "evaluated",
       "abridged_atomic_weight": {"value": 238.03, "uncertainty": 0.01, "text": "238.03 ± 0.01"},
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 238,
+        "nuclide": "238U",
+        "basis": "most-abundant",
+        "binding_energy_per_nucleon_keV": {"value": 7570.1262, "uncertainty": 0.0063, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 32,
       "file": "elements/092-U.json"
@@ -1290,6 +1934,13 @@
       "configuration": "[Rn] 5f4 6d1 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 237,
+        "nuclide": "237Np",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7574.9895, "uncertainty": 0.0047, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 32,
       "file": "elements/093-Np.json"
@@ -1303,6 +1954,13 @@
       "configuration": "[Rn] 5f6 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 244,
+        "nuclide": "244Pu",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7524.8154, "uncertainty": 0.0096, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 32,
       "file": "elements/094-Pu.json"
@@ -1316,6 +1974,13 @@
       "configuration": "[Rn] 5f7 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 243,
+        "nuclide": "243Am",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7530.1742, "uncertainty": 0.0057, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 9,
       "valence_capacity": 32,
       "file": "elements/095-Am.json"
@@ -1329,6 +1994,13 @@
       "configuration": "[Rn] 5f7 6d1 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 247,
+        "nuclide": "247Cm",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7501.9318, "uncertainty": 0.0154, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 10,
       "valence_capacity": 32,
       "file": "elements/096-Cm.json"
@@ -1342,6 +2014,13 @@
       "configuration": "[Rn] 5f9 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 247,
+        "nuclide": "247Bk",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7498.9408, "uncertainty": 0.021, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 11,
       "valence_capacity": 32,
       "file": "elements/097-Bk.json"
@@ -1355,6 +2034,13 @@
       "configuration": "[Rn] 5f10 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 251,
+        "nuclide": "251Cf",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7470.5014, "uncertainty": 0.0155, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 12,
       "valence_capacity": 32,
       "file": "elements/098-Cf.json"
@@ -1368,6 +2054,13 @@
       "configuration": "[Rn] 5f11 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 252,
+        "nuclide": "252Es",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7457.2428, "uncertainty": 0.1986, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 13,
       "valence_capacity": 32,
       "file": "elements/099-Es.json"
@@ -1381,6 +2074,13 @@
       "configuration": "[Rn] 5f12 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 257,
+        "nuclide": "257Fm",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7422.1942, "uncertainty": 0.0169, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 14,
       "valence_capacity": 32,
       "file": "elements/100-Fm.json"
@@ -1394,6 +2094,13 @@
       "configuration": "[Rn] 5f13 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 258,
+        "nuclide": "258Md",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7409.6615, "uncertainty": 0.0135, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 15,
       "valence_capacity": 32,
       "file": "elements/101-Md.json"
@@ -1407,6 +2114,13 @@
       "configuration": "[Rn] 5f14 7s2",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 259,
+        "nuclide": "259No",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7399.9714, "uncertainty": 0.0246, "status": "measured"},
+        "source": "ame2020"
+      },
       "valence_electrons": 16,
       "valence_capacity": 32,
       "file": "elements/102-No.json"
@@ -1420,6 +2134,13 @@
       "configuration": "[Rn] 5f14 7s2 7p1",
       "configuration_status": "evaluated",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 266,
+        "nuclide": "266Lr",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7349.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 18,
       "file": "elements/103-Lr.json"
@@ -1433,6 +2154,13 @@
       "configuration": "[Rn] 5f14 6d2 7s2",
       "configuration_status": "theoretical",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 267,
+        "nuclide": "267Rf",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7342.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 18,
       "file": "elements/104-Rf.json"
@@ -1446,6 +2174,13 @@
       "configuration": "[Rn] 5f14 6d3 7s2",
       "configuration_status": "theoretical",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 268,
+        "nuclide": "268Db",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7328.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 18,
       "file": "elements/105-Db.json"
@@ -1459,6 +2194,13 @@
       "configuration": "[Rn] 5f14 6d4 7s2",
       "configuration_status": "theoretical",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 269,
+        "nuclide": "269Sg",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7318.0, "uncertainty": 1.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 18,
       "file": "elements/106-Sg.json"
@@ -1472,6 +2214,13 @@
       "configuration": "[Rn] 5f14 6d5 7s2",
       "configuration_status": "theoretical",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 270,
+        "nuclide": "270Bh",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7301.0, "uncertainty": 1.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 18,
       "file": "elements/107-Bh.json"
@@ -1485,6 +2234,13 @@
       "configuration": "[Rn] 5f14 6d6 7s2",
       "configuration_status": "theoretical",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 269,
+        "nuclide": "269Hs",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7294.0, "uncertainty": 0.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 18,
       "file": "elements/108-Hs.json"
@@ -1498,6 +2254,13 @@
       "configuration": "[Rn] 5f14 6d7 7s2",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 277,
+        "nuclide": "277Mt",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7247.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 9,
       "valence_capacity": 18,
       "file": "elements/109-Mt.json"
@@ -1511,6 +2274,13 @@
       "configuration": "[Rn] 5f14 6d8 7s2",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 282,
+        "nuclide": "282Ds",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7217.0, "uncertainty": 1.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 10,
       "valence_capacity": 18,
       "file": "elements/110-Ds.json"
@@ -1524,6 +2294,13 @@
       "configuration": "[Rn] 5f14 6d9 7s2",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 282,
+        "nuclide": "282Rg",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7204.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 11,
       "valence_capacity": 18,
       "file": "elements/111-Rg.json"
@@ -1537,6 +2314,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 285,
+        "nuclide": "285Cn",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7185.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 12,
       "valence_capacity": 18,
       "file": "elements/112-Cn.json"
@@ -1550,6 +2334,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2 7p1",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 286,
+        "nuclide": "286Nh",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7168.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 3,
       "valence_capacity": 8,
       "file": "elements/113-Nh.json"
@@ -1563,6 +2354,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2 7p2",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 290,
+        "nuclide": "290Fl",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7147.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 4,
       "valence_capacity": 8,
       "file": "elements/114-Fl.json"
@@ -1576,6 +2374,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2 7p3",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 290,
+        "nuclide": "290Mc",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7131.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 5,
       "valence_capacity": 8,
       "file": "elements/115-Mc.json"
@@ -1589,6 +2394,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2 7p4",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 293,
+        "nuclide": "293Lv",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7111.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 6,
       "valence_capacity": 8,
       "file": "elements/116-Lv.json"
@@ -1602,6 +2414,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2 7p5",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 294,
+        "nuclide": "294Ts",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7092.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 7,
       "valence_capacity": 8,
       "file": "elements/117-Ts.json"
@@ -1615,6 +2434,13 @@
       "configuration": "[Rn] 5f14 6d10 7s2 7p6",
       "configuration_status": "predicted",
       "has_stable_isotope": false,
+      "representative_nuclide": {
+        "A": 295,
+        "nuclide": "295Og",
+        "basis": "longest-lived",
+        "binding_energy_per_nucleon_keV": {"value": 7076.0, "uncertainty": 2.0, "status": "systematics"},
+        "source": "ame2020"
+      },
       "valence_electrons": 8,
       "valence_capacity": 8,
       "file": "elements/118-Og.json"

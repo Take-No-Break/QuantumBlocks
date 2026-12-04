@@ -1,12 +1,12 @@
-import type { ElementIndexEntry } from "@quantumblocks/core";
+import { BINDING_BINS, bindingEnergyOfElement, type ElementIndexEntry } from "@quantumblocks/core";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { elementIndex } from "../data.js";
 import { formatConfiguration } from "../format.js";
 
-export type TableColorMode = "block" | "category" | "stability" | "quality";
+export type TableColorMode = "block" | "category" | "stability" | "quality" | "binding";
 
-const COLOR_MODES: readonly TableColorMode[] = ["block", "category", "stability", "quality"];
+const COLOR_MODES: readonly TableColorMode[] = ["block", "category", "stability", "quality", "binding"];
 
 interface Cell {
   readonly element: ElementIndexEntry;
@@ -32,6 +32,11 @@ function classify(element: ElementIndexEntry, mode: TableColorMode): { key: stri
       return element.has_stable_isotope ? { key: "stable", marker: "" } : { key: "radioactive", marker: "☢" };
     case "quality":
       return { key: element.configuration_status, marker: element.configuration_status === "evaluated" ? "" : "*" };
+    case "binding": {
+      const b = bindingEnergyOfElement(element);
+      // Every element has a value in the current data; "none" keeps the tile neutral otherwise.
+      return b ? { key: b.bin, marker: b.estimated ? "*" : "" } : { key: "none", marker: "" };
+    }
   }
 }
 
@@ -45,6 +50,8 @@ function legendKeys(mode: TableColorMode): string[] {
       return ["stable", "radioactive"];
     case "quality":
       return ["evaluated", "theoretical", "predicted"];
+    case "binding":
+      return [...BINDING_BINS];
   }
 }
 
@@ -128,11 +135,13 @@ export function PeriodicTable(props: { selectedZ: number; mode: "element" | "bui
               {i18n.resolvedLanguage === "en" ? `${shown.name.en} / ${shown.name.ja}` : `${shown.name.ja} / ${shown.name.en}`} · {t("table.weight")}{" "}
               {shown.abridged_atomic_weight?.text ?? t("table.noWeight")} · {formatConfiguration(shown.configuration)}
               {shown.configuration_status !== "evaluated" && ` (${t(`status.${shown.configuration_status}`)})`}
+              {mode === "binding" && <BindingLine element={shown} />}
             </>
           )}
         </p>
       </div>
 
+      {mode === "binding" && <p className="note dock-hint">{t("table.binding.note")}</p>}
       <p className="note dock-hint">{t(props.mode === "builder" ? "table.builderHint" : "table.elementHint")}</p>
       <div className="periodic-grid" role="group" aria-label={t(props.mode === "builder" ? "table.builderHint" : "table.keyboardHint")}>
         {cells.map((cell) => {
@@ -150,7 +159,7 @@ export function PeriodicTable(props: { selectedZ: number; mode: "element" | "bui
               className={`tile c-${mode}-${key}`}
               style={{ gridRow: cell.row, gridColumn: cell.column }}
               aria-pressed={selected}
-              aria-label={`${element.Z} ${element.symbol} ${name(element)}, ${t(`table.value.${mode}.${key}`)}`}
+              aria-label={`${element.Z} ${element.symbol} ${name(element)}, ${key === "none" ? t("table.noWeight") : t(`table.value.${mode}.${key}`)}${marker === "*" && mode === "binding" ? `, ${t("table.binding.estimated")}` : ""}`}
               tabIndex={element.Z === focusZ ? 0 : -1}
               draggable={props.mode === "builder"}
               onDragStart={(event) => {
@@ -175,5 +184,21 @@ export function PeriodicTable(props: { selectedZ: number; mode: "element" | "bui
         })}
       </div>
     </section>
+  );
+}
+
+/** "Binding energy 8.790 MeV per nucleon (56Fe, most abundant isotope, AME2020)" for the hover card. */
+function BindingLine({ element }: { element: ElementIndexEntry }) {
+  const { t } = useTranslation();
+  const b = bindingEnergyOfElement(element);
+  if (!b) return null;
+  // Measured values to 1 keV; AME estimates are given to about 1 keV of uncertainty, so 0.01 MeV.
+  const value = b.estimated ? b.mev.toFixed(2) : b.mev.toFixed(3);
+  return (
+    <>
+      {" · "}
+      {t("table.binding.hover", { value, nuclide: b.nuclide, basis: t(`table.binding.basis.${b.basis}`) })}
+      {b.estimated && ` (${t("table.binding.estimated")})`}
+    </>
   );
 }

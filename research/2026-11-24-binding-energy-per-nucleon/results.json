@@ -1,0 +1,178 @@
+{
+  "inputs": {
+    "nuclides with B/A": 3557,
+    "measured": 2549,
+    "estimated (systematics)": 1008,
+    "neutron mass excess / keV (AME2020 source file)": 8071.31806,
+    "1H mass excess / keV (data, ame2020/nubase2020)": 7288.971064
+  },
+  "convention check": {
+    "from AME atomic masses (u)": {
+      "nuclides compared": 2548,
+      "max |AME B/A - recomputed| / keV": 0.00015355792788795952,
+      "keV per u": 931494.10242,
+      "neutron mass / u (AME2020 source file)": 1.0086649159
+    },
+    "from data mass excesses (NUBASE2020, keV)": {
+      "nuclides compared": 2548,
+      "max |AME B/A - recomputed| / keV": 0.7975129999995261,
+      "median / keV": 0.0009657166665419936,
+      "above 0.01 keV": 288,
+      "note": "NUBASE2020 ground-state mass excesses differ from AME2020 for some, mostly unbound, light nuclides (e.g. 4Li)"
+    }
+  },
+  "top 8 measured nuclides by B/A": [
+    [
+      "62Ni",
+      8.7945555
+    ],
+    [
+      "58Fe",
+      8.7922534
+    ],
+    [
+      "56Fe",
+      8.7903563
+    ],
+    [
+      "60Ni",
+      8.780776900000001
+    ],
+    [
+      "54Cr",
+      8.777967199999999
+    ],
+    [
+      "64Ni",
+      8.7774637
+    ],
+    [
+      "52Cr",
+      8.7759946
+    ],
+    [
+      "57Fe",
+      8.7702829
+    ]
+  ],
+  "top 5 elements (representative nuclide)": [
+    {
+      "symbol": "Fe",
+      "nuclide": "56Fe",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 8.7903563,
+      "status": "measured"
+    },
+    {
+      "symbol": "Cr",
+      "nuclide": "52Cr",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 8.7759946,
+      "status": "measured"
+    },
+    {
+      "symbol": "Co",
+      "nuclide": "59Co",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 8.7680379,
+      "status": "measured"
+    },
+    {
+      "symbol": "Mn",
+      "nuclide": "55Mn",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 8.7650247,
+      "status": "measured"
+    },
+    {
+      "symbol": "Cu",
+      "nuclide": "63Cu",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 8.7521404,
+      "status": "measured"
+    }
+  ],
+  "bottom 5 elements": [
+    {
+      "symbol": "He",
+      "nuclide": "4He",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 7.0739156,
+      "status": "measured"
+    },
+    {
+      "symbol": "B",
+      "nuclide": "11B",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 6.9277323,
+      "status": "measured"
+    },
+    {
+      "symbol": "Be",
+      "nuclide": "9Be",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 6.4626693,
+      "status": "measured"
+    },
+    {
+      "symbol": "Li",
+      "nuclide": "7Li",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 5.6064400999999995,
+      "status": "measured"
+    },
+    {
+      "symbol": "H",
+      "nuclide": "1H",
+      "basis": "most-abundant",
+      "B_per_A_MeV": 0.0,
+      "status": "measured"
+    }
+  ],
+  "alpha-like light peaks (stable, MeV)": {
+    "4He": 7.0739156,
+    "12C": 7.680144599999999,
+    "16O": 7.9762072,
+    "20Ne": 8.0322412,
+    "24Mg": 8.260710300000001
+  },
+  "neighbours of 4He (MeV)": {
+    "3He": 2.57268044,
+    "6Li": 5.3323312,
+    "7Li": 5.6064400999999995
+  },
+  "heaviest stable-or-primordial": [
+    [
+      "204Pb",
+      7.8799326
+    ],
+    [
+      "206Pb",
+      7.875362
+    ],
+    [
+      "207Pb",
+      7.8698664
+    ],
+    [
+      "208Pb",
+      7.867453
+    ],
+    [
+      "209Bi",
+      7.8479868999999995
+    ],
+    [
+      "234U",
+      7.600716
+    ],
+    [
+      "235U",
+      7.5909151
+    ],
+    [
+      "238U",
+      7.5701262
+    ]
+  ]
+}

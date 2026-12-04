@@ -26,6 +26,19 @@
           "configuration_status": { "enum": ["evaluated", "theoretical", "predicted"] },
           "abridged_atomic_weight": { "$ref": "element.schema.json#/properties/standard_atomic_weight/properties/abridged" },
           "has_stable_isotope": { "type": "boolean" },
+          "representative_nuclide": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Nuclide that stands for the element in per-element nuclear properties: the most abundant natural isotope, else the longest-lived nuclide with an AME2020 mass. Absent if no nuclide has one.",
+            "required": ["A", "nuclide", "basis", "binding_energy_per_nucleon_keV", "source"],
+            "properties": {
+              "A": { "type": "integer", "minimum": 1 },
+              "nuclide": { "type": "string" },
+              "basis": { "enum": ["most-abundant", "longest-lived"] },
+              "binding_energy_per_nucleon_keV": { "$ref": "element.schema.json#/$defs/measured" },
+              "source": { "const": "ame2020" }
+            }
+          },
           "valence_electrons": { "type": "integer", "minimum": 1 },
           "valence_capacity": { "enum": [2, 8, 18, 32] },
           "file": { "type": "string", "pattern": "^elements/\\d{3}-[A-Z][a-z]?\\.json$" }

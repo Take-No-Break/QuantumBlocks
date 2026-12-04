@@ -78,7 +78,7 @@ QuantumBlocks is a browser-based application and **quantum-chemistry calculator*
 ### 4.1 Periodic table (bottom dock)
 
 - All 118 elements in standard 18-column layout, lanthanides and actinides in separate rows.
-- Color coding selectable: block (s/p/d/f), category, stability (has a stable isotope or not), data quality (measured vs predicted).
+- Color coding selectable: block (s/p/d/f), category, stability (has a stable isotope or not), data quality (measured vs predicted), nuclear binding energy per nucleon (AME2020, of a representative nuclide; estimates marked). Added 2026-11-24 at the owner's request (research/2026-11-24-binding-energy-per-nucleon).
 - Hover shows symbol, name (ja/en), Z, standard atomic weight, ground-state configuration.
 
 ### 4.2 Element view (3D orbitals)
