@@ -1,6 +1,6 @@
 // Compute-service client: grid decoding, response parsing and request plumbing (ADR 0007).
 import { describe, expect, it } from "vitest";
-import { ComputeClient, ComputeError, computeBaseUrl, decodeFloat32, errorDetail, parseJobStatus, parseMethods, parseOrbitalGrid } from "./client.js";
+import { ComputeClient, ComputeError, computeBaseUrl, computeEnabled, decodeFloat32, projectUrl, errorDetail, parseJobStatus, parseMethods, parseOrbitalGrid } from "./client.js";
 
 /** base64 of little-endian float32 values, as the service encodes them (numpy "<f4"). */
 function encode(values: readonly number[]): string {
@@ -83,6 +83,36 @@ describe("response parsing", () => {
   it("takes the base URL from VITE_COMPUTE_URL", () => {
     expect(computeBaseUrl({})).toBe("http://127.0.0.1:8765");
     expect(computeBaseUrl({ VITE_COMPUTE_URL: " http://localhost:9000/ " })).toBe("http://localhost:9000");
+  });
+
+  it("disables the compute service only for VITE_COMPUTE_URL=off (shared copy)", () => {
+    expect(computeEnabled({})).toBe(true);
+    expect(computeEnabled({ VITE_COMPUTE_URL: "http://127.0.0.1:8765" })).toBe(true);
+    expect(computeEnabled({ VITE_COMPUTE_URL: " OFF " })).toBe(false);
+  });
+
+  it("accepts only an http(s) project link", () => {
+    expect(projectUrl({})).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: " https://github.com/example/repo " })).toBe("https://github.com/example/repo");
+    expect(projectUrl({ VITE_PROJECT_URL: "javascript:alert(1)" })).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: "https://a b" })).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: "https://#" })).toBeUndefined();
+    expect(projectUrl({ VITE_PROJECT_URL: "ftp://example.com" })).toBeUndefined();
+  });
+
+  it("never touches the network when disabled (shared copy)", async () => {
+    let calls = 0;
+    const client = new ComputeClient("http://127.0.0.1:8765", (() => {
+      calls++;
+      return Promise.reject(new Error("must not be called"));
+    }) as typeof fetch, false);
+    await expect(client.health()).rejects.toThrow(/shared copy/);
+    await expect(client.methods()).rejects.toThrow(/shared copy/);
+    await expect(client.submit({} as never)).rejects.toThrow(/shared copy/);
+    await expect(client.status("1")).rejects.toThrow(/shared copy/);
+    await expect(client.cancel("1")).rejects.toThrow(/shared copy/);
+    await expect(client.orbitalGrid("1", { index: 0, spin: 0, size: 8 } as never)).rejects.toThrow(/shared copy/);
+    expect(calls).toBe(0);
   });
 });
 

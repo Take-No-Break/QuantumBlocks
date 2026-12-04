@@ -362,6 +362,12 @@
     "checking": "計算サービスに接続しています…",
     "offline": "計算サービス（Tier B / C）に接続できません。計算機能を使うには、services/compute で次のコマンドを実行してください。計算サービスがなくても、Tier A の表示と組み立てはそのまま使えます。",
     "recheck": "もう一度接続を確認",
+    "shared": {
+      "intro": "これは閲覧用の共有版です。計算（Tier B / C）は、使う人自身のコンピューターで動くため、ここでは使えません。周期表、Tier A の軌道表示、分子の組み立てはそのまま使えます。",
+      "ownComputer": "計算するには、自分のコンピューターに QuantumBlocks を入れて計算サービスを起動してください。",
+      "ownAssistant": "MCP に対応した AI アシスタント（Claude Code や Codex CLI など）は、自分のコンピューター上の QuantumBlocks に接続して、同じデータと計算を使えます。",
+      "projectLink": "QuantumBlocks の説明とインストール方法"
+    },
     "method": "計算方法",
     "methodOption": "{{label}}（Tier {{tier}}）",
     "methodUnavailable": "{{label}}（Tier {{tier}}）— 使えません：{{reason}}",

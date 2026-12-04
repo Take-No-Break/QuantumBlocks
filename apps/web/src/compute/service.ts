@@ -1,7 +1,7 @@
 // Service availability: GET /health every 10 s while at least one view that uses the service is
 // mounted; the method catalog is loaded each time the service comes online.
 import { useEffect, useSyncExternalStore } from "react";
-import { computeClient } from "./client.js";
+import { COMPUTE_ENABLED, computeClient } from "./client.js";
 import type { Health, MethodInfo } from "./types.js";
 
 export const HEALTH_INTERVAL_MS = 10_000;
@@ -26,6 +26,11 @@ function set(next: Partial<ServiceState>) {
 }
 
 async function check() {
+  // A shared copy has no compute service: report offline once and never poll.
+  if (!COMPUTE_ENABLED) {
+    if (state.online !== false) set({ online: false, health: undefined });
+    return;
+  }
   inFlight?.abort();
   const controller = new AbortController();
   inFlight = controller;

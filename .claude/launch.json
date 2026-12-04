@@ -12,6 +12,12 @@
       "runtimeExecutable": "services/compute/.venv/Scripts/python.exe",
       "runtimeArgs": ["-m", "quantumblocks_compute", "serve", "--port", "8765"],
       "port": 8765
+    },
+    {
+      "name": "share-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--workspace", "@quantumblocks/web", "--", "--outDir", "dist-share"],
+      "port": 4173
     }
   ]
 }

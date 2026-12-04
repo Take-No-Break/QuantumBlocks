@@ -1,6 +1,6 @@
 // Method selection and labels shared by the builder and the element view (ADR 0007).
 import { useTranslation } from "react-i18next";
-import { SERVE_COMMAND } from "../../compute/client.js";
+import { COMPUTE_ENABLED, projectUrl, SERVE_COMMAND } from "../../compute/client.js";
 import { methodProblem } from "../../compute/request.js";
 import { recheckService } from "../../compute/service.js";
 import type { MethodInfo } from "../../compute/types.js";
@@ -23,6 +23,7 @@ export function describe(value: unknown): string {
 
 export function ServiceOffline({ online }: { online: boolean | undefined }) {
   const { t } = useTranslation();
+  if (!COMPUTE_ENABLED) return <SharedCopyNote />;
   if (online === undefined) return <p className="note">{t("compute.checking")}</p>;
   return (
     <div className="service-offline">
@@ -31,6 +32,27 @@ export function ServiceOffline({ online }: { online: boolean | undefined }) {
       <button type="button" onClick={recheckService}>
         {t("compute.recheck")}
       </button>
+    </div>
+  );
+}
+
+/** Shown instead of the offline note in a shared copy, where calculations are never available. */
+export function SharedCopyNote({ url = projectUrl() }: { url?: string | undefined }) {
+  const { t } = useTranslation();
+  return (
+    <div className="service-offline">
+      <p className="note">{t("compute.shared.intro")}</p>
+      <ul>
+        <li>{t("compute.shared.ownComputer")}</li>
+        <li>{t("compute.shared.ownAssistant")}</li>
+      </ul>
+      {url && (
+        <p>
+          <a href={url} target="_blank" rel="noreferrer">
+            {t("compute.shared.projectLink")}
+          </a>
+        </p>
+      )}
     </div>
   );
 }

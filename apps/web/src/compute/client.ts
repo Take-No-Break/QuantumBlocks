@@ -11,6 +11,28 @@ export function computeBaseUrl(env: Readonly<Record<string, unknown>> = import.m
   return (configured || DEFAULT_COMPUTE_URL).replace(/\/+$/, "");
 }
 
+/**
+ * False in a shared copy (`VITE_COMPUTE_URL=off`, see docs/SHARING.md): the app never contacts a
+ * compute service, because the viewer's computer has none and the host's must not be exposed.
+ */
+export function computeEnabled(env: Readonly<Record<string, unknown>> = import.meta.env): boolean {
+  return !(typeof env.VITE_COMPUTE_URL === "string" && env.VITE_COMPUTE_URL.trim().toLowerCase() === "off");
+}
+
+/** Optional http(s) link shown in a shared copy for people who want to run calculations themselves. */
+export function projectUrl(env: Readonly<Record<string, unknown>> = import.meta.env): string | undefined {
+  const value = typeof env.VITE_PROJECT_URL === "string" ? env.VITE_PROJECT_URL.trim() : "";
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname !== "" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export const COMPUTE_ENABLED = computeEnabled();
+
 /** Command that starts the service; shown when it is offline. */
 export const SERVE_COMMAND = "python -m quantumblocks_compute serve";
 
@@ -128,9 +150,12 @@ export class ComputeClient {
   constructor(
     readonly baseUrl: string = computeBaseUrl(),
     private readonly fetcher: Fetch = (...args) => fetch(...args),
+    /** False in a shared copy: every request fails without touching the network. */
+    readonly enabled: boolean = COMPUTE_ENABLED,
   ) {}
 
   private async request(path: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<unknown> {
+    if (!this.enabled) throw new ComputeError("Calculations are not available in a shared copy");
     const { timeoutMs = 15000, ...rest } = init;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);

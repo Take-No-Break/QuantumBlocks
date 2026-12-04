@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-share/
 .vite/
 coverage/
 __pycache__/
